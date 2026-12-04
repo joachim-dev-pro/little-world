@@ -1,0 +1,53 @@
+import 'dart:ui';
+
+import '../rendering/sprite_sheet.dart';
+import 'character_animation_data.dart';
+import 'character_animation_type.dart';
+import 'character_definition.dart';
+import 'character_direction.dart';
+
+
+class LoadedCharacterAnimation {
+  final CharacterAnimationData data;
+  final SpriteSheet sheet;
+
+  const LoadedCharacterAnimation({
+    required this.data,
+    required this.sheet,
+  });
+
+  Rect getFrameRect(int frame, CharacterDirection direction) {
+    final row = data.directionRows[direction];
+
+    if (row == null) {
+      throw ArgumentError(
+        'Direction $direction non disponible pour cette animation.',
+      );
+    }
+
+    final safeFrame = frame % data.frameCount;
+
+    return Rect.fromLTWH(
+      safeFrame * data.frameWidth.toDouble(),
+      row * data.frameHeight.toDouble(),
+      data.frameWidth.toDouble(),
+      data.frameHeight.toDouble(),
+    );
+  }
+}
+
+
+class LoadedCharacter {
+  final CharacterDefinition definition;
+
+  final Map<CharacterAnimationType, LoadedCharacterAnimation> animations;
+
+  const LoadedCharacter({
+    required this.definition,
+    required this.animations,
+  });
+
+  LoadedCharacterAnimation? getAnimation(CharacterAnimationType type) {
+    return animations[type];
+  }
+}
