@@ -15,6 +15,7 @@ class CharacterAnimationData{
   final double renderScale;
 
   final Map<CharacterDirection, int> directionRows;
+  final Map<CharacterDirection, double> directionRotations;
 
   const CharacterAnimationData({
     required this.assetPath,
@@ -26,5 +27,6 @@ class CharacterAnimationData{
     required this.pivotY,
     required this.renderScale,
     required this.directionRows,
+    this.directionRotations = const{},
   });
 }

@@ -63,6 +63,7 @@ flutter:
     - assets/images/characters/samurai/
     - assets/images/characters/pietro/
     - assets/images/characters/triceratops/
+    - assets/images/characters/bob_dino/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -18,13 +18,14 @@ class WorldGeneration {
 
   static GameWorld createWorld({
     required LoadedCharacter triceratops,
+    required LoadedCharacter bobDino,
   }) {
     final map = _createMap();
 
     final objects = WorldObjectManager()
       ..addAll(_createObjects())
       ..addAll(_generateGrasses(map))
-      ..addAll(_createNpcs(triceratops));
+      ..addAll(_createNpcs(triceratops, bobDino));
     
     return GameWorld(
       map: map,
@@ -79,11 +80,18 @@ class WorldGeneration {
   /// === NPCS ===
   static List<GameObject> _createNpcs(
     LoadedCharacter triceratops,
+    LoadedCharacter bobDino,
   ) {
     return [
       Npc(
         gridPosition: const GridPosition(10, 10),
-        character: triceratops,
+        //character: triceratops,
+        character: bobDino,
+      ),
+
+      Npc(
+        gridPosition: const GridPosition(3, 10),
+        character: bobDino,
       ),
     ];
   }

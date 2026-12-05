@@ -1,3 +1,7 @@
+import 'package:flutter/animation.dart';
+import 'package:little_world/game/world/grid_footprint.dart';
+import 'package:little_world/game/world/sprite_placement.dart';
+
 import '../character_animation_data.dart';
 import '../character_animation_type.dart';
 import '../character_definition.dart';
@@ -7,6 +11,15 @@ import '../character_direction.dart';
 class Triceratops {
   static const definition = CharacterDefinition(
     name: 'Triceratops',
+
+    spritePlacement: SpritePlacement(
+      offset: Offset(-8, -21),
+      size: Size(48, 48),
+    ),
+
+    collisionFootprint: GridFootprint(
+      bounds: Rect.fromLTWH(6, 4, 20, 9),
+    ),
 
     animations: {
  

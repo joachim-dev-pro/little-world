@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:little_world/game/characters/bob_dino/bob_dino.dart';
 import 'package:little_world/game/characters/triceratops/triceratops.dart';
 import 'package:little_world/game/objects/categories/character/npc.dart';
 import 'package:little_world/game/objects/game_object.dart';
@@ -67,6 +68,7 @@ class _GameScreenState extends State<GameScreen>
 
   late final Future<LoadedCharacter> _characterFuture;
   late final Future<LoadedCharacter> _triceratopsFuture;
+  late final Future<LoadedCharacter> _bobDinoFuture;
 
   late final FocusNode _focusNode;
   late final Ticker _gameLoop;
@@ -113,6 +115,8 @@ class _GameScreenState extends State<GameScreen>
     // Characters Loading
     _characterFuture = CharacterLoader.load(Pietro.definition);
     _triceratopsFuture = CharacterLoader.load(Triceratops.definition);
+    _bobDinoFuture = CharacterLoader.load(BobDino.definition);
+
 
     // Spritesheets Loading
     _grassSheetFuture = SpriteSheet
@@ -133,6 +137,7 @@ class _GameScreenState extends State<GameScreen>
     Future.wait([
       _characterFuture,
       _triceratopsFuture,
+      _bobDinoFuture,
     ]).then((characters) {
       if (!mounted) return;
 
@@ -140,6 +145,7 @@ class _GameScreenState extends State<GameScreen>
 
       _world = WorldGeneration.createWorld(
         triceratops: characters[1],
+        bobDino: characters[2],
       );
 
       _gameLoop.start();
@@ -410,7 +416,7 @@ class _GameScreenState extends State<GameScreen>
 
               return CustomPaint(
                 painter: GamePainter(
-                  showCollisionDebug: false,
+                  showCollisionDebug: true,
 
                   grassSheet: snapshot.data![0] as SpriteSheet,
                   dirtSheet: snapshot.data![1] as SpriteSheet,

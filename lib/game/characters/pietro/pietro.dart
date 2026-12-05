@@ -1,3 +1,7 @@
+import 'package:flutter/material.dart';
+import 'package:little_world/game/world/grid_footprint.dart';
+import 'package:little_world/game/world/sprite_placement.dart';
+
 import '../character_animation_data.dart';
 import '../character_animation_type.dart';
 import '../character_definition.dart';
@@ -7,6 +11,10 @@ import '../character_direction.dart';
 class Pietro {
   static const definition = CharacterDefinition(
     name: 'Pietro',
+    
+    // not already used
+    spritePlacement: SpritePlacement(offset: Offset.zero, size: Size(0, 0)),
+    collisionFootprint: GridFootprint(bounds: Rect.fromLTWH(6, 4, 20, 9),),
 
     animations: {
  

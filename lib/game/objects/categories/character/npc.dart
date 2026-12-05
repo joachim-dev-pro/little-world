@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:little_world/game/characters/character_animation_type.dart';
@@ -8,7 +9,6 @@ import 'package:little_world/game/objects/components/renderable.dart';
 import 'package:little_world/game/objects/categories/character/character_object.dart';
 import 'package:little_world/game/rendering/game_assets.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
-import 'package:little_world/game/world/sprite_placement.dart';
 
 
 class Npc extends CharacterObject
@@ -21,23 +21,17 @@ class Npc extends CharacterObject
   int currentFrame = 0;
   double _animationTimer = 0;
 
-  static const SpritePlacement placement =
-    SpritePlacement(
-      offset: Offset(-8, -21),
-      size: Size(48, 48),
-    );
-
   Npc({
     required super.gridPosition,
     required this.character,
-  }) : super(spritePlacement: placement);
+  }) : super(
+          spritePlacement: character.definition.spritePlacement,
+        );
 
 
   @override
   GridFootprint get collisionFootprint =>
-      const GridFootprint(
-        bounds: Rect.fromLTWH(6, 4, 20, 9),
-      );
+      character.definition.collisionFootprint;
 
 
   // === UPDATE ===
@@ -60,18 +54,44 @@ class Npc extends CharacterObject
   // === RENDER ===
   @override
   void render(Canvas canvas, GameAssets assets) {
-    final animation = character.getAnimation(CharacterAnimationType.idle);
+    final animation = character.getAnimation(
+      CharacterAnimationType.idle,
+    );
+
     if (animation == null) return;
+
+    final data = animation.data;
 
     final source = animation.getFrameRect(
       currentFrame,
       direction,
     );
 
+    final destination = bounds;
+    final rotation = data.directionRotations[direction] ?? 0;
+
+    canvas.save();
+
+    canvas.translate(
+      destination.center.dx,
+      destination.center.dy,
+    );
+
+    canvas.rotate(rotation * math.pi / 180);
+
+    final rotationDestination = Rect.fromCenter(
+      center: Offset.zero,
+      width: destination.width,
+      height: destination.height,
+    );
+    
+
     animation.sheet.draw(
       canvas,
       source: source,
-      destination: bounds,
+      destination: rotationDestination,
     );
+
+    canvas.restore();
   }
 }
