@@ -12,23 +12,25 @@ import 'package:little_world/game/world/grid_footprint.dart';
 
 
 class Npc extends CharacterObject
-    implements Renderable, Collidable {
+    /*implements Renderable, Collidable*/ {
 
+  /*
   final LoadedCharacter character;
 
   CharacterDirection direction = CharacterDirection.down;
 
   int currentFrame = 0;
   double _animationTimer = 0;
+  */
 
   Npc({
     required super.gridPosition,
-    required this.character,
-  }) : super(
+    required super.character,
+  }) /*: super(
           spritePlacement: character.definition.spritePlacement,
-        );
+        )*/;
 
-
+  /*
   @override
   GridFootprint get collisionFootprint =>
       character.definition.collisionFootprint;
@@ -94,4 +96,5 @@ class Npc extends CharacterObject
 
     canvas.restore();
   }
+  */
 }

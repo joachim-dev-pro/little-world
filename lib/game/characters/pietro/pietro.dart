@@ -12,9 +12,23 @@ class Pietro {
   static const definition = CharacterDefinition(
     name: 'Pietro',
     
-    // not already used
-    spritePlacement: SpritePlacement(offset: Offset.zero, size: Size(0, 0)),
-    collisionFootprint: GridFootprint(bounds: Rect.fromLTWH(6, 4, 20, 9),),
+    spritePlacement: SpritePlacement(
+      offset: Offset(
+        6 - 64 * 0.28,
+        12 - 113 * 0.28,
+      ),
+      size: Size(
+        128 * 0.28,
+        128 * 0.28,
+      ),
+    ),
+
+    collisionFootprint: GridFootprint(
+      bounds: Rect.fromLTWH(
+        6, 4,
+        20, 9,
+      ),
+    ),
 
     animations: {
  

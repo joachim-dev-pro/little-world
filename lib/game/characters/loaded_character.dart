@@ -27,9 +27,15 @@ class LoadedCharacterAnimation {
 
     final safeFrame = frame % data.frameCount;
 
+    final x = data.marginX +
+        safeFrame * (data.frameWidth + data.spacingX);
+
+    final y = data.marginY +
+        row * (data.frameHeight + data.spacingY);
+
     return Rect.fromLTWH(
-      safeFrame * data.frameWidth.toDouble(),
-      row * data.frameHeight.toDouble(),
+      x.toDouble(),
+      y.toDouble(),
       data.frameWidth.toDouble(),
       data.frameHeight.toDouble(),
     );

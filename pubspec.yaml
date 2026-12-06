@@ -60,6 +60,7 @@ flutter:
   assets:
     - assets/images/pixel_crawler/environment/tilesets/
     - assets/images/pixel_crawler/environment/props/
+    - assets/images/characters/UniLPC/
     - assets/images/characters/samurai/
     - assets/images/characters/pietro/
     - assets/images/characters/triceratops/

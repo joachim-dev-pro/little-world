@@ -1,11 +1,7 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:little_world/game/characters/bob_dino/bob_dino.dart';
-import 'package:little_world/game/characters/triceratops/triceratops.dart';
-import 'package:little_world/game/objects/categories/character/npc.dart';
-import 'package:little_world/game/objects/game_object.dart';
-import 'dart:math' as math;
 
 import 'package:little_world/game/rendering/game_assets.dart';
 import 'package:little_world/game/rendering/sprite_sheet.dart';
@@ -13,16 +9,23 @@ import 'package:little_world/game/rendering/game_painter.dart';
 
 import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/game/world/grid_position.dart';
-import 'package:little_world/game/world/movement_direction.dart';
 import 'package:little_world/game/world/world_generation.dart';
 import 'package:little_world/game/world/game_player.dart';
+import 'package:little_world/game/world/movement_direction.dart';
 
 import 'package:little_world/game/characters/character_animation_type.dart';
-import 'package:little_world/game/characters/character_direction.dart';
 import 'package:little_world/game/characters/character_loader.dart';
 import 'package:little_world/game/characters/loaded_character.dart';
 import 'package:little_world/game/characters/character_direction_resolver.dart';
+
 import 'package:little_world/game/characters/pietro/pietro.dart';
+import 'package:little_world/game/characters/bob_dino/bob_dino.dart';
+import 'package:little_world/game/characters/players/player_boy.dart';
+import 'package:little_world/game/characters/players/reptus.dart';
+import 'package:little_world/game/characters/triceratops/triceratops.dart';
+
+import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/objects/categories/character/character_object.dart';
 
 import 'package:little_world/game/collision/collision_system.dart';
 import 'package:little_world/game/camera/game_camera.dart';
@@ -66,7 +69,9 @@ class _GameScreenState extends State<GameScreen>
 
   late final Future<SpriteSheet> _vegetationFuture;
 
-  late final Future<LoadedCharacter> _characterFuture;
+  late final Future<LoadedCharacter> _playerBoyFuture;
+  late final Future<LoadedCharacter> _reptusFuture;
+  late final Future<LoadedCharacter> _pietroFuture;
   late final Future<LoadedCharacter> _triceratopsFuture;
   late final Future<LoadedCharacter> _bobDinoFuture;
 
@@ -77,31 +82,16 @@ class _GameScreenState extends State<GameScreen>
 
   Duration _lastTick = Duration.zero;
 
-  //static const double playerSpeed = 100;
-
   late final GamePlayer _player;
   late final GameWorld _world;
   late final GameCamera _camera;
 
-  LoadedCharacter? _character;
-  int _characterFrame = 0;
-
-  CharacterDirection _characterDirection =
-      CharacterDirection.down;
-
-  CharacterAnimationType _characterAnimationType =
-      CharacterAnimationType.idle;
-
-  Duration _animationElapsed = Duration.zero;
+  late final Future<List<Object>> _loadFuture;
 
 
   @override
   void initState() {
     super.initState();
-
-    _player = GamePlayer(
-      gridPosition: const GridPosition(6, 6),
-    );
 
     _focusNode = FocusNode();
 
@@ -112,13 +102,17 @@ class _GameScreenState extends State<GameScreen>
       ),
     );
 
-    // Characters Loading
-    _characterFuture = CharacterLoader.load(Pietro.definition);
+
+    /// === LOADING ===
+    
+    // - Characters
+    _reptusFuture = CharacterLoader.load(Reptus.definition);
+    _playerBoyFuture = CharacterLoader.load(PlayerBoy.definition);
+    _pietroFuture = CharacterLoader.load(Pietro.definition);
     _triceratopsFuture = CharacterLoader.load(Triceratops.definition);
     _bobDinoFuture = CharacterLoader.load(BobDino.definition);
 
-
-    // Spritesheets Loading
+    // - Spritesheets
     _grassSheetFuture = SpriteSheet
         .load('assets/images/pixel_crawler/environment/tilesets/Grass_Tiles.png');
 
@@ -130,34 +124,49 @@ class _GameScreenState extends State<GameScreen>
 
     _vegetationFuture = SpriteSheet
         .load('assets/images/pixel_crawler/environment/props/Vegetation.png');
+    //
 
     _gameLoop = createTicker(_updateGame);
 
-    // Wait for complete Loading
-    Future.wait([
-      _characterFuture,
+
+    /// === COMPLETE LOADING ===
+    
+    _loadFuture = Future.wait([
+      _grassSheetFuture,
+      _dirtSheetFuture,
+      _waterSheetFuture,
+      _vegetationFuture,
+
+      _playerBoyFuture,
+      _reptusFuture,
+      _pietroFuture,
       _triceratopsFuture,
       _bobDinoFuture,
-    ]).then((characters) {
-      if (!mounted) return;
+    ]).then((loaded) {
 
-      _character = characters[0];
+      final playerBoy = loaded[4] as LoadedCharacter;
+      final reptus = loaded[5] as LoadedCharacter;
+      final pietro = loaded[6] as LoadedCharacter;
+      final triceratops = loaded[7] as LoadedCharacter;
+      final bobDino = loaded[8] as LoadedCharacter;
+
+      _player = GamePlayer(
+        gridPosition: const GridPosition(6, 6),
+        character: reptus,
+      );
 
       _world = WorldGeneration.createWorld(
-        triceratops: characters[1],
-        bobDino: characters[2],
+        triceratops: triceratops,
+        bobDino: bobDino,
       );
 
       _gameLoop.start();
 
-      setState(() {});
+      return loaded;
     });
-
-    
-    //_characterFuture.then((character) { _character = character; });
-
-    
   }
+    
+  
 
 
 
@@ -264,30 +273,28 @@ class _GameScreenState extends State<GameScreen>
         Duration.microsecondsPerSecond;
 
     _lastTick = elapsed;
-
-    // Évite les déplacements trop importants après une interruption.
     final dt = math.min(delta, 0.05);
+    var changed = false;
 
-    // 1. Met a jour l'interp du déplacement joueur
-    //    Met a jour les anims des characters (hors player pour l'instant)
-    _player.update(dt);
+    // 1. Mise a jour du joueur
+    changed = _player.update(dt);
 
+    // 2. Mise a jour des autres personnages
     for (final object in _world.objects.byCategory(
         GameObjectCategory.character)) {
-      if (object is Npc) {
-        object.update(dt);
+      if (object is CharacterObject) {
+        changed = object.update(dt) || changed;
       }
     }
 
-    // 2. Si le joueur est immobile, tente de commencer
-    //    un nouveau déplacement
+    // 3. Gestion des déplacements
     var directionChanged = false;
 
     if (!_player.isMoving) {
       final direction = _getMovementDirection();
 
       if (direction != null) {
-        final newCharacterDirection =
+        final newDirection =
             CharacterDirectionResolver.fromVector(
           Offset(
             direction.dx.toDouble(),
@@ -295,8 +302,8 @@ class _GameScreenState extends State<GameScreen>
           ),
         );
 
-        if (newCharacterDirection != _characterDirection) {
-          _characterDirection = newCharacterDirection;
+        if (newDirection != _player.direction) {
+          _player.direction = newDirection;
           directionChanged = true;
         }
 
@@ -304,7 +311,9 @@ class _GameScreenState extends State<GameScreen>
           _player.gridPosition,
         );
 
-        if (CollisionSystem.canMoveTo(_player, destination, _world)) {
+        if (CollisionSystem.canMoveTo(
+            _player, destination, _world)) {
+
           _player.startMovement(
             destination,
             diagonal: direction.isDiagonal,
@@ -313,51 +322,21 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 3. L'animation dépend du déplacement réel,
-    //    et non simplement des touches maintenues
-    final isMoving = _player.isMoving;
-
-    final newAnimationType = isMoving
+    // 4. Selection automatique de l'animation
+    final newAnimation = _player.isMoving
         ? CharacterAnimationType.run
         : CharacterAnimationType.idle;
 
-    var animationChanged = false;
-
-    if (newAnimationType != _characterAnimationType) {
-      _characterAnimationType = newAnimationType;
-
-      _animationElapsed = Duration.zero;
-      _characterFrame = 0;
-
-      animationChanged = true;
+    if (_player.currentAnimation != newAnimation) {
+      _player.setAnimation(newAnimation);
+      changed = true;
     }
 
-    // 4. Mise à jour de l'animation
-    final animation = _character?.getAnimation(
-      _characterAnimationType,
-    );
-
-    if (animation != null) {
-      _animationElapsed += Duration(
-        microseconds: (dt * Duration.microsecondsPerSecond).round(),
-      );
-
-      final newFrame = (
-        _animationElapsed.inMilliseconds ~/
-        animation.data.frameDurationMs
-      ) % animation.data.frameCount;
-
-      if (newFrame != _characterFrame) {
-        _characterFrame = newFrame;
-        animationChanged = true;
-      }
-    }
-
-    // 5. La caméra suit la position interpolée du joueur
+    // 5. Caméra
     _camera.follow(_player.center, _world.map);
 
     // 6. Rafraichissement du rendu
-    if (isMoving || animationChanged || directionChanged) {
+    if (changed || directionChanged) {
       setState(() {});
     }
   }
@@ -387,6 +366,7 @@ class _GameScreenState extends State<GameScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF172C27),
+
       body: Focus(
         autofocus: true,
         focusNode: _focusNode,
@@ -394,17 +374,14 @@ class _GameScreenState extends State<GameScreen>
 
         child: SizedBox.expand(
           child: FutureBuilder<List<Object>>(
-            future: Future.wait<Object>([
-              _grassSheetFuture,
-              _dirtSheetFuture,
-              _waterSheetFuture,
-              _vegetationFuture,
-              _characterFuture,
-            ]),
+            future: _loadFuture,
+
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 return Center(
-                  child: Text('Erreur de chargement : ${snapshot.error}'),
+                  child: Text(
+                    'Erreur de chargement : ${snapshot.error}',
+                  ),
                 );
               }
 
@@ -413,6 +390,8 @@ class _GameScreenState extends State<GameScreen>
                   child: CircularProgressIndicator(),
                 );
               }
+
+              final loaded = snapshot.data!;
 
               return CustomPaint(
                 painter: GamePainter(
@@ -426,16 +405,11 @@ class _GameScreenState extends State<GameScreen>
                     vegetationSheet: snapshot.data![3] as SpriteSheet,
                   ),
 
-                  character: snapshot.data![4] as LoadedCharacter,
-                  
-                  characterFrame: _characterFrame,
-                  characterDirection: _characterDirection,
-                  animationType: _characterAnimationType,
-
                   world: _world,
                   camera: _camera,
                   player: _player,
                 ),
+
                 size: Size.infinite,
               );
             },

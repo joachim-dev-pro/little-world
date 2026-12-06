@@ -1,11 +1,9 @@
-import 'dart:ui';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:little_world/game/collision/collision_debug_renderer.dart';
-import 'package:little_world/game/objects/game_object.dart';
 
 import 'package:little_world/game/rendering/game_assets.dart';
 import 'package:little_world/game/rendering/sprite_sheet.dart';
+
 import 'package:little_world/game/rendering/ground_overlay.dart';
 import 'package:little_world/game/rendering/ground_sprite_selector.dart';
 import 'package:little_world/game/rendering/ground_transition_selector.dart';
@@ -15,11 +13,9 @@ import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/game/world/tile.dart';
 import 'package:little_world/game/world/game_player.dart';
 
+import 'package:little_world/game/collision/collision_debug_renderer.dart';
+import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/camera/game_camera.dart';
-
-import 'package:little_world/game/characters/loaded_character.dart';
-import 'package:little_world/game/characters/character_animation_type.dart';
-import 'package:little_world/game/characters/character_direction.dart';
 
 
 class GamePainter extends CustomPainter {
@@ -29,11 +25,6 @@ class GamePainter extends CustomPainter {
     this.grassSheet,
     this.dirtSheet,
     this.waterSheet,
-
-    required this.character,
-    required this.characterFrame,
-    required this.characterDirection,
-    required this.animationType,
 
     required this.world,
     required this.camera,
@@ -46,11 +37,6 @@ class GamePainter extends CustomPainter {
   final SpriteSheet? grassSheet;
   final SpriteSheet? dirtSheet;
   final SpriteSheet? waterSheet;
-
-  final LoadedCharacter character;
-  final int characterFrame;
-  final CharacterDirection characterDirection;
-  final CharacterAnimationType animationType;
 
   final GameWorld world;
   final GameCamera camera;
@@ -113,10 +99,6 @@ class GamePainter extends CustomPainter {
     _drawMap(canvas);
     _drawWorldObjects(canvas);
 
-    // Dessin du joueur
-    _drawPlayer(canvas);
-    //_drawPlayerDebug(canvas);
-
     canvas.restore();
   }
 
@@ -146,11 +128,6 @@ class GamePainter extends CustomPainter {
     
     final visibleWidth = endX - startX;
     final visibleHeight = endY - startY;
-
-
-    //final mapHeight = gameMap.height * tileSize;
-    //final offsetY = (virtualHeight - mapHeight) / 2;
-
 
     // Stockage des overlays uniquement pour les tiles visibles
     final overlays = List<List<GroundOverlay?>>.generate(
@@ -234,46 +211,6 @@ class GamePainter extends CustomPainter {
   }
 
 
-  void _drawPlayer(Canvas canvas) {
-    final animation = character.getAnimation(animationType);
-    if (animation == null) return;
-
-    final source = animation.getFrameRect(
-      characterFrame,
-      characterDirection,
-    );
-
-    final data = animation.data;
-
-    final alignment = camera.getMapAlignmentOffset(world.map);
-
-    final centerX = player.renderPosition.dx + GamePlayer.width / 2;
-    final feetY = player.renderPosition.dy + GamePlayer.height;
-
-    final scale = data.renderScale;
-
-    final renderWidth = data.frameWidth * scale;
-    final renderHeight = data.frameHeight * scale;
-
-    final destination = Rect.fromLTWH(
-      centerX - data.pivotX * scale
-          - camera.position.dx
-          + alignment.dx,
-      feetY - data.pivotY * scale
-          - camera.position.dy
-          + alignment.dy,
-      renderWidth,
-      renderHeight,
-    );
-
-    animation.sheet.draw(
-      canvas,
-      source: source,
-      destination: destination,
-    );
-  }
-
-
   void _drawWorldObjects(Canvas canvas) {
     final alignment = camera.getMapAlignmentOffset(world.map);
 
@@ -284,7 +221,9 @@ class GamePainter extends CustomPainter {
       -camera.position.dy + alignment.dy,
     );
 
-    final objects = world.objects.renderableObjects.toList();
+    final objects =
+        world.objects.renderableObjects.toList()
+        ..add(player);
 
     objects.sort((a, b) {
       final objectA = a as GameObject;
@@ -304,43 +243,6 @@ class GamePainter extends CustomPainter {
     canvas.restore();
   }
 
-
-/*
-  void _drawPlayerDebug(Canvas canvas) {
-    final alignment = camera.getMapAlignmentOffset(world.map);
-
-    final rect = Rect.fromLTWH(
-      player.position.dx
-          - camera.position.dx
-          + alignment.dx,
-      player.position.dy
-          - camera.position.dy
-          + alignment.dy,
-      GamePlayer.width,
-      GamePlayer.height,
-    );
-
-    final paint = Paint()
-      ..color = const Color(0xFFFF00FF)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-
-    canvas.drawRect(rect, paint);
-
-    final feet = Offset(
-      player.position.dx + GamePlayer.width / 2
-          - camera.position.dx + alignment.dx,
-      player.position.dy + GamePlayer.height
-          - camera.position.dy + alignment.dy,
-    );
-
-    canvas.drawCircle(
-      feet,
-      2,
-      Paint()..color = const Color(0xFFFFFF00),
-    );
-  }
-*/
 
 
   @override
