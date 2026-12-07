@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import '../rendering/sprite_sheet.dart';
+import '../sprite_sheet.dart';
 import 'character_animation_data.dart';
 import 'character_animation_type.dart';
 import 'character_definition.dart';

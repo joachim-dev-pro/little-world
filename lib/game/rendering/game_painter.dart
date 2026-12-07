@@ -1,19 +1,19 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-import 'package:little_world/game/rendering/game_assets.dart';
-import 'package:little_world/game/rendering/ground_overlay.dart';
-import 'package:little_world/game/rendering/ground_sprite_selector.dart';
-import 'package:little_world/game/rendering/ground_transition_selector.dart';
+import 'package:little_world/game/world/game_assets.dart';
+import 'package:little_world/game/rendering/ground/ground_overlay.dart';
+import 'package:little_world/game/rendering/ground/ground_sprite_selector.dart';
+import 'package:little_world/game/rendering/ground/ground_transition_selector.dart';
 
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/game/world/tile.dart';
 import 'package:little_world/game/world/game_player.dart';
 
-import 'package:little_world/game/collision/collision_debug_renderer.dart';
+import 'package:little_world/game/world/collision/collision_debug_renderer.dart';
 import 'package:little_world/game/objects/game_object.dart';
-import 'package:little_world/game/camera/game_camera.dart';
+import 'package:little_world/game/world/camera/game_camera.dart';
 
 
 class GamePainter extends CustomPainter {

@@ -4,10 +4,10 @@ import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
 
-import 'package:little_world/game/rendering/game_assets.dart';
+import 'package:little_world/game/world/game_assets.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
-import 'package:little_world/game/world/sprites/vegetation_sprites.dart';
+import 'package:little_world/game/srpite/environment/vegetation_sprites.dart';
 
 
 class GreenForestTree extends GameObject

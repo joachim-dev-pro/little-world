@@ -6,7 +6,7 @@ import 'package:little_world/game/objects/categories/environment/vegetation/gras
 import 'package:little_world/game/objects/categories/environment/vegetation/green_forest_tree.dart';
 import 'package:little_world/game/objects/categories/environment/vegetation/red_tree.dart';
 import 'package:little_world/game/objects/game_object.dart';
-import 'package:little_world/game/rendering/game_assets.dart';
+import 'package:little_world/game/world/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/game/world/grid_position.dart';

@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:little_world/game/characters/character_animation_type.dart';
-import 'package:little_world/game/characters/character_direction.dart';
-import 'package:little_world/game/characters/loaded_character.dart';
+import 'package:little_world/game/rendering/character/character_animation_type.dart';
+import 'package:little_world/game/rendering/character/character_direction.dart';
+import 'package:little_world/game/rendering/character/loaded_character.dart';
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
-import 'package:little_world/game/rendering/game_assets.dart';
+import 'package:little_world/game/world/game_assets.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
 
 

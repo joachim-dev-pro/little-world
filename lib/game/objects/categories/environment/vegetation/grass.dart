@@ -5,9 +5,9 @@ import 'package:little_world/game/objects/components/renderable.dart';
 import 'package:little_world/game/objects/game_object.dart';
 
 import 'package:little_world/game/world/sprite_placement.dart';
-import 'package:little_world/game/world/sprites/vegetation_sprites.dart';
+import 'package:little_world/game/srpite/environment/vegetation_sprites.dart';
 
-import 'package:little_world/game/rendering/game_assets.dart';
+import 'package:little_world/game/world/game_assets.dart';
 
 
 class Grass extends GameObject implements Renderable {

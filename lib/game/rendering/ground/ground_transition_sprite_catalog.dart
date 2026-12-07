@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'sprite_sheet.dart';
+import '../sprite_sheet.dart';
 import 'ground_transition_shape.dart';
 
 

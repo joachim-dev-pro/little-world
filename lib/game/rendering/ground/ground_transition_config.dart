@@ -1,4 +1,4 @@
-import '../world/tile.dart';
+import '../../world/tile.dart';
 
 
 enum GroundTransitionDetection {

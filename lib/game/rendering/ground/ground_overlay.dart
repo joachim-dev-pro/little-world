@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:little_world/game/world/tile.dart';
 
-import 'sprite_sheet.dart';
+import '../sprite_sheet.dart';
 
 class GroundOverlay {
   final TileType source;

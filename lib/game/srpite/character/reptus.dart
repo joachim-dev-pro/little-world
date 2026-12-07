@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
 
-import '../character_animation_data.dart';
-import '../character_animation_type.dart';
-import '../character_definition.dart';
-import '../character_direction.dart';
+import '../../rendering/character/character_animation_data.dart';
+import '../../rendering/character/character_animation_type.dart';
+import '../../rendering/character/character_definition.dart';
+import '../../rendering/character/character_direction.dart';
 
 
 class Reptus {

@@ -1,5 +1,5 @@
 import 'dart:ui';
-import '../../rendering/game_assets.dart';
+import '../../world/game_assets.dart';
 
 
 abstract interface class Renderable {

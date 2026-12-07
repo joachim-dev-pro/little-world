@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
 
-import '../character_animation_data.dart';
-import '../character_animation_type.dart';
-import '../character_definition.dart';
-import '../character_direction.dart';
+import '../../rendering/character/character_animation_data.dart';
+import '../../rendering/character/character_animation_type.dart';
+import '../../rendering/character/character_definition.dart';
+import '../../rendering/character/character_direction.dart';
 
 
-class PlayerBoy {
+class PlayerGirl {
   static const definition = CharacterDefinition(
-    name: 'PlayerBoy',
+    name: 'PlayerGirl',
     
     spritePlacement: SpritePlacement(
       offset: Offset(
@@ -35,7 +35,7 @@ class PlayerBoy {
  
       // === IDLE ===
       CharacterAnimationType.idle: CharacterAnimationData(
-        assetPath: 'assets/images/characters/UniLPC/Player_Boy.png',
+        assetPath: 'assets/images/characters/UniLPC/Player_Girl.png',
 
         frameWidth: 48, frameHeight: 64,
         frameCount: 2, frameDurationMs: 150,
@@ -63,7 +63,7 @@ class PlayerBoy {
 
       // === RUN ===
       CharacterAnimationType.run: CharacterAnimationData(
-        assetPath: 'assets/images/characters/UniLPC/Player_Boy.png',
+        assetPath: 'assets/images/characters/UniLPC/Player_Girl.png',
 
         frameWidth: 48, frameHeight: 64,
         frameCount: 7, frameDurationMs: 100,

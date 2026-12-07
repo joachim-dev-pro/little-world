@@ -2,10 +2,10 @@ import 'dart:ui';
 
 import 'ground_overlay.dart';
 
-import '../world/tile.dart';
-import '../world/sprites/ground/grass_sprites.dart';
-import '../world/sprites/ground/dirt_sprites.dart';
-import '../world/sprites/ground/water_sprites.dart';
+import '../../world/tile.dart';
+import '../../srpite/ground/grass_sprites.dart';
+import '../../srpite/ground/dirt_sprites.dart';
+import '../../srpite/ground/water_sprites.dart';
 
 
 class GroundSpriteSelector {

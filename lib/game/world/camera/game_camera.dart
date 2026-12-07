@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import '../world/game_map.dart';
+import '../game_map.dart';
 
 
 class GameCamera {

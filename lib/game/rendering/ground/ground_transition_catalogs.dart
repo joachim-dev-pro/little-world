@@ -1,13 +1,13 @@
-import 'package:little_world/game/world/sprites/ground/dirt_sprites.dart';
-import 'package:little_world/game/world/sprites/ground/water_sprites.dart';
+import 'package:little_world/game/srpite/ground/dirt_sprites.dart';
+import 'package:little_world/game/srpite/ground/water_sprites.dart';
 
 import 'ground_transition_sprite_catalog.dart';
 import 'ground_transition_shape.dart';
 import 'ground_transition_config.dart';
 
-import 'sprite_sheet.dart';
+import '../sprite_sheet.dart';
 
-import '../world/sprites/ground/grass_sprites.dart';
+import '../../srpite/ground/grass_sprites.dart';
 
 
 class GroundTransitionCatalogs {

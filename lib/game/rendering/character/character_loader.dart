@@ -1,4 +1,4 @@
-import '../rendering/sprite_sheet.dart';
+import '../sprite_sheet.dart';
 import 'character_definition.dart';
 import 'character_animation_type.dart';
 import 'loaded_character.dart';

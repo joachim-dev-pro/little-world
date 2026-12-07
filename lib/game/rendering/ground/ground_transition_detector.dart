@@ -1,6 +1,6 @@
 import 'ground_transition_shape.dart';
-import 'tile_neighborhood.dart';
-import '../world/tile.dart';
+import '../tile_neighborhood.dart';
+import '../../world/tile.dart';
 
 
 class GroundTransitionDetector {

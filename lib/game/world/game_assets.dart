@@ -1,5 +1,5 @@
-import 'sprite_sheet.dart';
-import 'package:little_world/game/characters/loaded_character.dart';
+import '../rendering/sprite_sheet.dart';
+import 'package:little_world/game/rendering/character/loaded_character.dart';
 
 
 class GameAssets {

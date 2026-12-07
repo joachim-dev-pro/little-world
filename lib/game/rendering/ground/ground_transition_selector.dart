@@ -5,11 +5,11 @@ import 'ground_transition_sprite_catalog.dart';
 import 'ground_transition_catalogs.dart';
 import 'ground_transition_detector.dart';
 
-import 'sprite_sheet.dart';
-import 'tile_neighborhood.dart';
+import '../sprite_sheet.dart';
+import '../tile_neighborhood.dart';
 
-import '../world/tile.dart';
-import '../world/game_map.dart';
+import '../../world/tile.dart';
+import '../../world/game_map.dart';
 
 
 class GroundTransitionSelector {

@@ -1,53 +1,59 @@
-import 'package:flutter/animation.dart';
+import 'package:flutter/material.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
 
-import '../character_animation_data.dart';
-import '../character_animation_type.dart';
-import '../character_definition.dart';
-import '../character_direction.dart';
+import '../../rendering/character/character_animation_data.dart';
+import '../../rendering/character/character_animation_type.dart';
+import '../../rendering/character/character_definition.dart';
+import '../../rendering/character/character_direction.dart';
 
 
-class Triceratops {
+class Pietro {
   static const definition = CharacterDefinition(
-    name: 'Triceratops',
-
+    name: 'Pietro',
+    
     spritePlacement: SpritePlacement(
-      offset: Offset(-8, -21),
-      size: Size(48, 48),
+      offset: Offset(
+        6 - 64 * 0.28,
+        12 - 113 * 0.28,
+      ),
+      size: Size(
+        128 * 0.28,
+        128 * 0.28,
+      ),
     ),
 
     collisionFootprint: GridFootprint(
-      bounds: Rect.fromLTWH(6, 4, 20, 9),
+      bounds: Rect.fromLTWH(
+        6, 4,
+        20, 9,
+      ),
     ),
 
     animations: {
  
       // === IDLE ===
       CharacterAnimationType.idle: CharacterAnimationData(
-        assetPath: 'assets/images/characters/triceratops/Triceratops_Idle.png',
+        assetPath: 'assets/images/characters/pietro/Pietro_Idle.png',
 
-        frameWidth: 64, frameHeight: 64,
-        frameCount: 2, frameDurationMs: 500,
-
-        pivotX: 32, pivotY: 56,
-
-        renderScale: 1.0,
+        frameWidth: 128, frameHeight: 128,
+        frameCount: 16, frameDurationMs: 60,
+        pivotX: 64, pivotY: 113,
+        renderScale: 0.28,
 
         directionRows: {
-          CharacterDirection.down: 0,/*
+          CharacterDirection.down: 0,
           CharacterDirection.downRight: 1,
           CharacterDirection.right: 2,
           CharacterDirection.upRight: 3,
           CharacterDirection.up: 4,
           CharacterDirection.upLeft: 5,
           CharacterDirection.left: 6,
-          CharacterDirection.downLeft: 7,*/
+          CharacterDirection.downLeft: 7,
         },
       ),
 
       // === RUN ===
-      /*
       CharacterAnimationType.run: CharacterAnimationData(
         assetPath: 'assets/images/characters/pietro/Pietro_Run.png',
 
@@ -66,7 +72,7 @@ class Triceratops {
           CharacterDirection.left: 6,
           CharacterDirection.downLeft: 7,
         },
-      ),*/
+      ),
     },
   );
 }
