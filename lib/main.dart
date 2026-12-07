@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:little_world/game/characters/players/player_gril.dart';
 
 import 'package:little_world/game/rendering/game_assets.dart';
 import 'package:little_world/game/rendering/sprite_sheet.dart';
@@ -63,18 +64,25 @@ class GameScreen extends StatefulWidget {
 class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin {
 
+  // Ground ==================
   late final Future<SpriteSheet> _grassSheetFuture;
   late final Future<SpriteSheet> _dirtSheetFuture;
   late final Future<SpriteSheet> _waterSheetFuture;
 
+  // Environment =============
   late final Future<SpriteSheet> _vegetationFuture;
+  late final Future<SpriteSheet> _houseFuture;
 
+  // Characters ==============
   late final Future<LoadedCharacter> _playerBoyFuture;
+  late final Future<LoadedCharacter> _playerGirlFuture;
   late final Future<LoadedCharacter> _reptusFuture;
+
   late final Future<LoadedCharacter> _pietroFuture;
   late final Future<LoadedCharacter> _triceratopsFuture;
   late final Future<LoadedCharacter> _bobDinoFuture;
 
+  // Game ====================
   late final FocusNode _focusNode;
   late final Ticker _gameLoop;
 
@@ -86,8 +94,12 @@ class _GameScreenState extends State<GameScreen>
   late final GameWorld _world;
   late final GameCamera _camera;
 
-  late final Future<List<Object>> _loadFuture;
+  late final Future<GameAssets> _loadFuture;
 
+
+  // ===========================
+  // INIT
+  // ===========================
 
   @override
   void initState() {
@@ -106,13 +118,15 @@ class _GameScreenState extends State<GameScreen>
     /// === LOADING ===
     
     // - Characters
-    _reptusFuture = CharacterLoader.load(Reptus.definition);
     _playerBoyFuture = CharacterLoader.load(PlayerBoy.definition);
+    _playerGirlFuture = CharacterLoader.load(PlayerGirl.definition);
+    _reptusFuture = CharacterLoader.load(Reptus.definition);
+
     _pietroFuture = CharacterLoader.load(Pietro.definition);
     _triceratopsFuture = CharacterLoader.load(Triceratops.definition);
     _bobDinoFuture = CharacterLoader.load(BobDino.definition);
 
-    // - Spritesheets
+    // - Ground
     _grassSheetFuture = SpriteSheet
         .load('assets/images/pixel_crawler/environment/tilesets/Grass_Tiles.png');
 
@@ -122,47 +136,71 @@ class _GameScreenState extends State<GameScreen>
     _waterSheetFuture = SpriteSheet
         .load('assets/images/pixel_crawler/environment/tilesets/Water_Tiles.png');
 
+    // - Environment
     _vegetationFuture = SpriteSheet
         .load('assets/images/pixel_crawler/environment/props/Vegetation.png');
-    //
 
+    _houseFuture = SpriteSheet
+        .load('assets/images/buildings/House.png');
+    //
+    
+
+    /// === GAME LOOP ===
     _gameLoop = createTicker(_updateGame);
 
 
     /// === COMPLETE LOADING ===
     
-    _loadFuture = Future.wait([
+    _loadFuture = Future.wait<Object>([
       _grassSheetFuture,
       _dirtSheetFuture,
       _waterSheetFuture,
+
       _vegetationFuture,
+      _houseFuture,
 
       _playerBoyFuture,
+      _playerGirlFuture,
       _reptusFuture,
+
       _pietroFuture,
       _triceratopsFuture,
       _bobDinoFuture,
-    ]).then((loaded) {
+    ]).then<GameAssets>((loaded) {
 
-      final playerBoy = loaded[4] as LoadedCharacter;
-      final reptus = loaded[5] as LoadedCharacter;
-      final pietro = loaded[6] as LoadedCharacter;
-      final triceratops = loaded[7] as LoadedCharacter;
-      final bobDino = loaded[8] as LoadedCharacter;
+      final assets = GameAssets(
+        grassSheet: loaded[0] as SpriteSheet,
+        dirtSheet: loaded[1] as SpriteSheet,
+        waterSheet: loaded[2] as SpriteSheet,
+
+        vegetationSheet: loaded[3] as SpriteSheet,
+        houseSheet: loaded[4] as SpriteSheet,
+
+        playerBoy: loaded[5] as LoadedCharacter,
+        playerGirl: loaded[6] as LoadedCharacter,
+        reptus: loaded[7] as LoadedCharacter,
+
+        pietro: loaded[8] as LoadedCharacter,
+        triceratops: loaded[9] as LoadedCharacter,
+        bobDino: loaded[10] as LoadedCharacter,
+      );
 
       _player = GamePlayer(
         gridPosition: const GridPosition(6, 6),
-        character: reptus,
+        character: assets.playerBoy,
       );
 
-      _world = WorldGeneration.createWorld(
-        triceratops: triceratops,
-        bobDino: bobDino,
-      );
+      _world = WorldGeneration.createWorld(assets);
+      /*
+        triceratops: assets.triceratops,
+        bobDino: assets.bobDino,
+      );*/
 
-      _gameLoop.start();
+      if (mounted) {
+        _gameLoop.start();
+      }
 
-      return loaded;
+      return assets;
     });
   }
     
@@ -373,7 +411,7 @@ class _GameScreenState extends State<GameScreen>
         onKeyEvent: _handleKeyEvent,
 
         child: SizedBox.expand(
-          child: FutureBuilder<List<Object>>(
+          child: FutureBuilder<GameAssets>(
             future: _loadFuture,
 
             builder: (context, snapshot) {
@@ -391,19 +429,17 @@ class _GameScreenState extends State<GameScreen>
                 );
               }
 
-              final loaded = snapshot.data!;
+              final assets = snapshot.data!;
 
               return CustomPaint(
                 painter: GamePainter(
-                  showCollisionDebug: true,
+                  //.........DEBUG COLLISION......................DEBUG COLLISION...........//
+                  //...........................DEBUG COLLISION..............................//
+                  showCollisionDebug: false, //..........................DEBUG COLLISION....//
+                  //....................................DEBUG COLLISION.....................//
+                  //OLLISION...........DEBUG COLLISION...........................DEBUG COLLI//
 
-                  grassSheet: snapshot.data![0] as SpriteSheet,
-                  dirtSheet: snapshot.data![1] as SpriteSheet,
-                  waterSheet: snapshot.data![2] as SpriteSheet,
-
-                  assets: GameAssets(
-                    vegetationSheet: snapshot.data![3] as SpriteSheet,
-                  ),
+                  assets: assets,
 
                   world: _world,
                   camera: _camera,

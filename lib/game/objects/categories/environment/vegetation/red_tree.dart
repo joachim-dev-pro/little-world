@@ -10,17 +10,17 @@ import 'package:little_world/game/world/sprite_placement.dart';
 import 'package:little_world/game/world/sprites/vegetation_sprites.dart';
 
 
-class GreenTree extends GameObject
+class RedTree extends GameObject
     implements Collidable, Renderable {
 
   static const SpritePlacement placement =
       SpritePlacement(
-        offset: Offset(-2, -3),
-        size: Size(54, 54),
+        offset: Offset(-6, 0),
+        size: Size(56, 52),
       );
 
 
-  GreenTree({
+  RedTree({
     required super.gridPosition,
   }) : super(
           spritePlacement: placement,
@@ -32,7 +32,7 @@ class GreenTree extends GameObject
   @override
   GridFootprint get collisionFootprint =>
       const GridFootprint(
-        bounds: Rect.fromLTWH(6, 6, 36, 36),
+        bounds: Rect.fromLTWH(6, 22, 36, 20),
       );
 
 
@@ -40,7 +40,7 @@ class GreenTree extends GameObject
   void render(Canvas canvas, GameAssets assets) {
     assets.vegetationSheet.draw(
       canvas,
-      source: VegetationSprites.greenTree,
+      source: VegetationSprites.redTree,
       destination: bounds,
     );
   }

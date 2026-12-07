@@ -2,8 +2,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'package:little_world/game/rendering/game_assets.dart';
-import 'package:little_world/game/rendering/sprite_sheet.dart';
-
 import 'package:little_world/game/rendering/ground_overlay.dart';
 import 'package:little_world/game/rendering/ground_sprite_selector.dart';
 import 'package:little_world/game/rendering/ground_transition_selector.dart';
@@ -22,10 +20,6 @@ class GamePainter extends CustomPainter {
   GamePainter({
     this.showCollisionDebug = false,
 
-    this.grassSheet,
-    this.dirtSheet,
-    this.waterSheet,
-
     required this.world,
     required this.camera,
     required this.player,
@@ -33,10 +27,6 @@ class GamePainter extends CustomPainter {
   });
 
   final bool showCollisionDebug;
-
-  final SpriteSheet? grassSheet;
-  final SpriteSheet? dirtSheet;
-  final SpriteSheet? waterSheet;
 
   final GameWorld world;
   final GameCamera camera;
@@ -49,9 +39,9 @@ class GamePainter extends CustomPainter {
   late final GroundTransitionSelector transitionSelector
       = GroundTransitionSelector(
         world.map,
-        grassSheet,
-        dirtSheet,
-        waterSheet,
+        assets.grassSheet,
+        assets.dirtSheet,
+        assets.waterSheet,
       );
 
   final Paint _paint = Paint()
@@ -159,17 +149,18 @@ class GamePainter extends CustomPainter {
         );
 
         final sprite = GroundSpriteSelector.getBaseSprite(
-          tile, x, y,
+          tile,
+          x, y,
           overlay: overlay,
         );
 
         final sheet = switch (baseType) {
-          TileType.grass => grassSheet,
-          TileType.dirt => dirtSheet,
-          TileType.water => waterSheet,
+          TileType.grass => assets.grassSheet,
+          TileType.dirt => assets.dirtSheet,
+          TileType.water => assets.waterSheet,
         };
 
-        if (sprite != null && sheet != null) {
+        if (sprite != null) {
           sheet.draw(
             canvas,
             source: sprite,

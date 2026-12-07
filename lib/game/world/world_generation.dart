@@ -1,31 +1,32 @@
 import 'dart:math';
 
-import 'package:little_world/game/characters/loaded_character.dart';
 import 'package:little_world/game/objects/categories/character/npc.dart';
-import 'package:little_world/game/objects/categories/environment/grass.dart';
-import 'package:little_world/game/objects/categories/environment/green_forest_tree.dart';
-import 'package:little_world/game/objects/categories/environment/red_tree.dart';
+import 'package:little_world/game/objects/categories/environment/buildings/house.dart';
+import 'package:little_world/game/objects/categories/environment/vegetation/grass.dart';
+import 'package:little_world/game/objects/categories/environment/vegetation/green_forest_tree.dart';
+import 'package:little_world/game/objects/categories/environment/vegetation/red_tree.dart';
 import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/rendering/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/game/world/grid_position.dart';
 import 'package:little_world/game/world/world_object_manager.dart';
 
-import 'package:little_world/game/objects/categories/environment/green_tree.dart';
+import 'package:little_world/game/objects/categories/environment/vegetation/green_tree.dart';
 
 
 class WorldGeneration {
 
-  static GameWorld createWorld({
+  static GameWorld createWorld(GameAssets assets /*{
     required LoadedCharacter triceratops,
     required LoadedCharacter bobDino,
-  }) {
+  }*/) {
     final map = _createMap();
 
     final objects = WorldObjectManager()
       ..addAll(_createObjects())
       ..addAll(_generateGrasses(map))
-      ..addAll(_createNpcs(triceratops, bobDino));
+      ..addAll(_createNpcs(assets));
     
     return GameWorld(
       map: map,
@@ -65,33 +66,35 @@ class WorldGeneration {
   static List<GameObject> _createObjects() => [
 
     // -- Trees --
-    GreenTree(gridPosition: const GridPosition(4, 2)),
-    RedTree(gridPosition: const GridPosition(8, 2)),
+    GreenTree(gridPosition: const GridPosition(3, 1)),
+    RedTree(gridPosition: const GridPosition(7, 1)),
+
     GreenTree(gridPosition: const GridPosition(18, 4)),
     GreenTree(gridPosition: const GridPosition(22, 6)),
-    GreenForestTree(gridPosition: const GridPosition(2, 6)),
+    GreenForestTree(gridPosition: const GridPosition(2, 7)),
     GreenForestTree(gridPosition: const GridPosition(6, 10)),
     RedTree(gridPosition: const GridPosition(18, 8)),
     GreenForestTree(gridPosition: const GridPosition(26, 1)),
+
+    House(gridPosition: const GridPosition(11, 1)),
   ];
 
 
 
   /// === NPCS ===
   static List<GameObject> _createNpcs(
-    LoadedCharacter triceratops,
-    LoadedCharacter bobDino,
+    GameAssets assets,
   ) {
     return [
-      Npc(
-        gridPosition: const GridPosition(10, 10),
+      //Npc(
+      //  gridPosition: const GridPosition(10, 10),
         //character: triceratops,
-        character: bobDino,
-      ),
+      //  character: assets.bobDino,
+      //),
 
       Npc(
         gridPosition: const GridPosition(3, 10),
-        character: bobDino,
+        character: assets.bobDino,
       ),
     ];
   }

@@ -31,7 +31,7 @@ class GreenForestTree extends GameObject
   @override
   GridFootprint get collisionFootprint =>
       const GridFootprint(
-        bounds: Rect.fromLTWH(8, 8, 18, 18),
+        bounds: Rect.fromLTWH(4, 18, 24, 12),
       );
 
 

@@ -82,7 +82,7 @@ class PlayerBoy {
           CharacterDirection.right: 41,
           CharacterDirection.upRight: 41,
           CharacterDirection.up: 38,
-          CharacterDirection.upLeft: 41,
+          CharacterDirection.upLeft: 39,
           CharacterDirection.left: 39,
           CharacterDirection.downLeft: 39,
         },
