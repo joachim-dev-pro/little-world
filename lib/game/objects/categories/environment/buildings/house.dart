@@ -7,7 +7,7 @@ import 'package:little_world/game/objects/components/renderable.dart';
 import 'package:little_world/game/world/game_assets.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
-import 'package:little_world/game/srpite/environment/house_sprites.dart';
+import 'package:little_world/game/sprite/environment/house_sprites.dart';
 
 
 class House extends GameObject

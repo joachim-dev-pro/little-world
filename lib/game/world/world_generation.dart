@@ -6,6 +6,7 @@ import 'package:little_world/game/objects/categories/environment/vegetation/gras
 import 'package:little_world/game/objects/categories/environment/vegetation/green_forest_tree.dart';
 import 'package:little_world/game/objects/categories/environment/vegetation/red_tree.dart';
 import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/rendering/ground/ground_normalizer.dart';
 import 'package:little_world/game/world/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
@@ -17,11 +18,9 @@ import 'package:little_world/game/objects/categories/environment/vegetation/gree
 
 class WorldGeneration {
 
-  static GameWorld createWorld(GameAssets assets /*{
-    required LoadedCharacter triceratops,
-    required LoadedCharacter bobDino,
-  }*/) {
+  static GameWorld createWorld(GameAssets assets) {
     final map = _createMap();
+    GroundNormalizer.normalize(map);
 
     final objects = WorldObjectManager()
       ..addAll(_createObjects())
@@ -37,12 +36,12 @@ class WorldGeneration {
 
   /// ===  MAP ===
   static GameMap _createMap() {
-    return const GameMap(
+    return GameMap(
       layout: [
           'pppppppppppggggggggggggggggggggpppppppppppppppppppp',
           'pppppppppggggggwwwwwwggggggggggpppppppppppppppppppp',
-          'pppppppppggggggwwwwwwggggggggggpppppppppppppppppppp',
-          'pppppppppggggggwwwwwwwwwwggggggpppppppppppppppppppp',
+          'pppppppppggggggwgggwwggggggggggpppppppppppppppppppp',
+          'pppppppppggggggwgggwwwwwwggggggpppppppppppppppppppp',
           'pppppppppggggggwwwwwwwwwwggggggpppppppppppppppppppp',
           'pppppppppppggggggggggggggggggggpppppppppppppppppppp',
           'pppppppppppggggggggggggggggggggpppppppppppppppppppp',

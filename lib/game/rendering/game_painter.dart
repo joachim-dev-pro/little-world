@@ -1,19 +1,18 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'package:little_world/game/world/game_assets.dart';
-import 'package:little_world/game/rendering/ground/ground_overlay.dart';
-import 'package:little_world/game/rendering/ground/ground_sprite_selector.dart';
-import 'package:little_world/game/rendering/ground/ground_transition_selector.dart';
-
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
-import 'package:little_world/game/world/tile.dart';
 import 'package:little_world/game/world/game_player.dart';
 
 import 'package:little_world/game/world/collision/collision_debug_renderer.dart';
+
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/world/camera/game_camera.dart';
+
+import 'package:little_world/game/rendering/ground/ground_resolver.dart';
 
 
 class GamePainter extends CustomPainter {
@@ -36,17 +35,22 @@ class GamePainter extends CustomPainter {
   static const double virtualWidth = 320;
   static const double virtualHeight = 180;
 
-  late final GroundTransitionSelector transitionSelector
-      = GroundTransitionSelector(
-        world.map,
-        assets.grassSheet,
-        assets.dirtSheet,
-        assets.waterSheet,
-      );
+  late final GroundResolver groundResolver =
+      GroundResolver(world.map);
 
-  final Paint _paint = Paint()
-    ..isAntiAlias = false;
+  //final Paint _paint = Paint()
+    //..isAntiAlias = false;
   //
+
+
+  Offset get _cameraOffset {
+    final alignment = camera.getMapAlignmentOffset(world.map);
+
+    return Offset(
+      (-camera.position.dx + alignment.dx).roundToDouble(),
+      (-camera.position.dy + alignment.dy).roundToDouble(),
+    );
+  }
 
 
   @override
@@ -57,22 +61,29 @@ class GamePainter extends CustomPainter {
       BlendMode.src,
     );
 
-    // Calcul de l'échelle
-    final fitScale = math.min(
-      size.width / virtualWidth,
-      size.height / virtualHeight,
+    final dpr =
+        ui.PlatformDispatcher
+        .instance.views.first.devicePixelRatio;
+
+    // Echelle en pixels PHYSIQUES
+    final physicalFit = math.min(
+      size.width * dpr / virtualWidth,
+      size.height * dpr / virtualHeight,
     );
 
-    final scale = fitScale >= 1
-        ? fitScale.floorToDouble()
-        : fitScale;
+    final physicalScale = physicalFit >= 1
+        ? physicalFit.floorToDouble()
+        : physicalFit;
 
-    // Centrage de la scène
-    final offsetX = (size.width - virtualWidth * scale) / 2;
-    final offsetY = (size.height - virtualHeight * scale) / 2;
+    // Converti en pixels logiques pour le canvas
+    final scale = physicalScale / dpr;
+
+    // Centrage arrondi au pixel physique
+    double snap(double v) => (v * dpr).roundToDouble() / dpr;
+    final offsetX = snap((size.width - virtualWidth * scale) / 2);
+    final offsetY = snap((size.height - virtualHeight * scale) / 2);
 
     canvas.save();
-
     canvas.translate(offsetX, offsetY);
     canvas.scale(scale);
 
@@ -84,8 +95,7 @@ class GamePainter extends CustomPainter {
         virtualHeight,
       ),
     );
-
-    // Dessin de la carte
+    
     _drawMap(canvas);
     _drawWorldObjects(canvas);
 
@@ -96,105 +106,26 @@ class GamePainter extends CustomPainter {
   void _drawMap(Canvas canvas) {
     const tileSize = GameMap.tileSize;
 
-    // Décalage de centrage si la carte est plus pette que l'écran
-    final alignment = camera.getMapAlignmentOffset(world.map);
+    final offset = _cameraOffset;
 
     // Déterminer les tiles visibles
-    final startX = camera.firstTileX
-        .clamp(0, world.map.width)
-        .toInt();
+    final startX = camera.firstTileX.clamp(0, world.map.width).toInt();
+    final startY = camera.firstTileY.clamp(0, world.map.height).toInt();
+    final endX = camera.endTileX.clamp(0, world.map.width).toInt();
+    final endY = camera.endTileY.clamp(0, world.map.height).toInt();
 
-    final startY = camera.firstTileY
-        .clamp(0, world.map.height)
-        .toInt();
-
-    final endX = camera.endTileX
-        .clamp(0, world.map.width)
-        .toInt();
-
-    final endY = camera.endTileY
-        .clamp(0, world.map.height)
-        .toInt();
-    
-    final visibleWidth = endX - startX;
-    final visibleHeight = endY - startY;
-
-    // Stockage des overlays uniquement pour les tiles visibles
-    final overlays = List<List<GroundOverlay?>>.generate(
-      visibleHeight,
-      (_) => List<GroundOverlay?>.filled(visibleWidth, null),
-    );
-
-
-    // 1. DESSIN DES SOLS
     for (int y = startY; y < endY; y++) {
       for (int x = startX; x < endX; x++) {
-        final tile = world.map.tileAt(x, y);
-
-        final overlay = transitionSelector.getOverlay(tile, x, y);
-        overlays[y - startY][x - startX] = overlay;
-
-        final baseType = overlay?.baseType ?? tile;
-
-        // Conversion coordonnées monde -> coordonnées écran
         final rect = Rect.fromLTWH(
-          x * tileSize.toDouble() -
-              camera.position.dx +
-              alignment.dx,
-          y * tileSize.toDouble() -
-              camera.position.dy +
-              alignment.dy,
+          x * tileSize.toDouble() + offset.dx,
+          y * tileSize.toDouble() + offset.dy,
           tileSize.toDouble(),
           tileSize.toDouble(),
         );
 
-        final sprite = GroundSpriteSelector.getBaseSprite(
-          tile,
-          x, y,
-          overlay: overlay,
-        );
-
-        final sheet = switch (baseType) {
-          TileType.grass => assets.grassSheet,
-          TileType.dirt => assets.dirtSheet,
-          TileType.water => assets.waterSheet,
-        };
-
-        if (sprite != null) {
-          sheet.draw(
-            canvas,
-            source: sprite,
-            destination: rect,
-          );
-        } else {
-          _paint.color = baseType.color;
-          canvas.drawRect(rect, _paint);
-        }
-      }
-    }
-
-
-    // 2. DESSIN DES BORDURES
-    for (int y = startY; y < endY; y++) {
-      for (int x = startX; x < endX; x++) {
-
-        final overlay = overlays[y - startY][x - startX];
-        if (overlay == null) continue;
-
-        final rect = Rect.fromLTWH(
-          x * tileSize.toDouble() -
-              camera.position.dx +
-              alignment.dx,
-          y * tileSize.toDouble() -
-              camera.position.dy +
-              alignment.dy,
-          tileSize.toDouble(),
-          tileSize.toDouble(),
-        );
-
-        overlay.sheet.draw(
+        assets.groundSheet.draw(
           canvas,
-          source: overlay.sprite,
+          source: groundResolver.resolve(x, y),
           destination: rect,
         );
       }
@@ -203,18 +134,13 @@ class GamePainter extends CustomPainter {
 
 
   void _drawWorldObjects(Canvas canvas) {
-    final alignment = camera.getMapAlignmentOffset(world.map);
+    final offset = _cameraOffset;
 
     canvas.save();
+    canvas.translate(offset.dx, offset.dy);
 
-    canvas.translate(
-      -camera.position.dx + alignment.dx,
-      -camera.position.dy + alignment.dy,
-    );
-
-    final objects =
-        world.objects.renderableObjects.toList()
-        ..add(player);
+    final objects = world.objects.renderableObjects.toList()
+      ..add(player);
 
     objects.sort((a, b) {
       final objectA = a as GameObject;

@@ -61,6 +61,7 @@ flutter:
     - assets/images/pixel_crawler/environment/tilesets/
     - assets/images/pixel_crawler/environment/props/
     - assets/images/buildings/
+    - assets/images/tiles/
     - assets/images/characters/UniLPC/
     - assets/images/characters/samurai/
     - assets/images/characters/pietro/

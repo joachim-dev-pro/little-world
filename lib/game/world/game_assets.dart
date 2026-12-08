@@ -3,9 +3,7 @@ import 'package:little_world/game/rendering/character/loaded_character.dart';
 
 
 class GameAssets {
-  final SpriteSheet grassSheet;
-  final SpriteSheet dirtSheet;
-  final SpriteSheet waterSheet;
+  final SpriteSheet groundSheet;
 
   final SpriteSheet vegetationSheet;
   final SpriteSheet houseSheet;
@@ -20,9 +18,7 @@ class GameAssets {
 
 
   const GameAssets({
-    required this.grassSheet,
-    required this.dirtSheet,
-    required this.waterSheet,
+    required this.groundSheet,
     
     required this.vegetationSheet,
     required this.houseSheet,

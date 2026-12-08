@@ -8,12 +8,12 @@ import 'package:little_world/game/rendering/character/character_direction_resolv
 import 'package:little_world/game/rendering/character/character_loader.dart';
 import 'package:little_world/game/rendering/character/loaded_character.dart';
 
-import 'package:little_world/game/srpite/character/player_boy.dart';
-import 'package:little_world/game/srpite/character/player_gril.dart';
-import 'package:little_world/game/srpite/character/reptus.dart';
-import 'package:little_world/game/srpite/character/pietro.dart';
-import 'package:little_world/game/srpite/character/triceratops.dart';
-import 'package:little_world/game/srpite/character/bob_dino.dart';
+import 'package:little_world/game/sprite/character/player_boy.dart';
+import 'package:little_world/game/sprite/character/player_gril.dart';
+import 'package:little_world/game/sprite/character/reptus.dart';
+import 'package:little_world/game/sprite/character/pietro.dart';
+import 'package:little_world/game/sprite/character/triceratops.dart';
+import 'package:little_world/game/sprite/character/bob_dino.dart';
 
 import 'package:little_world/game/world/collision/collision_system.dart';
 import 'package:little_world/game/world/camera/game_camera.dart';
@@ -46,9 +46,7 @@ class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin {
 
   // Ground ==================
-  late final Future<SpriteSheet> _grassSheetFuture;
-  late final Future<SpriteSheet> _dirtSheetFuture;
-  late final Future<SpriteSheet> _waterSheetFuture;
+  late final Future<SpriteSheet> _groundSheetFuture;
 
   // Environment =============
   late final Future<SpriteSheet> _vegetationFuture;
@@ -108,14 +106,7 @@ class _GameScreenState extends State<GameScreen>
     _bobDinoFuture = CharacterLoader.load(BobDino.definition);
 
     // - Ground
-    _grassSheetFuture = SpriteSheet
-        .load('assets/images/pixel_crawler/environment/tilesets/Grass_Tiles.png');
-
-    _dirtSheetFuture = SpriteSheet
-        .load('assets/images/pixel_crawler/environment/tilesets/Floors_Tiles.png');
-
-    _waterSheetFuture = SpriteSheet
-        .load('assets/images/pixel_crawler/environment/tilesets/Water_Tiles.png');
+    _groundSheetFuture = SpriteSheet.load('assets/images/tiles/Ground_Spritesheet.png');
 
     // - Environment
     _vegetationFuture = SpriteSheet
@@ -133,9 +124,7 @@ class _GameScreenState extends State<GameScreen>
     /// === COMPLETE LOADING ===
     
     _loadFuture = Future.wait<Object>([
-      _grassSheetFuture,
-      _dirtSheetFuture,
-      _waterSheetFuture,
+      _groundSheetFuture,
 
       _vegetationFuture,
       _houseFuture,
@@ -150,25 +139,23 @@ class _GameScreenState extends State<GameScreen>
     ]).then<GameAssets>((loaded) {
 
       final assets = GameAssets(
-        grassSheet: loaded[0] as SpriteSheet,
-        dirtSheet: loaded[1] as SpriteSheet,
-        waterSheet: loaded[2] as SpriteSheet,
+        groundSheet: loaded[0] as SpriteSheet,
 
-        vegetationSheet: loaded[3] as SpriteSheet,
-        houseSheet: loaded[4] as SpriteSheet,
+        vegetationSheet: loaded[1] as SpriteSheet,
+        houseSheet: loaded[2] as SpriteSheet,
 
-        playerBoy: loaded[5] as LoadedCharacter,
-        playerGirl: loaded[6] as LoadedCharacter,
-        reptus: loaded[7] as LoadedCharacter,
+        playerBoy: loaded[3] as LoadedCharacter,
+        playerGirl: loaded[4] as LoadedCharacter,
+        reptus: loaded[5] as LoadedCharacter,
 
-        pietro: loaded[8] as LoadedCharacter,
-        triceratops: loaded[9] as LoadedCharacter,
-        bobDino: loaded[10] as LoadedCharacter,
+        pietro: loaded[6] as LoadedCharacter,
+        triceratops: loaded[7] as LoadedCharacter,
+        bobDino: loaded[8] as LoadedCharacter,
       );
 
       _player = GamePlayer(
         gridPosition: const GridPosition(6, 6),
-        character: assets.playerGirl,
+        character: assets.playerBoy,
       );
 
       _world = WorldGeneration.createWorld(assets);

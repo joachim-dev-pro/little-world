@@ -5,6 +5,12 @@ enum TileType {
   dirt,
   water;
 
+  String get code => switch (this) {
+    TileType.grass => 'g',
+    TileType.dirt => 'p',
+    TileType.water => 'w',
+  };
+
   static TileType fromCode(String code) {
     switch (code) {
       case 'p':
