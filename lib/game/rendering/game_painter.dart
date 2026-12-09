@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:little_world/game/objects/components/interactive.dart';
 
 import 'package:little_world/game/world/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
@@ -23,6 +24,8 @@ class GamePainter extends CustomPainter {
     required this.camera,
     required this.player,
     required this.assets,
+
+    required this.interactionTarget,
   });
 
   final bool showCollisionDebug;
@@ -34,6 +37,8 @@ class GamePainter extends CustomPainter {
   
   static const double virtualWidth = 320;
   static const double virtualHeight = 180;
+
+  final Interactive? interactionTarget;
 
   late final GroundResolver groundResolver =
       GroundResolver(world.map);
@@ -153,12 +158,65 @@ class GamePainter extends CustomPainter {
       object.render(canvas, assets);
     }
 
+    if (interactionTarget != null) {
+      _drawInteractionHint(canvas);
+    }
+
     if (showCollisionDebug) {
       CollisionDebugRenderer.render(canvas, world);
     }
 
     canvas.restore();
   }
+
+
+
+
+  // Interaction UI
+  void _drawInteractionHint(Canvas canvas) {
+    final textSpan = TextSpan(
+      text: 'E - Interact',
+      style: const TextStyle(
+        color: Color(0xFFFFFFFF),
+        fontSize: 8,
+        fontFamily: 'Arial',
+        fontWeight: FontWeight.bold,
+      ),
+    );
+
+    final textPainter = TextPainter(
+      text: textSpan,
+      textDirection: TextDirection.ltr,
+    );
+
+    textPainter.layout();
+
+    // Position centrée au-dessus du joueur.
+    final position = Offset(
+      player.bounds.center.dx - textPainter.width / 2,
+      player.bounds.top - textPainter.height - 4,
+    );
+
+    // Petit fond sombre pour améliorer la lisibilité.
+    final background = Rect.fromLTWH(
+      position.dx - 3,
+      position.dy - 2,
+      textPainter.width + 6,
+      textPainter.height + 4,
+    );
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(background, const Radius.circular(2)),
+      Paint()..color = const Color(0xDD172C27),
+    );
+
+    textPainter.paint(canvas, position);
+  }
+
+
+
+
+
 
 
 

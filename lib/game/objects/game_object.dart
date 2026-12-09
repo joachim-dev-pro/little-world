@@ -19,6 +19,8 @@ abstract class GameObject {
   final GameObjectCategory category;
   final bool isStatic;
 
+  bool isActive = true;
+
   GameObject({
     required this.gridPosition,
     required this.spritePlacement,

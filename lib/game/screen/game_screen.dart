@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:little_world/game/objects/components/interactive.dart';
 
 import 'package:little_world/game/rendering/character/character_animation_type.dart';
 import 'package:little_world/game/rendering/character/character_direction_resolver.dart';
@@ -14,6 +15,7 @@ import 'package:little_world/game/sprite/character/reptus.dart';
 import 'package:little_world/game/sprite/character/pietro.dart';
 import 'package:little_world/game/sprite/character/triceratops.dart';
 import 'package:little_world/game/sprite/character/bob_dino.dart';
+import 'package:little_world/game/systems/interaction/interaction_system.dart';
 
 import 'package:little_world/game/world/collision/collision_system.dart';
 import 'package:little_world/game/world/camera/game_camera.dart';
@@ -68,6 +70,13 @@ class _GameScreenState extends State<GameScreen>
   final Set<LogicalKeyboardKey> _pressedKeys = {};
 
   Duration _lastTick = Duration.zero;
+
+  final InteractionSystem _interactionSystem = InteractionSystem();
+
+  Interactive? _interactionTarget;
+
+  bool _interactRequested = false;
+  bool _gameReady = false;
 
   late final GamePlayer _player;
   late final GameWorld _world;
@@ -159,10 +168,8 @@ class _GameScreenState extends State<GameScreen>
       );
 
       _world = WorldGeneration.createWorld(assets);
-      /*
-        triceratops: assets.triceratops,
-        bobDino: assets.bobDino,
-      );*/
+
+      _gameReady = true;
 
       if (mounted) {
         _gameLoop.start();
@@ -185,6 +192,14 @@ class _GameScreenState extends State<GameScreen>
     KeyEvent event,
   ) {
     final key = event.logicalKey;
+
+    if (key == LogicalKeyboardKey.keyE) {
+      if (event is KeyDownEvent && _gameReady) {
+        _interactRequested = true;
+      }
+
+      return KeyEventResult.handled;
+    }
 
     final movementKeys = {
       LogicalKeyboardKey.arrowUp,
@@ -328,7 +343,31 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 4. Selection automatique de l'animation
+    // 4. Gestion des interactions
+    final newTarget = _interactionSystem.findTarget(
+      world: _world,
+      interactor: _player,
+    );
+
+    if (!identical(newTarget, _interactionTarget)) {
+      _interactionTarget = newTarget;
+      changed = true;
+    }
+
+    if (_interactRequested) {
+      _interactRequested = false;
+
+      if (_interactionTarget != null) {
+        _interactionSystem.interact(
+          target: _interactionTarget,
+          interactor: _player,
+        );
+
+        changed = true;
+      }
+    }
+
+    // 5. Selection automatique de l'animation
     final newAnimation = _player.isMoving
         ? CharacterAnimationType.run
         : CharacterAnimationType.idle;
@@ -338,10 +377,10 @@ class _GameScreenState extends State<GameScreen>
       changed = true;
     }
 
-    // 5. Caméra
+    // 6. Caméra
     _camera.follow(_player.center, _world.map);
 
-    // 6. Rafraichissement du rendu
+    // 7. Rafraichissement du rendu
     if (changed || directionChanged) {
       setState(() {});
     }
@@ -412,6 +451,7 @@ class _GameScreenState extends State<GameScreen>
                   world: _world,
                   camera: _camera,
                   player: _player,
+                  interactionTarget: _interactionTarget,
                 ),
 
                 size: Size.infinite,

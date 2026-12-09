@@ -52,6 +52,8 @@ class CollisionSystem {
     final blockedTiles = <GridPosition>{};
 
     for (final object in world.objects.collidableObjects) {
+      if (!object.isActive) continue;
+      
       final collidable = object as Collidable;
 
       blockedTiles.addAll(
