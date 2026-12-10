@@ -8,7 +8,7 @@ import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/game/world/game_player.dart';
 
-import 'package:little_world/game/world/collision/collision_debug_renderer.dart';
+import 'package:little_world/game/systems/collision/collision_debug_renderer.dart';
 
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/world/camera/game_camera.dart';

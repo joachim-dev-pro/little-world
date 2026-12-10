@@ -76,38 +76,14 @@ class CollisionSystem {
     final dx = destination.x - current.x;
     final dy = destination.y - current.y;
 
-    // Un déplacement doit concerner une case voisine.
-    if (dx.abs() > 1 || dy.abs() > 1)
-        {return false;}
-
-    // Pas de déplacement vers la même case.
-    if (dx == 0 && dy == 0)
-        {return false;}
+    // Uniquement un déplacement cardinal d'une case
+    if (dx.abs() + dy.abs() != 1) return false;
     
     // Rectangle de collision à destination.
     final movement = destination.pixels - current.pixels;
     final destinationRect = player.rect.shift(movement);
 
-    // Vérification de la destination.
-    if (!canOccupy(destinationRect, world))
-        {return false;}
-
-    // Empêche de couper les coins en diagonale.
-    if (dx != 0 && dy != 0) {
-      final horizontalRect = player.rect.shift(
-        Offset(dx * tileSize.toDouble(), 0),
-      );
-
-      final verticalRect = player.rect.shift(
-        Offset(0, dy * tileSize.toDouble()),
-      );
-
-      if (!canOccupy(horizontalRect, world) ||
-          !canOccupy(verticalRect, world))
-        {return false;}
-    }
-
-    return true;
+    return canOccupy(destinationRect, world);
   }
 
 

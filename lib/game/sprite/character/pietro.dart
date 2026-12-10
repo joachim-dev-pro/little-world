@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
+import 'package:little_world/game/world/movement_direction.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
 
 import '../../rendering/character/character_animation_data.dart';
 import '../../rendering/character/character_animation_type.dart';
 import '../../rendering/character/character_definition.dart';
-import '../../rendering/character/character_direction.dart';
 
 
 class Pietro {
@@ -42,14 +42,10 @@ class Pietro {
         renderScale: 0.28,
 
         directionRows: {
-          CharacterDirection.down: 0,
-          CharacterDirection.downRight: 1,
-          CharacterDirection.right: 2,
-          CharacterDirection.upRight: 3,
-          CharacterDirection.up: 4,
-          CharacterDirection.upLeft: 5,
-          CharacterDirection.left: 6,
-          CharacterDirection.downLeft: 7,
+          MovementDirection.down: 0,
+          MovementDirection.right: 2,
+          MovementDirection.up: 4,
+          MovementDirection.left: 6,
         },
       ),
 
@@ -63,14 +59,10 @@ class Pietro {
         renderScale: 0.28,
 
         directionRows: {
-          CharacterDirection.down: 0,
-          CharacterDirection.downRight: 1,
-          CharacterDirection.right: 2,
-          CharacterDirection.upRight: 3,
-          CharacterDirection.up: 4,
-          CharacterDirection.upLeft: 5,
-          CharacterDirection.left: 6,
-          CharacterDirection.downLeft: 7,
+          MovementDirection.down: 0,
+          MovementDirection.right: 2,
+          MovementDirection.up: 4,
+          MovementDirection.left: 6,
         },
       ),
     },

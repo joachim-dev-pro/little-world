@@ -1,51 +1,53 @@
-import 'dart:math' as math;
-
+import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/world/game_world.dart';
 
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
+import 'package:little_world/game/objects/categories/character/character_object.dart';
+import 'package:little_world/game/world/movement_direction.dart';
 
 
 class InteractionSystem {
-  static const double interactionRange = 24;
 
   Interactive? findTarget({
     required GameWorld world,
-    required GameObject interactor,
+    required CharacterObject interactor,
   }) {
-    Interactive? closest;
-    double closestDistance = double.infinity;
+    final (dx, dy) = switch (interactor.direction) {
+      MovementDirection.up => (0, -1),
+      MovementDirection.down => (0, 1),
+      MovementDirection.left => (-1, 0),
+      MovementDirection.right => (1, 0),
+    };
+
+    // Invalide les directions diagonales
+    if (dx == 0 && dy == 0) return null;
+
+    // Case directement devant le joueur
+    final targetTile = interactor.gridPosition.translate(dx, dy);
 
     for (final object in world.objects.objects) {
       if (!object.isActive) continue;
-      
       if (object is! Interactive) continue;
-      if (identical(object, interactor)) continue;
 
-      final distance = _distanceBetween(object, interactor);
+      // Objet collidable : toutes les cases de l'empreinte comptent
+      // Sinon : seulement la case d'ancrage
+      final bool hit;
 
-      if (distance > interactionRange) continue;
-      if (distance >= closestDistance) continue;
+      if (object is Collidable) {
+        final tiles = (object as Collidable)
+            .collisionFootprint
+            .getTiles(object.gridPosition);
+        
+        hit = tiles.contains(targetTile);
+      } else {
+        hit = object.gridPosition == targetTile;
+      }
 
-      closest = object;
-      closestDistance = distance;
+      if (hit) return object;
     }
 
-    return closest;
-  }
-
-
-  double _distanceBetween(
-    GameObject a,
-    GameObject b,
-  ) {
-    final centerA = a.bounds.center;
-    final centerB = b.bounds.center;
-
-    final dx = centerA.dx - centerB.dx;
-    final dy = centerA.dy - centerB.dy;
-
-    return math.sqrt(dx * dx + dy * dy);
+    return null;
   }
 
 

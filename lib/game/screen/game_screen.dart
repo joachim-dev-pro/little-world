@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 
 import 'package:little_world/game/rendering/character/character_animation_type.dart';
-import 'package:little_world/game/rendering/character/character_direction_resolver.dart';
 import 'package:little_world/game/rendering/character/character_loader.dart';
 import 'package:little_world/game/rendering/character/loaded_character.dart';
 
@@ -13,11 +12,10 @@ import 'package:little_world/game/sprite/character/player_boy.dart';
 import 'package:little_world/game/sprite/character/player_gril.dart';
 import 'package:little_world/game/sprite/character/reptus.dart';
 import 'package:little_world/game/sprite/character/pietro.dart';
-import 'package:little_world/game/sprite/character/triceratops.dart';
 import 'package:little_world/game/sprite/character/bob_dino.dart';
 import 'package:little_world/game/systems/interaction/interaction_system.dart';
 
-import 'package:little_world/game/world/collision/collision_system.dart';
+import 'package:little_world/game/systems/collision/collision_system.dart';
 import 'package:little_world/game/world/camera/game_camera.dart';
 
 import 'package:little_world/game/objects/categories/character/character_object.dart';
@@ -60,7 +58,6 @@ class _GameScreenState extends State<GameScreen>
   late final Future<LoadedCharacter> _reptusFuture;
 
   late final Future<LoadedCharacter> _pietroFuture;
-  late final Future<LoadedCharacter> _triceratopsFuture;
   late final Future<LoadedCharacter> _bobDinoFuture;
 
   // Game ====================
@@ -111,7 +108,6 @@ class _GameScreenState extends State<GameScreen>
     _reptusFuture = CharacterLoader.load(Reptus.definition);
 
     _pietroFuture = CharacterLoader.load(Pietro.definition);
-    _triceratopsFuture = CharacterLoader.load(Triceratops.definition);
     _bobDinoFuture = CharacterLoader.load(BobDino.definition);
 
     // - Ground
@@ -143,7 +139,6 @@ class _GameScreenState extends State<GameScreen>
       _reptusFuture,
 
       _pietroFuture,
-      _triceratopsFuture,
       _bobDinoFuture,
     ]).then<GameAssets>((loaded) {
 
@@ -158,8 +153,7 @@ class _GameScreenState extends State<GameScreen>
         reptus: loaded[5] as LoadedCharacter,
 
         pietro: loaded[6] as LoadedCharacter,
-        triceratops: loaded[7] as LoadedCharacter,
-        bobDino: loaded[8] as LoadedCharacter,
+        bobDino: loaded[7] as LoadedCharacter,
       );
 
       _player = GamePlayer(
@@ -238,17 +232,8 @@ class _GameScreenState extends State<GameScreen>
   // ==============================
 
   MovementDirection? _getMovementDirection() {
-    double dx = 0;
-    double dy = 0;
-
-    final left =
-        _pressedKeys.contains(LogicalKeyboardKey.arrowLeft) ||
-        _pressedKeys.contains(LogicalKeyboardKey.keyA) ||
-        _pressedKeys.contains(LogicalKeyboardKey.keyQ);
-
-    final right =
-        _pressedKeys.contains(LogicalKeyboardKey.arrowRight) ||
-        _pressedKeys.contains(LogicalKeyboardKey.keyD);
+    //double dx = 0;
+    //double dy = 0;
 
     final up =
         _pressedKeys.contains(LogicalKeyboardKey.arrowUp) ||
@@ -259,25 +244,19 @@ class _GameScreenState extends State<GameScreen>
         _pressedKeys.contains(LogicalKeyboardKey.arrowDown) ||
         _pressedKeys.contains(LogicalKeyboardKey.keyS);
 
-    if (left != right) {
-      dx = left ? -1 : 1;
-    }
+    final left =
+        _pressedKeys.contains(LogicalKeyboardKey.arrowLeft) ||
+        _pressedKeys.contains(LogicalKeyboardKey.keyA) ||
+        _pressedKeys.contains(LogicalKeyboardKey.keyQ);
 
-    if (up != down) {
-      dy = up ? -1 : 1;
-    }
+    final right =
+        _pressedKeys.contains(LogicalKeyboardKey.arrowRight) ||
+        _pressedKeys.contains(LogicalKeyboardKey.keyD);
 
-    if (dx == 0 && dy == 0) return null;
-
-    if (dx == -1 && dy == 0) return MovementDirection.left;
-    if (dx == 1 && dy == 0) return MovementDirection.right;
-    if (dx == 0 && dy == -1) return MovementDirection.up;
-    if (dx == 0 && dy == 1) return MovementDirection.down;
-
-    if (dx == -1 && dy == -1) return MovementDirection.upLeft;
-    if (dx == 1 && dy == -1) return MovementDirection.upRight;
-    if (dx == -1 && dy == 1) return MovementDirection.downLeft;
-    if (dx == 1 && dy == 1) return MovementDirection.downRight;
+    if (up) return MovementDirection.up;
+    if (down) return MovementDirection.down;
+    if (left) return MovementDirection.left;
+    if (right) return MovementDirection.right;
 
     return null;
   }
@@ -302,7 +281,8 @@ class _GameScreenState extends State<GameScreen>
 
     // 2. Mise a jour des autres personnages
     for (final object in _world.objects.byCategory(
-        GameObjectCategory.character)) {
+        GameObjectCategory.character,
+    )) {
       if (object is CharacterObject) {
         changed = object.update(dt) || changed;
       }
@@ -315,16 +295,8 @@ class _GameScreenState extends State<GameScreen>
       final direction = _getMovementDirection();
 
       if (direction != null) {
-        final newDirection =
-            CharacterDirectionResolver.fromVector(
-          Offset(
-            direction.dx.toDouble(),
-            direction.dy.toDouble(),
-          ),
-        );
-
-        if (newDirection != _player.direction) {
-          _player.direction = newDirection;
+        if (direction != _player.direction) {
+          _player.direction = direction;
           directionChanged = true;
         }
 
@@ -333,12 +305,9 @@ class _GameScreenState extends State<GameScreen>
         );
 
         if (CollisionSystem.canMoveTo(
-            _player, destination, _world)) {
-
-          _player.startMovement(
-            destination,
-            diagonal: direction.isDiagonal,
-          );
+            _player, destination, _world,
+          )) {
+          _player.startMovement(destination);
         }
       }
     }

@@ -11,12 +11,7 @@ class GamePlayer extends CharacterObject{
 
   double _movementProgress = 0; //...entre 0 et 1
   
-  static const double straightMovementDuration = 0.15;
-
-  static const double diagonalMovementDuration =
-      straightMovementDuration * 1.41421356237;
-
-  double _currentMovementDuration = straightMovementDuration;
+  static const double movementDuration = 0.15;
 
   static const double width = 12;
   static const double height = 12;
@@ -50,19 +45,12 @@ class GamePlayer extends CharacterObject{
 
   /// === MOVEMENT ===
   
-  void startMovement(
-    GridPosition destination, {
-      bool diagonal = false,
-  }) {
+  void startMovement(GridPosition destination) {
     if (isMoving) return;
 
     _startPosition = renderPosition;
     _targetPosition = destination.pixels;
     _movementProgress = 0;
-
-    _currentMovementDuration = diagonal
-        ? diagonalMovementDuration
-        : straightMovementDuration;
 
     gridPosition = destination;
   }
@@ -76,8 +64,7 @@ class GamePlayer extends CharacterObject{
     
     if (!isMoving) return changed;
 
-    _movementProgress +=
-        deltaTime / _currentMovementDuration;
+    _movementProgress += deltaTime / movementDuration;
 
     if (_movementProgress >= 1) {
       renderPosition = _targetPosition!;

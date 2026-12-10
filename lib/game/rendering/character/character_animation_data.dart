@@ -1,4 +1,4 @@
-import 'package:little_world/game/rendering/character/character_direction.dart';
+import 'package:little_world/game/world/movement_direction.dart';
 
 
 class CharacterAnimationData{
@@ -18,8 +18,8 @@ class CharacterAnimationData{
   final double pivotY;
   final double renderScale;
 
-  final Map<CharacterDirection, int> directionRows;
-  final Map<CharacterDirection, double> directionRotations;
+  final Map<MovementDirection, int> directionRows;
+  final Map<MovementDirection, double> directionRotations;
 
   const CharacterAnimationData({
     required this.assetPath,

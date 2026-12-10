@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
+import 'package:little_world/game/world/movement_direction.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
 
 import '../../rendering/character/character_animation_data.dart';
 import '../../rendering/character/character_animation_type.dart';
 import '../../rendering/character/character_definition.dart';
-import '../../rendering/character/character_direction.dart';
 
 
 class PlayerGirl {
@@ -50,14 +50,10 @@ class PlayerGirl {
 
 
         directionRows: {
-          CharacterDirection.down: 24,
-          CharacterDirection.downRight: 25,
-          CharacterDirection.right: 25,
-          CharacterDirection.upRight: 25,
-          CharacterDirection.up: 22,
-          CharacterDirection.upLeft: 23,
-          CharacterDirection.left: 23,
-          CharacterDirection.downLeft: 23,
+          MovementDirection.down: 24,
+          MovementDirection.right: 25,
+          MovementDirection.up: 22,
+          MovementDirection.left: 23,
         },
       ),
 
@@ -77,14 +73,10 @@ class PlayerGirl {
         renderScale: 0.28,
 
         directionRows: {
-          CharacterDirection.down: 40,
-          CharacterDirection.downRight: 41,
-          CharacterDirection.right: 41,
-          CharacterDirection.upRight: 41,
-          CharacterDirection.up: 38,
-          CharacterDirection.upLeft: 39,
-          CharacterDirection.left: 39,
-          CharacterDirection.downLeft: 39,
+          MovementDirection.down: 40,
+          MovementDirection.right: 41,
+          MovementDirection.up: 38,
+          MovementDirection.left: 39,
         },
       ),
     },

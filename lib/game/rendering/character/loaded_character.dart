@@ -1,10 +1,11 @@
 import 'dart:ui';
 
+import 'package:little_world/game/world/movement_direction.dart';
+
 import '../sprite_sheet.dart';
 import 'character_animation_data.dart';
 import 'character_animation_type.dart';
 import 'character_definition.dart';
-import 'character_direction.dart';
 
 
 class LoadedCharacterAnimation {
@@ -16,7 +17,7 @@ class LoadedCharacterAnimation {
     required this.sheet,
   });
 
-  Rect getFrameRect(int frame, CharacterDirection direction) {
+  Rect getFrameRect(int frame, MovementDirection direction) {
     final row = data.directionRows[direction];
 
     if (row == null) {

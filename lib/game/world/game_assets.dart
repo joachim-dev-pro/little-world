@@ -13,7 +13,6 @@ class GameAssets {
   final LoadedCharacter reptus;
 
   final LoadedCharacter pietro;
-  final LoadedCharacter triceratops;
   final LoadedCharacter bobDino;
 
 
@@ -28,7 +27,6 @@ class GameAssets {
     required this.reptus,
 
     required this.pietro,
-    required this.triceratops,
     required this.bobDino,
   });
 }

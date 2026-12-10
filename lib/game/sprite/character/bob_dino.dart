@@ -1,11 +1,11 @@
 import 'package:flutter/rendering.dart';
 import 'package:little_world/game/world/grid_footprint.dart';
+import 'package:little_world/game/world/movement_direction.dart';
 import 'package:little_world/game/world/sprite_placement.dart';
 
 import '../../rendering/character/character_animation_data.dart';
 import '../../rendering/character/character_animation_type.dart';
 import '../../rendering/character/character_definition.dart';
-import '../../rendering/character/character_direction.dart';
 
 
 class BobDino {
@@ -35,25 +35,17 @@ class BobDino {
         renderScale: 1.0,
 
         directionRows: {
-          CharacterDirection.down: 1,
-          CharacterDirection.downRight: 1,  // rotation 45°
-          CharacterDirection.right: 1,      // rotation 90°
-          CharacterDirection.upRight: 3,    // rotation 45°
-          CharacterDirection.up: 3,
-          CharacterDirection.upLeft: 3,     // rotation 45°
-          CharacterDirection.left: 1,       // rotation 90°
-          CharacterDirection.downLeft: 1,   // rotation 45]
+          MovementDirection.down: 1,
+          MovementDirection.right: 1,
+          MovementDirection.up: 3,
+          MovementDirection.left: 1,
         },
 
         directionRotations: {
-          CharacterDirection.down: 0,
-          CharacterDirection.downRight: -45,  // rotation 45°
-          CharacterDirection.right: -90,      // rotation 90°
-          CharacterDirection.upRight: 45,    // rotation 45°
-          CharacterDirection.up: 0,
-          CharacterDirection.upLeft: -45,     // rotation 45°
-          CharacterDirection.left: 90,       // rotation 90°
-          CharacterDirection.downLeft: 45,   // rotation 45]
+          MovementDirection.down: 0,
+          MovementDirection.right: -90,
+          MovementDirection.up: 0,
+          MovementDirection.left: 90,
         },
       ),
 
@@ -68,14 +60,10 @@ class BobDino {
         renderScale: 0.28,
 
         directionRows: {
-          CharacterDirection.down: 0,
-          CharacterDirection.downRight: 1,
-          CharacterDirection.right: 2,
-          CharacterDirection.upRight: 3,
-          CharacterDirection.up: 4,
-          CharacterDirection.upLeft: 5,
-          CharacterDirection.left: 6,
-          CharacterDirection.downLeft: 7,
+          MovementDirection.down: 0,
+          MovementDirection.right: 2,
+          MovementDirection.up: 4,
+          MovementDirection.left: 6,
         },
       ),
     },

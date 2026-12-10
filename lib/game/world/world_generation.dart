@@ -1,7 +1,8 @@
 import 'dart:math';
 
 import 'package:little_world/game/objects/categories/character/npc.dart';
-import 'package:little_world/game/objects/categories/environment/buildings/house.dart';
+///import 'package:little_world/game/objects/categories/environment/buildings/house.dart';
+import 'package:little_world/game/objects/categories/environment/buildings/house_interactable.dart';
 import 'package:little_world/game/objects/categories/environment/vegetation/flower_pink.dart';
 import 'package:little_world/game/objects/categories/environment/vegetation/grass.dart';
 import 'package:little_world/game/objects/categories/environment/vegetation/green_forest_tree.dart';
@@ -80,7 +81,7 @@ class WorldGeneration {
     FlowerPink(gridPosition: const GridPosition(10, 8)),
 
     // -- Buildings --
-    House(gridPosition: const GridPosition(11, 1)),
+    HouseInteractable(gridPosition: const GridPosition(11, 1)),
   ];
 
 
@@ -90,12 +91,6 @@ class WorldGeneration {
     GameAssets assets,
   ) {
     return [
-      //Npc(
-      //  gridPosition: const GridPosition(10, 10),
-        //character: triceratops,
-      //  character: assets.bobDino,
-      //),
-
       Npc(
         gridPosition: const GridPosition(3, 10),
         character: assets.bobDino,
