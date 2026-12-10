@@ -1,7 +1,7 @@
-import 'package:little_world/game/objects/categories/resource/resource_drop.dart';
+import 'package:little_world/game/objects/resources/resource_drop.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 import 'package:little_world/game/objects/game_object.dart';
-import 'package:little_world/game/world/game_player.dart';
+import 'package:little_world/game/objects/characters/game_player.dart';
 
 
 class ResourceObject extends GameObject

@@ -1,7 +1,7 @@
 import 'package:little_world/game/rendering/character/character_animation_data.dart';
 import 'package:little_world/game/rendering/character/character_animation_type.dart';
-import 'package:little_world/game/world/grid_footprint.dart';
-import 'package:little_world/game/world/sprite_placement.dart';
+import 'package:little_world/game/utils/grid_footprint.dart';
+import 'package:little_world/game/utils/sprite_placement.dart';
 
 
 class CharacterDefinition {

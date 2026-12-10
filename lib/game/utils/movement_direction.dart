@@ -1,4 +1,4 @@
-import 'package:little_world/game/world/grid_position.dart';
+import 'package:little_world/game/utils/grid_position.dart';
 
 
 enum MovementDirection {

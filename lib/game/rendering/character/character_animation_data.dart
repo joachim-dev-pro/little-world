@@ -1,4 +1,4 @@
-import 'package:little_world/game/world/movement_direction.dart';
+import 'package:little_world/game/utils/movement_direction.dart';
 
 
 class CharacterAnimationData{

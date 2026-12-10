@@ -15,7 +15,7 @@ import 'package:little_world/game/rendering/ground/ground_neighbor_mask.dart';
 import 'package:little_world/game/rendering/ground/ground_resolver.dart';
 
 import 'package:little_world/game/world/game_map.dart';
-import 'package:little_world/game/world/grid_position.dart';
+import 'package:little_world/game/utils/grid_position.dart';
 import 'package:little_world/game/world/tile.dart';
 
 

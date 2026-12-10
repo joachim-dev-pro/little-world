@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:little_world/game/world/grid_footprint.dart';
-import 'package:little_world/game/world/movement_direction.dart';
-import 'package:little_world/game/world/sprite_placement.dart';
+import 'package:little_world/game/utils/grid_footprint.dart';
+import 'package:little_world/game/utils/movement_direction.dart';
+import 'package:little_world/game/utils/sprite_placement.dart';
 
-import '../../rendering/character/character_animation_data.dart';
-import '../../rendering/character/character_animation_type.dart';
-import '../../rendering/character/character_definition.dart';
+import '../../../rendering/character/character_animation_data.dart';
+import '../../../rendering/character/character_animation_type.dart';
+import '../../../rendering/character/character_definition.dart';
 
-class PlayerBoy {
+
+class Reptus {
   static const definition = CharacterDefinition(
-    name: 'PlayerBoy',
+    name: 'Reptus',
     
     spritePlacement: SpritePlacement(
       offset: Offset(
-        6 - 24 * 0.28 ,
+        6 - 24 * 0.28,
         12 - 56 * 0.28,
       ),
       size: Size(
@@ -34,7 +35,7 @@ class PlayerBoy {
  
       // === IDLE ===
       CharacterAnimationType.idle: CharacterAnimationData(
-        assetPath: 'assets/images/characters/UniLPC/Player_Boy.png',
+        assetPath: 'assets/images/characters/UniLPC/Reptus.png',
 
         frameWidth: 48, frameHeight: 64,
         frameCount: 2, frameDurationMs: 150,
@@ -58,7 +59,7 @@ class PlayerBoy {
 
       // === RUN ===
       CharacterAnimationType.run: CharacterAnimationData(
-        assetPath: 'assets/images/characters/UniLPC/Player_Boy.png',
+        assetPath: 'assets/images/characters/UniLPC/Reptus.png',
 
         frameWidth: 48, frameHeight: 64,
         frameCount: 7, frameDurationMs: 100,

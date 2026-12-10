@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'game_map.dart';
+import '../world/game_map.dart';
 import 'grid_position.dart';
 
 

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:little_world/game/world/grid_footprint.dart';
-import 'package:little_world/game/world/movement_direction.dart';
-import 'package:little_world/game/world/sprite_placement.dart';
+import 'package:little_world/game/utils/grid_footprint.dart';
+import 'package:little_world/game/utils/movement_direction.dart';
+import 'package:little_world/game/utils/sprite_placement.dart';
 
-import '../../rendering/character/character_animation_data.dart';
-import '../../rendering/character/character_animation_type.dart';
-import '../../rendering/character/character_definition.dart';
+import '../../../rendering/character/character_animation_data.dart';
+import '../../../rendering/character/character_animation_type.dart';
+import '../../../rendering/character/character_definition.dart';
 
 
 class Pietro {

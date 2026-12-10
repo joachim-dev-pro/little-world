@@ -4,23 +4,23 @@ import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
 
-import 'package:little_world/game/world/game_assets.dart';
-import 'package:little_world/game/world/grid_footprint.dart';
-import 'package:little_world/game/world/sprite_placement.dart';
-import 'package:little_world/game/sprite/environment/vegetation_sprites.dart';
+import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/game/utils/grid_footprint.dart';
+import 'package:little_world/game/utils/sprite_placement.dart';
+import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
 
 
-class GreenTree extends GameObject
+class RedTree extends GameObject
     implements Collidable, Renderable {
 
   static const SpritePlacement placement =
       SpritePlacement(
-        offset: Offset(-2, -3),
-        size: Size(54, 54),
+        offset: Offset(-6, 0),
+        size: Size(56, 52),
       );
 
 
-  GreenTree({
+  RedTree({
     required super.gridPosition,
   }) : super(
           spritePlacement: placement,
@@ -40,7 +40,7 @@ class GreenTree extends GameObject
   void render(Canvas canvas, GameAssets assets) {
     assets.vegetationSheet.draw(
       canvas,
-      source: VegetationSprites.greenTree,
+      source: VegetationSprites.redTree,
       destination: bounds,
     );
   }

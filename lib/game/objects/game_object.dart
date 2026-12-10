@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:little_world/game/world/grid_position.dart';
-import 'package:little_world/game/world/sprite_placement.dart';
+import 'package:little_world/game/utils/grid_position.dart';
+import 'package:little_world/game/utils/sprite_placement.dart';
 
 
 enum GameObjectCategory {

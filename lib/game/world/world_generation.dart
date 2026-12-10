@@ -1,22 +1,21 @@
 import 'dart:math';
 
-import 'package:little_world/game/objects/categories/character/npc.dart';
+import 'package:little_world/game/objects/characters/npc.dart';
 ///import 'package:little_world/game/objects/categories/environment/buildings/house.dart';
-import 'package:little_world/game/objects/categories/environment/buildings/house_interactable.dart';
-//import 'package:little_world/game/objects/categories/environment/vegetation/flower_pink.dart';
-import 'package:little_world/game/objects/categories/environment/vegetation/grass.dart';
-import 'package:little_world/game/objects/categories/environment/vegetation/green_forest_tree.dart';
-import 'package:little_world/game/objects/categories/environment/vegetation/red_tree.dart';
-import 'package:little_world/game/objects/categories/resource/flower_pink_resource.dart';
+import 'package:little_world/game/objects/environment/buildings/house_interactable.dart';
+import 'package:little_world/game/objects/environment/vegetation/grass.dart';
+import 'package:little_world/game/objects/environment/vegetation/green_forest_tree.dart';
+import 'package:little_world/game/objects/environment/vegetation/red_tree.dart';
+import 'package:little_world/game/objects/resources/flower_pink_resource.dart';
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/rendering/ground/ground_normalizer.dart';
-import 'package:little_world/game/world/game_assets.dart';
+import 'package:little_world/game/assets/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
-import 'package:little_world/game/world/grid_position.dart';
+import 'package:little_world/game/utils/grid_position.dart';
 import 'package:little_world/game/world/world_object_manager.dart';
 
-import 'package:little_world/game/objects/categories/environment/vegetation/green_tree.dart';
+import 'package:little_world/game/objects/environment/vegetation/green_tree.dart';
 
 
 class WorldGeneration {
@@ -78,8 +77,7 @@ class WorldGeneration {
     RedTree(gridPosition: const GridPosition(18, 8)),
     GreenForestTree(gridPosition: const GridPosition(26, 1)),
 
-    // -- Flowers --
-    //FlowerPink(gridPosition: const GridPosition(10, 8)),
+    // -- Resources --
     FlowerPinkResource(gridPosition: const GridPosition(10, 8)),
 
     // -- Buildings --

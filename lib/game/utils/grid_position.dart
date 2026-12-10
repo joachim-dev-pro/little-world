@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'game_map.dart';
+import '../world/game_map.dart';
 
 
 class GridPosition {

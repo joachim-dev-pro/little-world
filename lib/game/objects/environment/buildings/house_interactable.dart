@@ -4,36 +4,37 @@ import 'package:little_world/game/objects/components/interactive.dart';
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
-import 'package:little_world/game/sprite/environment/vegetation_sprites.dart';
 
-import 'package:little_world/game/world/game_assets.dart';
-import 'package:little_world/game/world/grid_footprint.dart';
-import 'package:little_world/game/world/sprite_placement.dart';
+import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/game/utils/grid_footprint.dart';
+import 'package:little_world/game/utils/sprite_placement.dart';
+import 'package:little_world/game/assets/sprites/environment/house_sprites.dart';
 
 
-class FlowerPink extends GameObject
+class HouseInteractable extends GameObject
     implements Collidable, Renderable, Interactive {
 
   static const int spriteCellSize = 16;
+  static const double sizeCoef = spriteCellSize * 0.05;
 
   static const SpritePlacement placement =
       SpritePlacement(
         offset: Offset(
-          spriteCellSize * 0.25,
-          spriteCellSize * -0.25,
+          spriteCellSize * 0,
+          spriteCellSize * 0.5 * sizeCoef,
         ),
         size: Size(
-          spriteCellSize * 0.5,
-          spriteCellSize * 1,
+          spriteCellSize * 5 * sizeCoef,
+          spriteCellSize * 7 * sizeCoef,
         ),
       );
 
 
-  FlowerPink({
+  HouseInteractable({
     required super.gridPosition,
   }) : super(
           spritePlacement: placement,
-          category: GameObjectCategory.resource,
+          category: GameObjectCategory.environment,
           isStatic: true,
         );
 
@@ -42,10 +43,10 @@ class FlowerPink extends GameObject
   GridFootprint get collisionFootprint =>
       const GridFootprint(
         bounds: Rect.fromLTWH(
-          spriteCellSize * 0.2,
-          spriteCellSize * 0.2,
-          spriteCellSize * 0.6,
-          spriteCellSize * 0.6,
+          spriteCellSize * 0.5,
+          spriteCellSize * 2.5,
+          spriteCellSize * 3,
+          spriteCellSize * 2,
         ),
       );
 
@@ -61,10 +62,10 @@ class FlowerPink extends GameObject
   @override
   void render(Canvas canvas, GameAssets assets) {
     if (!isActive) return;
-
-    assets.vegetationSheet.draw(
+    
+    assets.houseSheet.draw(
       canvas,
-      source: VegetationSprites.flowerPink,
+      source: HouseSprites.completeHouse,
       destination: bounds,
     );
   }

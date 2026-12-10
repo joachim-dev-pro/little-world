@@ -9,27 +9,27 @@ import 'package:little_world/game/rendering/character/character_animation_type.d
 import 'package:little_world/game/rendering/character/character_loader.dart';
 import 'package:little_world/game/rendering/character/loaded_character.dart';
 
-import 'package:little_world/game/sprite/character/player_boy.dart';
-import 'package:little_world/game/sprite/character/player_gril.dart';
-import 'package:little_world/game/sprite/character/reptus.dart';
-import 'package:little_world/game/sprite/character/pietro.dart';
-import 'package:little_world/game/sprite/character/bob_dino.dart';
+import 'package:little_world/game/assets/sprites/characters/player_boy.dart';
+import 'package:little_world/game/assets/sprites/characters/player_gril.dart';
+import 'package:little_world/game/assets/sprites/characters/reptus.dart';
+import 'package:little_world/game/assets/sprites/characters/pietro.dart';
+import 'package:little_world/game/assets/sprites/characters/bob_dino.dart';
 import 'package:little_world/game/systems/interaction/interaction_system.dart';
 
 import 'package:little_world/game/systems/collision/collision_system.dart';
-import 'package:little_world/game/world/camera/game_camera.dart';
+import 'package:little_world/game/rendering/game_camera.dart';
 
-import 'package:little_world/game/objects/categories/character/character_object.dart';
+import 'package:little_world/game/objects/characters/character_object.dart';
 import 'package:little_world/game/objects/game_object.dart';
 
-import 'package:little_world/game/world/game_assets.dart';
+import 'package:little_world/game/assets/game_assets.dart';
 import 'package:little_world/game/rendering/game_painter.dart';
 import 'package:little_world/game/rendering/sprite_sheet.dart';
 
-import 'package:little_world/game/world/game_player.dart';
+import 'package:little_world/game/objects/characters/game_player.dart';
 import 'package:little_world/game/world/game_world.dart';
-import 'package:little_world/game/world/grid_position.dart';
-import 'package:little_world/game/world/movement_direction.dart';
+import 'package:little_world/game/utils/grid_position.dart';
+import 'package:little_world/game/utils/movement_direction.dart';
 import 'package:little_world/game/world/world_generation.dart';
 
 

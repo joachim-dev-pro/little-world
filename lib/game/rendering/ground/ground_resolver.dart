@@ -14,7 +14,7 @@ import 'package:little_world/game/rendering/ground/ground_constants.dart';
 import 'package:little_world/game/rendering/ground/ground_neighbor_mask.dart';
 import 'package:little_world/game/rendering/ground/ground_transition_set.dart';
 
-import 'package:little_world/game/sprite/ground/ground_sprites.dart';
+import 'package:little_world/game/assets/sprites/ground/ground_sprites.dart';
 
 import 'package:little_world/game/world/tile.dart';
 import 'package:little_world/game/world/game_map.dart';

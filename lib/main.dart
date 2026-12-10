@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:little_world/game/screen/game_screen.dart';
+import 'package:little_world/game/screens/game_screen.dart';
 
 
 void main() {

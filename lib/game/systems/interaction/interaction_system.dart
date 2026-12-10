@@ -3,8 +3,8 @@ import 'package:little_world/game/world/game_world.dart';
 
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
-import 'package:little_world/game/objects/categories/character/character_object.dart';
-import 'package:little_world/game/world/movement_direction.dart';
+import 'package:little_world/game/objects/characters/character_object.dart';
+import 'package:little_world/game/utils/movement_direction.dart';
 
 
 class InteractionSystem {

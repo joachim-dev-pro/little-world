@@ -6,9 +6,9 @@ import 'package:little_world/game/rendering/character/loaded_character.dart';
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
-import 'package:little_world/game/world/game_assets.dart';
-import 'package:little_world/game/world/grid_footprint.dart';
-import 'package:little_world/game/world/movement_direction.dart';
+import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/game/utils/grid_footprint.dart';
+import 'package:little_world/game/utils/movement_direction.dart';
 
 
 abstract class CharacterObject extends GameObject

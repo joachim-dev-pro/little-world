@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:little_world/game/items/inventory_debug_renderer.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 
-import 'package:little_world/game/world/game_assets.dart';
+import 'package:little_world/game/assets/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
-import 'package:little_world/game/world/game_player.dart';
+import 'package:little_world/game/objects/characters/game_player.dart';
 
 import 'package:little_world/game/systems/collision/collision_debug_renderer.dart';
 
 import 'package:little_world/game/objects/game_object.dart';
-import 'package:little_world/game/world/camera/game_camera.dart';
+import 'package:little_world/game/rendering/game_camera.dart';
 
 import 'package:little_world/game/rendering/ground/ground_resolver.dart';
 
