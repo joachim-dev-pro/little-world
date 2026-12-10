@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:little_world/game/items/game_items.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 
 import 'package:little_world/game/rendering/character/character_animation_type.dart';
@@ -160,6 +161,27 @@ class _GameScreenState extends State<GameScreen>
         gridPosition: const GridPosition(6, 6),
         character: assets.playerBoy,
       );
+
+
+      // =======================================================================
+      // === === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG ===
+      // DEBUG === === === DEBUG === === === DEBUG === === === DEBUG === === ===
+      // === === === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG
+      // === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG === ===
+
+      _player.inventory.add(GameItems.berry, 3);
+
+      print(
+        'Baies : ${_player.inventory.quantityOf(GameItems.berry)}',
+      );
+
+      // === === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG ===
+      // DEBUG === === === DEBUG === === === DEBUG === === === DEBUG === === ===
+      // === === === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG
+      // === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG === ===
+      // =======================================================================
+
+
 
       _world = WorldGeneration.createWorld(assets);
 

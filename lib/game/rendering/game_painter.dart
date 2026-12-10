@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:little_world/game/items/inventory_debug_renderer.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 
 import 'package:little_world/game/world/game_assets.dart';
@@ -105,6 +106,11 @@ class GamePainter extends CustomPainter {
     _drawWorldObjects(canvas);
 
     canvas.restore();
+
+    InventoryDebugRenderer.render(
+      canvas,
+      player.inventory,
+    );
   }
 
 

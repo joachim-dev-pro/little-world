@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'package:little_world/game/items/inventory.dart';
 import 'package:little_world/game/objects/categories/character/character_object.dart';
 import 'package:little_world/game/world/grid_position.dart';
 
@@ -15,6 +16,8 @@ class GamePlayer extends CharacterObject{
 
   static const double width = 12;
   static const double height = 12;
+
+  final Inventory inventory = Inventory();
 
   GamePlayer({
     required super.gridPosition,
