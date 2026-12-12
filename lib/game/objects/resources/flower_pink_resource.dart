@@ -41,6 +41,7 @@ class FlowerPinkResource extends ResourceObject
 
           stages: const [
             ResourceStage(
+              actionLabel: 'pick',
               drops: [
                 ResourceDrop(
                   item: GameItems.berry,
@@ -50,6 +51,7 @@ class FlowerPinkResource extends ResourceObject
             ),
 
             ResourceStage(
+              actionLabel: 'pick',
               drops: [
                 ResourceDrop(
                   item: GameItems.stone,
@@ -59,6 +61,7 @@ class FlowerPinkResource extends ResourceObject
             ),
 
             ResourceStage(
+              actionLabel: 'pick',
               drops: [
                 ResourceDrop(
                   item: GameItems.wood,

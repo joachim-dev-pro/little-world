@@ -3,6 +3,7 @@ import 'package:little_world/game/items/inventory.dart';
 import 'package:little_world/game/items/inventory_slot.dart';
 import 'package:little_world/game/objects/characters/character_object.dart';
 import 'package:little_world/game/utils/grid_position.dart';
+import 'package:little_world/game/world/player_stats.dart';
 
 
 class GamePlayer extends CharacterObject{
@@ -17,6 +18,9 @@ class GamePlayer extends CharacterObject{
 
   static const double width = 12;
   static const double height = 12;
+
+  // - Stats
+  final PlayerStats stats = PlayerStats();
 
 
   // - Inventory

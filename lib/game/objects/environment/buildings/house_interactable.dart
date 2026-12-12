@@ -1,17 +1,21 @@
 import 'dart:ui';
 
+import 'package:little_world/game/items/game_items.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
 
 import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/game/objects/resources/resource_drop.dart';
+import 'package:little_world/game/objects/resources/resource_object.dart';
+import 'package:little_world/game/objects/resources/resource_stage.dart';
 import 'package:little_world/game/utils/grid_footprint.dart';
 import 'package:little_world/game/utils/sprite_placement.dart';
 import 'package:little_world/game/assets/sprites/environment/house_sprites.dart';
 
 
-class HouseInteractable extends GameObject
+class HouseInteractable extends ResourceObject
     implements Collidable, Renderable, Interactive {
 
   static const int spriteCellSize = 16;
@@ -36,6 +40,28 @@ class HouseInteractable extends GameObject
           spritePlacement: placement,
           category: GameObjectCategory.environment,
           isStatic: true,
+
+          stages: const [
+            ResourceStage(
+              actionLabel: 'pick',
+              drops: [
+                ResourceDrop(
+                  item: GameItems.berry,
+                  quantity: 210,
+                ),
+              ],
+            ),
+
+            ResourceStage(
+              actionLabel: 'Maison',
+              drops: [
+                ResourceDrop(
+                  item: GameItems.berry,
+                  quantity: 210,
+                ),
+              ],
+            ),
+          ],
         );
 
 
@@ -51,12 +77,14 @@ class HouseInteractable extends GameObject
       );
 
 
+  /*
   @override
   void interact(GameObject interactor) {
     if (!isActive) return;
 
     isActive = false;
   }
+  */
 
 
   @override

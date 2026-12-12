@@ -112,13 +112,6 @@ class GamePainter extends CustomPainter {
     );
 
     canvas.restore();
-
-    /*
-    InventoryDebugRenderer.render(
-      canvas,
-      player.inventory,
-    );
-    */
   }
 
 
@@ -188,8 +181,13 @@ class GamePainter extends CustomPainter {
 
   // Interaction UI
   void _drawInteractionHint(Canvas canvas) {
+    final target = interactionTarget;
+    if (target == null) return;
+
+    final label = 'E - ${target.interactionLabel}';
+
     final textSpan = TextSpan(
-      text: 'E - Interact',
+      text: label,
       style: const TextStyle(
         color: Color(0xFFFFFFFF),
         fontSize: 8,

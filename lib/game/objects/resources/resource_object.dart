@@ -24,29 +24,46 @@ class ResourceObject extends GameObject
 
 
   @override
+  String get interactionLabel =>
+      isActive && _currentStage < stages.length
+          ? stages[_currentStage].actionLabel
+          : '';
+
+
+  @override
   void interact(GameObject interactor) {
     if (!isActive) return;
     if (interactor is! GamePlayer) return;
+    if (_currentStage >= stages.length) return;
 
     // Stage cible
     final stage = stages[_currentStage];
 
+    // Vérifier les resources nécessaires
+    if (stage.requiredItem != null) {
+      if (!interactor.inventory.has(
+        stage.requiredItem!,
+        stage.requiredQuantity,
+      ))
+        {return;}
+    }
+
     // Tenter d'ajouter toutes les récompenses
-    final success = interactor.inventory.tryAddAll(stage.drops);
-    if (!success) return;
+    if (!interactor.inventory.tryAddAll(stage.drops))
+      {return;}
 
-    // Distribution des ressources
-    //for (final drop in stage.drops) {
-    //  interactor.inventory.add(
-    //    drop.item,
-    //    drop.quantity,
-    //  );
-    //}
+    // Consommer les resources nécessaires
+    if (stage.requiredItem != null) {
+      interactor.inventory.remove(
+        stage.requiredItem!,
+        stage.requiredQuantity,
+      );
+    }
 
-    // Passage au stage suivant
+    // Passage a l'état suivant
     _currentStage++;
 
-    // Désactiver la ressource épuisée
+    // Désactiver la ressource (si épuisée)
     if (_currentStage >= stages.length) {
       isActive = false;
     }
