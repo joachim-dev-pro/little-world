@@ -135,4 +135,18 @@ class VegetationSprites {
     spriteCellSize * 1,
     spriteCellSize * 2,
   );
+
+  static const Rect flowerPinkStage2 = Rect.fromLTWH(
+    spriteCellSize * 13,
+    spriteCellSize * 10,
+    spriteCellSize * 1,
+    spriteCellSize * 2,
+  );
+
+  static const Rect flowerPinkStage3 = Rect.fromLTWH(
+    spriteCellSize * 14,
+    spriteCellSize * 10,
+    spriteCellSize * 1,
+    spriteCellSize * 2,
+  );
 }

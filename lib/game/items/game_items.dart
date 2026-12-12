@@ -1,4 +1,6 @@
+import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
 import 'package:little_world/game/items/item_definition.dart';
+import 'package:little_world/game/items/item_icon.dart';
 
 
 class GameItems {
@@ -6,6 +8,9 @@ class GameItems {
     id: 'berry',
     name: 'Baie',
     maxStack: 99,
+    icon: ItemIcon(
+      source: VegetationSprites.flowerPink,
+    ),
   );
 
   static const wood = ItemDefinition(

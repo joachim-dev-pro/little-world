@@ -8,5 +8,5 @@ class ResourceDrop {
   const ResourceDrop({
     required this.item,
     required this.quantity,
-  });
+  }) : assert(quantity > 0);
 }

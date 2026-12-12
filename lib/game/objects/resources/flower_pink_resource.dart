@@ -9,6 +9,7 @@ import 'package:little_world/game/objects/components/renderable.dart';
 import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
 
 import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/game/objects/resources/resource_stage.dart';
 import 'package:little_world/game/utils/grid_footprint.dart';
 import 'package:little_world/game/utils/sprite_placement.dart';
 
@@ -37,10 +38,33 @@ class FlowerPinkResource extends ResourceObject
           spritePlacement: placement,
           category: GameObjectCategory.resource,
           isStatic: true,
-          drops: const [
-            ResourceDrop(
-              item: GameItems.berry,
-              quantity: 3,
+
+          stages: const [
+            ResourceStage(
+              drops: [
+                ResourceDrop(
+                  item: GameItems.berry,
+                  quantity: 3,
+                ),
+              ],
+            ),
+
+            ResourceStage(
+              drops: [
+                ResourceDrop(
+                  item: GameItems.stone,
+                  quantity: 2,
+                ),
+              ],
+            ),
+
+            ResourceStage(
+              drops: [
+                ResourceDrop(
+                  item: GameItems.wood,
+                  quantity: 4,
+                ),
+              ],
             ),
           ],
         );
@@ -62,9 +86,16 @@ class FlowerPinkResource extends ResourceObject
   void render(Canvas canvas, GameAssets assets) {
     if (!isActive) return;
 
+    final source = switch (currentStage) {
+      0 => VegetationSprites.flowerPink,
+      1 => VegetationSprites.flowerPinkStage2,
+      2 => VegetationSprites.flowerPinkStage3,
+      _ => VegetationSprites.flowerPink,
+    };
+
     assets.vegetationSheet.draw(
       canvas,
-      source: VegetationSprites.flowerPink,
+      source: source,
       destination: bounds,
     );
   }

@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:little_world/game/items/inventory.dart';
+import 'package:little_world/game/items/inventory_slot.dart';
 import 'package:little_world/game/objects/characters/character_object.dart';
 import 'package:little_world/game/utils/grid_position.dart';
 
@@ -17,8 +18,27 @@ class GamePlayer extends CharacterObject{
   static const double width = 12;
   static const double height = 12;
 
+
+  // - Inventory
   final Inventory inventory = Inventory();
 
+  static const int hotbarSize = 10;
+  int _selectedSlotIndex = 0;
+
+  int get selectedSlotIndex => _selectedSlotIndex;
+
+  InventorySlot get selectedSlot =>
+      inventory.slots[_selectedSlotIndex];
+
+  void selectSlot(int index) {
+    if (index < 0 || index >= hotbarSize) return;
+    if (index >= inventory.capacity) return;
+
+    _selectedSlotIndex = index;
+  }
+
+
+  // - Constructor
   GamePlayer({
     required super.gridPosition,
     required super.character,

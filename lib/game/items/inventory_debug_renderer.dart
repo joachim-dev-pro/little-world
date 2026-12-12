@@ -1,11 +1,8 @@
-
-
-
-
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:little_world/game/items/inventory.dart';
+
 
 class InventoryDebugRenderer {
   static void render(
@@ -15,7 +12,9 @@ class InventoryDebugRenderer {
     const padding = 6.0;
     const lineHeight = 12.0;
 
-    final entries = inventory.items.entries.toList();
+    final entries = inventory.slots
+        .where((slot) => !slot.isEmpty)
+        .toList();
 
     Paint backgroundPaint = Paint()
       ..color = Color(0xDD172C27);
@@ -30,7 +29,7 @@ class InventoryDebugRenderer {
         ? ['Inventaire vide']
         : entries.map(
             (entry) =>
-                '${entry.key.name} : ${entry.value}',
+                '${entry.item!.name} : ${entry.quantity}',
           ).toList();
 
     final width = 105.0;

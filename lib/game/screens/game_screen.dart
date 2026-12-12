@@ -207,6 +207,8 @@ class _GameScreenState extends State<GameScreen>
     FocusNode node,
     KeyEvent event,
   ) {
+
+    // Interaction
     final key = event.logicalKey;
 
     if (key == LogicalKeyboardKey.keyE) {
@@ -217,6 +219,18 @@ class _GameScreenState extends State<GameScreen>
       return KeyEventResult.handled;
     }
 
+    // Inventory selection
+    final hotbarIndex = _getHotbarIndex(key);
+
+    if (hotbarIndex != null) {
+      if (event is KeyDownEvent && _gameReady) {
+        _player.selectSlot(hotbarIndex);
+      }
+
+      return KeyEventResult.handled;
+    }
+
+    // Movement
     final movementKeys = {
       LogicalKeyboardKey.arrowUp,
       LogicalKeyboardKey.arrowDown,
@@ -245,6 +259,33 @@ class _GameScreenState extends State<GameScreen>
     }
 
     return KeyEventResult.ignored;
+  }
+
+
+
+  // ==============================
+  // INVENTORY INPUT
+  // ==============================
+
+  int? _getHotbarIndex(LogicalKeyboardKey key) {
+    const keys = [
+      LogicalKeyboardKey.digit1,
+      LogicalKeyboardKey.digit2,
+      LogicalKeyboardKey.digit3,
+      LogicalKeyboardKey.digit4,
+      LogicalKeyboardKey.digit5,
+      LogicalKeyboardKey.digit6,
+      LogicalKeyboardKey.digit7,
+      LogicalKeyboardKey.digit8,
+      LogicalKeyboardKey.digit9,
+      LogicalKeyboardKey.digit0,
+    ];
+
+    final index = keys.indexOf(key);
+
+    return index == -1
+        ? null
+        : index;
   }
 
 
