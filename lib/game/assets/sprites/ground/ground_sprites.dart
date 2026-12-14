@@ -106,4 +106,8 @@ class GroundSprites {
   static final Rect wdIntCornerTopR = tile(5, 22);
   static final Rect wdIntCornerBottomL = tile(4, 23);
   static final Rect wdIntCornerBottomR = tile(5, 23);
+
+
+  // === FARM PLOT ===
+  static final Rect plotSprite = tile(15, 4);
 }

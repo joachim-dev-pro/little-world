@@ -65,6 +65,9 @@ class Inventory {
   /// === Tout ajouter ou rien :
   /// === inventaire modifié si tout rentre
   bool tryAddAll(List<ResourceDrop> drops) {
+    return tryConsumeAndAddAll(drops: drops);
+
+    /*
     final simulated = [
       for (final slot in _slots)
         InventorySlot(
@@ -89,7 +92,84 @@ class Inventory {
     }
 
     return true;
+    */
   }
+
+
+
+
+  bool tryConsumeAndAddAll({
+    ItemDefinition? requiredItem,
+    int requiredQuantity = 1,
+    required List<ResourceDrop> drops,
+  }) {
+    if (requiredItem != null && requiredQuantity <= 0) {
+      return false;
+    }
+
+    final simulated = [
+      for (final slot in _slots)
+        InventorySlot(
+          item: slot.item,
+          quantity: slot.quantity,
+        ),
+    ];
+
+    // 1. Simuler la consommation.
+    if (requiredItem != null) {
+      if (!_removeFrom(simulated, requiredItem, requiredQuantity)) {
+        return false;
+      }
+    }
+
+    // 2. Simuler l'ajout des récompenses.
+    for (final drop in drops) {
+      if (drop.quantity <= 0) return false;
+
+      if (_insert(simulated, drop.item, drop.quantity) > 0) {
+        return false;
+      }
+    }
+
+    // 3. Valider : remplacer les vrais emplacements.
+    for (var i = 0; i < _slots.length; i++) {
+      _slots[i]
+        ..item = simulated[i].item
+        ..quantity = simulated[i].quantity;
+    }
+
+    return true;
+  }
+
+  static bool _removeFrom(
+    List<InventorySlot> slots,
+    ItemDefinition item,
+    int quantity,
+  ) {
+    final available = slots
+        .where((slot) => slot.item == item)
+        .fold(0, (total, slot) => total + slot.quantity);
+
+    if (quantity <= 0 || available < quantity) {
+      return false;
+    }
+
+    var remaining = quantity;
+
+    for (final slot in slots) {
+      if (remaining == 0) break;
+      if (slot.item != item) continue;
+
+      final removed = math.min(remaining, slot.quantity);
+      slot.quantity -= removed;
+      remaining -= removed;
+
+      if (slot.quantity == 0) slot.clear();
+    }
+
+    return true;
+  }
+
 
 
 

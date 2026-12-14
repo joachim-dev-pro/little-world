@@ -4,7 +4,7 @@ import 'package:little_world/game/items/item_definition.dart';
 import 'package:little_world/game/objects/resources/resource_drop.dart';
 
 
-class ResourceStage {
+class HarvestableStage {
   final Rect? sprite;
   final String actionLabel;
 
@@ -13,7 +13,7 @@ class ResourceStage {
 
   final List<ResourceDrop> drops;
 
-  const ResourceStage({
+  const HarvestableStage({
     this.sprite,
     required this.actionLabel,
     this.requiredItem,

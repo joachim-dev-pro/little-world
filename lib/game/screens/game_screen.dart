@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:little_world/game/items/game_items.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
+import 'package:little_world/game/objects/resources/cultivable/cultivable_resource.dart';
 
 import 'package:little_world/game/rendering/character/character_animation_type.dart';
 import 'package:little_world/game/rendering/character/character_loader.dart';
@@ -170,6 +171,7 @@ class _GameScreenState extends State<GameScreen>
       // === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG === ===
 
       _player.inventory.add(GameItems.berry, 3);
+      _player.inventory.add(GameItems.seed, 25);
 
       print(
         'Baies : ${_player.inventory.quantityOf(GameItems.berry)}',
@@ -351,7 +353,14 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 3. Gestion des déplacements
+    // 3. Mise a jour des ressources cultivables
+    for (final object in _world.objects.objects) {
+      if (object is CultivableResource) {
+        changed = object.update(dt) || changed;
+      }
+    }
+
+    // 4. Gestion des déplacements
     var directionChanged = false;
 
     if (!_player.isMoving) {
@@ -375,7 +384,7 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 4. Gestion des interactions
+    // 5. Gestion des interactions
     final newTarget = _interactionSystem.findTarget(
       world: _world,
       interactor: _player,
@@ -399,7 +408,7 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 5. Selection automatique de l'animation
+    // 6. Selection automatique de l'animation
     final newAnimation = _player.isMoving
         ? CharacterAnimationType.run
         : CharacterAnimationType.idle;
@@ -409,10 +418,10 @@ class _GameScreenState extends State<GameScreen>
       changed = true;
     }
 
-    // 6. Caméra
+    // 7. Caméra
     _camera.follow(_player.center, _world.map);
 
-    // 7. Rafraichissement du rendu
+    // 8. Rafraichissement du rendu
     if (changed || directionChanged) {
       setState(() {});
     }

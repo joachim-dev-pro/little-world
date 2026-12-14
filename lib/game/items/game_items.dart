@@ -24,4 +24,10 @@ class GameItems {
     name: 'Pierre',
     maxStack: 99,
   );
+
+  static const seed = ItemDefinition(
+    id: 'seed',
+    name: 'Graine',
+    maxStack: 99,
+  );
 }

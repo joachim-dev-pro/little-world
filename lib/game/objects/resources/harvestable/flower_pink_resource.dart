@@ -1,20 +1,21 @@
 import 'dart:ui';
 
-import 'package:little_world/game/items/game_items.dart';
+import 'package:little_world/game/objects/resources/harvestable/harvestable_resource.dart';
+import 'package:little_world/game/objects/resources/harvestable/harvestable_stage.dart';
 import 'package:little_world/game/objects/resources/resource_drop.dart';
-import 'package:little_world/game/objects/resources/resource_object.dart';
-import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
-import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
 
+import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
 import 'package:little_world/game/assets/game_assets.dart';
-import 'package:little_world/game/objects/resources/resource_stage.dart';
+
+import 'package:little_world/game/items/game_items.dart';
+
 import 'package:little_world/game/utils/grid_footprint.dart';
 import 'package:little_world/game/utils/sprite_placement.dart';
 
 
-class FlowerPinkResource extends ResourceObject
+class FlowerPinkResource extends HarvestableResource
     implements Collidable, Renderable {
 
   static const int spriteCellSize = 16;
@@ -36,12 +37,11 @@ class FlowerPinkResource extends ResourceObject
     required super.gridPosition,
   }) : super(
           spritePlacement: placement,
-          category: GameObjectCategory.resource,
-          isStatic: true,
 
           stages: const [
-            ResourceStage(
-              actionLabel: 'pick',
+            HarvestableStage(
+              sprite: VegetationSprites.flowerPink,
+              actionLabel: 'Cueillir',
               drops: [
                 ResourceDrop(
                   item: GameItems.berry,
@@ -50,8 +50,9 @@ class FlowerPinkResource extends ResourceObject
               ],
             ),
 
-            ResourceStage(
-              actionLabel: 'pick',
+            HarvestableStage(
+              sprite: VegetationSprites.flowerPinkStage2,
+              actionLabel: 'Cueillir',
               drops: [
                 ResourceDrop(
                   item: GameItems.stone,
@@ -60,8 +61,9 @@ class FlowerPinkResource extends ResourceObject
               ],
             ),
 
-            ResourceStage(
-              actionLabel: 'pick',
+            HarvestableStage(
+              sprite: VegetationSprites.flowerPinkStage3,
+              actionLabel: 'Cueillir',
               drops: [
                 ResourceDrop(
                   item: GameItems.wood,
@@ -89,16 +91,12 @@ class FlowerPinkResource extends ResourceObject
   void render(Canvas canvas, GameAssets assets) {
     if (!isActive) return;
 
-    final source = switch (currentStage) {
-      0 => VegetationSprites.flowerPink,
-      1 => VegetationSprites.flowerPinkStage2,
-      2 => VegetationSprites.flowerPinkStage3,
-      _ => VegetationSprites.flowerPink,
-    };
+    final sprite = stages[currentStage].sprite;
+    if (sprite == null) return;
 
     assets.vegetationSheet.draw(
       canvas,
-      source: source,
+      source: sprite,
       destination: bounds,
     );
   }

@@ -26,7 +26,7 @@ class InteractionSystem {
     // Case directement devant le joueur
     final targetTile = interactor.gridPosition.translate(dx, dy);
 
-    for (final object in world.objects.objects) {
+    for (final GameObject object in world.objects.objects) {
       if (!object.isActive) continue;
       if (object is! Interactive) continue;
 
@@ -35,16 +35,21 @@ class InteractionSystem {
       final bool hit;
 
       if (object is Collidable) {
-        final tiles = (object as Collidable)
-            .collisionFootprint
-            .getTiles(object.gridPosition);
+        //final tiles = (object as Collidable)
+        //    .collisionFootprint
+        //    .getTiles(object.gridPosition);
+
+        final collidable = object as Collidable;
         
-        hit = tiles.contains(targetTile);
+        //hit = tiles.contains(targetTile);
+        hit = collidable.collisionFootprint
+            .getTiles(object.gridPosition)
+            .contains(targetTile);
       } else {
         hit = object.gridPosition == targetTile;
       }
 
-      if (hit) return object;
+      if (hit) return object as Interactive;
     }
 
     return null;
