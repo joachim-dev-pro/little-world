@@ -22,8 +22,17 @@ abstract class CharacterObject extends GameObject
   CharacterAnimationType currentAnimation =
       CharacterAnimationType.idle;
 
-    int currentFrame = 0;
-    double _animationTimer = 0;
+  int currentFrame = 0;
+  double _animationTimer = 0;
+
+  bool _isPlayingOnce = false;
+  bool _animationFinished = false;
+
+  bool get isPlayingOneShotAnimation =>
+      _isPlayingOnce && !_animationFinished;
+  
+  bool get isOneShotAnimationFinished =>
+      _isPlayingOnce && _animationFinished;
 
 
   CharacterObject({
@@ -39,50 +48,81 @@ abstract class CharacterObject extends GameObject
   @override
   GridFootprint get collisionFootprint =>
       character.definition.collisionFootprint;
-  
 
-  // === Animation ===
 
-  void setAnimation(CharacterAnimationType animation) {
-    if (currentAnimation == animation) return;
+  // === Animation One Shot ===
+  bool playAnimationOnce(CharacterAnimationType animation) {
+    final data = character.getAnimation(animation);
+    if (data == null) return false;
 
     currentAnimation = animation;
     currentFrame = 0;
     _animationTimer = 0;
+
+    _isPlayingOnce = true;
+    _animationFinished = false;
+
+    return true;
+  }
+  
+
+  // === Animation Loop ===
+  void setAnimation(CharacterAnimationType animation) {
+    if (currentAnimation == animation &&
+        !_isPlayingOnce) {
+          return;
+        }
+
+    currentAnimation = animation;
+    currentFrame = 0;
+    _animationTimer = 0;
+
+    _isPlayingOnce = false;
+    _animationFinished = false;
   }
 
 
+  // === Update ===
   bool update(double deltaTime) {
-    final animation =
-        character.getAnimation(currentAnimation);
+    if (_animationFinished) return false;
 
-    if (animation == null ||
-        animation.data.frameCount <= 1) {
-      currentFrame = 0;
-      return false;
-    }
+    final animation = character.getAnimation(currentAnimation);
+    if (animation == null) return false;
+
+    final frameCount = animation.data.frameCount;
+    if (frameCount <= 0) return false;
+
+    final frameDuration = animation.data.frameDurationMs / 1000;
+    if (frameDuration <= 0) return false;
+
+    if (frameCount == 1 && !_isPlayingOnce) return false;
 
     _animationTimer += deltaTime;
-
-    final frameDuration =
-        animation.data.frameDurationMs / 1000;
 
     final previousFrame = currentFrame;
 
     while (_animationTimer >= frameDuration) {
       _animationTimer -= frameDuration;
 
-      currentFrame =
-          (currentFrame + 1) % animation.data.frameCount;
+      if (_isPlayingOnce) {
+        if (currentFrame < frameCount - 1) {
+          currentFrame++;
+        } else {
+          _animationFinished = true;
+          break;
+        }
+      } else {
+        currentFrame = (currentFrame + 1) % frameCount;
+      }
     }
 
-    return currentFrame != previousFrame;
+    return currentFrame != previousFrame ||
+                          _animationFinished;
   }
 
 
 
   // === RENDER ===
-  
   @override
   void render(Canvas canvas, GameAssets assets) {
     final animation =

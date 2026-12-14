@@ -73,6 +73,7 @@ class _GameScreenState extends State<GameScreen>
   final InteractionSystem _interactionSystem = InteractionSystem();
 
   Interactive? _interactionTarget;
+  Interactive? _pendingInteractionTarget;
 
   bool _interactRequested = false;
   bool _gameReady = false;
@@ -160,7 +161,7 @@ class _GameScreenState extends State<GameScreen>
 
       _player = GamePlayer(
         gridPosition: const GridPosition(6, 6),
-        character: assets.playerBoy,
+        character: assets.playerGirl,
       );
 
 
@@ -360,10 +361,23 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 4. Gestion des déplacements
+    // 4. Interaction en attente
+    if (_pendingInteractionTarget != null &&
+        _player.isOneShotAnimationFinished) {
+      _interactionSystem.interact(
+        target: _pendingInteractionTarget,
+        interactor: _player,
+      );
+
+      _pendingInteractionTarget = null;
+      changed = true;
+    }
+
+    // 5. Gestion des déplacements
     var directionChanged = false;
 
-    if (!_player.isMoving) {
+    if (!_player.isMoving &&
+        _pendingInteractionTarget == null) {
       final direction = _getMovementDirection();
 
       if (direction != null) {
@@ -384,7 +398,7 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 5. Gestion des interactions
+    // 6. Recherche de la cible d'interactions
     final newTarget = _interactionSystem.findTarget(
       world: _world,
       interactor: _player,
@@ -395,33 +409,49 @@ class _GameScreenState extends State<GameScreen>
       changed = true;
     }
 
+    // 7. Déclenchement d'une interaction
     if (_interactRequested) {
       _interactRequested = false;
 
-      if (_interactionTarget != null) {
+      if (!_player.isMoving &&
+          _pendingInteractionTarget == null &&
+          _interactionTarget != null) {
+        final started = _player.playAnimationOnce(
+          CharacterAnimationType.interact,
+        );
+
+        if (started) {
+          _pendingInteractionTarget = _interactionTarget;
+          changed = true;
+        }
+
+        /*
         _interactionSystem.interact(
           target: _interactionTarget,
           interactor: _player,
         );
 
         changed = true;
+        */
       }
     }
 
-    // 6. Selection automatique de l'animation
-    final newAnimation = _player.isMoving
-        ? CharacterAnimationType.run
-        : CharacterAnimationType.idle;
+    // 8. Selection automatique de l'animation
+    if (_pendingInteractionTarget == null) {
+      final newAnimation = _player.isMoving
+          ? CharacterAnimationType.run
+          : CharacterAnimationType.idle;
 
-    if (_player.currentAnimation != newAnimation) {
-      _player.setAnimation(newAnimation);
-      changed = true;
+      if (_player.currentAnimation != newAnimation) {
+        _player.setAnimation(newAnimation);
+        changed = true;
+      }
     }
 
-    // 7. Caméra
+    // 9. Caméra
     _camera.follow(_player.center, _world.map);
 
-    // 8. Rafraichissement du rendu
+    // 10. Rafraichissement du rendu
     if (changed || directionChanged) {
       setState(() {});
     }

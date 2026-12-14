@@ -79,6 +79,29 @@ class PlayerGirl {
           MovementDirection.left: 39,
         },
       ),
+
+      // === INTERACT ===
+      CharacterAnimationType.interact: CharacterAnimationData(
+        assetPath: 'assets/images/characters/UniLPC/Player_Girl.png',
+
+        frameWidth: 48, frameHeight: 64,
+        frameCount: 6, frameDurationMs: 100,
+        
+        marginX: 8,
+        marginY: 8,
+        spacingX: 16,
+
+        pivotX: 24,
+        pivotY: 56,
+        renderScale: 0.28,
+
+        directionRows: {
+          MovementDirection.down: 14,
+          MovementDirection.right: 15,
+          MovementDirection.up: 12,
+          MovementDirection.left: 13,
+        },
+      ),
     },
   );
 }

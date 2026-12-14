@@ -62,6 +62,7 @@ class PlayerBoy {
 
         frameWidth: 48, frameHeight: 64,
         frameCount: 7, frameDurationMs: 100,
+        //frameCount: 9, frameDurationMs: 100,
         
         marginX: 8,
         marginY: 8,
@@ -76,6 +77,34 @@ class PlayerBoy {
           MovementDirection.right: 41,
           MovementDirection.up: 38,
           MovementDirection.left: 39,
+
+          //MovementDirection.down: 10,
+          //MovementDirection.right: 11,
+          //MovementDirection.up: 8,
+          //MovementDirection.left: 9,
+        },
+      ),
+
+      // === INTERACT ===
+      CharacterAnimationType.interact: CharacterAnimationData(
+        assetPath: 'assets/images/characters/UniLPC/Player_Boy.png',
+
+        frameWidth: 48, frameHeight: 64,
+        frameCount: 6, frameDurationMs: 100,
+        
+        marginX: 8,
+        marginY: 8,
+        spacingX: 16,
+
+        pivotX: 24,
+        pivotY: 56,
+        renderScale: 0.28,
+
+        directionRows: {
+          MovementDirection.down: 14,
+          MovementDirection.right: 15,
+          MovementDirection.up: 12,
+          MovementDirection.left: 13,
         },
       ),
     },
