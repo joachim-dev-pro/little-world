@@ -1,14 +1,12 @@
 import 'dart:ui';
 
 import 'package:little_world/game/assets/game_assets.dart';
-import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
 import 'package:little_world/game/assets/sprites/ground/ground_sprites.dart';
-import 'package:little_world/game/items/game_items.dart';
+
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
 import 'package:little_world/game/objects/resources/cultivable/cultivable_resource.dart';
-import 'package:little_world/game/objects/resources/cultivable/cultivation_step.dart';
-import 'package:little_world/game/objects/resources/resource_drop.dart';
+
 import 'package:little_world/game/utils/grid_footprint.dart';
 import 'package:little_world/game/utils/sprite_placement.dart';
 
@@ -16,14 +14,6 @@ import 'package:little_world/game/utils/sprite_placement.dart';
 class FarmPlot extends CultivableResource
     implements Collidable, Renderable {
   static const int tileSize = 16;
-
-  // Position et taille de la plante par rapport à la parcelle.
-  /*
-  static const SpritePlacement plantPlacement = SpritePlacement(
-    offset: Offset(0, -8),
-    size: Size(16, 24),
-  );
-  */
 
   static const SpritePlacement plantPlacement =
       SpritePlacement(
@@ -44,34 +34,8 @@ class FarmPlot extends CultivableResource
             offset: Offset.zero,
             size: Size(16, 16),
           ),
-          initialSprite: null,
-          steps: [
-            CultivationStep(
-              actionLabel: 'Planter',
-              requiredItem: GameItems.seed,
-              sprite: VegetationSprites.flowerPinkStage3,
-            ),
-            CultivationStep(
-              actionLabel: 'Arroser',
-              duration: Duration(seconds: 30),
-              sprite: VegetationSprites.flowerPinkStage2,
-            ),
-            CultivationStep(
-              actionLabel: 'Arroser',
-              duration: Duration(seconds: 30),
-              sprite: VegetationSprites.flowerPink,
-            ),
-            CultivationStep(
-              actionLabel: 'Récolter',
-              drops: [
-                ResourceDrop(
-                  item: GameItems.berry,
-                  quantity: 3,
-                ),
-              ],
-            ),
-          ],
         );
+
 
   @override
   GridFootprint get collisionFootprint => const GridFootprint(
@@ -83,16 +47,17 @@ class FarmPlot extends CultivableResource
         ),
       );
 
+
   @override
   void render(Canvas canvas, GameAssets assets) {
-    // Parcelle agricole.
+    // Parcelle agricole
     assets.groundSheet.draw(
       canvas,
       source: GroundSprites.plotSprite,
       destination: bounds,
     );
 
-    // Plante.
+    // Plante
     final plantSprite = currentSprite;
     if (plantSprite == null) return;
 
