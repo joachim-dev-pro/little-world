@@ -32,7 +32,7 @@ class BobDino {
 
         pivotX: 16, pivotY: 56,
 
-        renderScale: 1.0,
+        //renderScale: 1.0,
 
         directionRows: {
           MovementDirection.down: 1,
@@ -57,7 +57,7 @@ class BobDino {
         frameWidth: 128, frameHeight: 128,
         frameCount: 16, frameDurationMs: 40,
         pivotX: 64, pivotY: 113,
-        renderScale: 0.28,
+        //renderScale: 0.28,
 
         directionRows: {
           MovementDirection.down: 0,

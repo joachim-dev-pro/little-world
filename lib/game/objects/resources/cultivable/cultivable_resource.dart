@@ -1,7 +1,3 @@
-import 'dart:ui';
-
-import 'package:little_world/game/items/seed_definition.dart';
-
 import 'package:little_world/game/objects/characters/game_player.dart';
 import 'package:little_world/game/objects/game_object.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
@@ -9,6 +5,9 @@ import 'package:little_world/game/objects/components/interactive.dart';
 import 'package:little_world/game/objects/resources/cultivable/cultivation_definition.dart';
 import 'package:little_world/game/objects/resources/cultivable/cultivation_step.dart';
 import 'package:little_world/game/objects/resources/resource_object.dart';
+
+import 'package:little_world/game/items/seed_definition.dart';
+import 'package:little_world/game/utils/sprite_definition.dart';
 
 
 abstract class CultivableResource extends ResourceObject
@@ -19,8 +18,8 @@ abstract class CultivableResource extends ResourceObject
   int _currentStep = 0;
   int get currentStep => _currentStep;
 
-  Rect? _currentSprite;
-  Rect? get currentSprite => _currentSprite;
+  SpriteDefinition? _currentSprite;
+  SpriteDefinition? get currentSprite => _currentSprite;
 
   double _remainingSeconds = 0;
   bool get isWaiting => _remainingSeconds > 0;

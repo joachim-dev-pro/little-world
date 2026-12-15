@@ -1,9 +1,9 @@
-import 'dart:ui';
 import 'package:little_world/game/objects/resources/cultivable/cultivation_step.dart';
+import 'package:little_world/game/utils/sprite_definition.dart';
 
 
 class CultivationDefinition {
-  final Rect initialPlantSprite;
+  final SpriteDefinition initialPlantSprite;
   final List<CultivationStep> steps;
 
   const CultivationDefinition({

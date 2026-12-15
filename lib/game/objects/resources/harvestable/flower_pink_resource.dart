@@ -18,7 +18,7 @@ import 'package:little_world/game/utils/sprite_placement.dart';
 class FlowerPinkResource extends HarvestableResource
     implements Collidable, Renderable {
 
-  static const int spriteCellSize = 16;
+  static const int spriteCellSize = 16; 
 
   static const SpritePlacement placement =
       SpritePlacement(
@@ -36,7 +36,7 @@ class FlowerPinkResource extends HarvestableResource
   FlowerPinkResource({
     required super.gridPosition,
   }) : super(
-          spritePlacement: placement,
+          spritePlacement: VegetationSprites.flowerPink.placement,
 
           stages: const [
             HarvestableStage(
@@ -96,8 +96,10 @@ class FlowerPinkResource extends HarvestableResource
 
     assets.vegetationSheet.draw(
       canvas,
-      source: sprite,
-      destination: bounds,
+      source: sprite.source,
+      destination: sprite.placement.getRect(
+        Offset(bounds.left, bounds.top),
+      ),
     );
   }
 }

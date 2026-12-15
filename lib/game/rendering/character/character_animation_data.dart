@@ -16,7 +16,7 @@ class CharacterAnimationData{
 
   final double pivotX;
   final double pivotY;
-  final double renderScale;
+  //final double renderScale;
 
   final Map<MovementDirection, int> directionRows;
   final Map<MovementDirection, double> directionRotations;
@@ -37,7 +37,7 @@ class CharacterAnimationData{
 
     required this.pivotX,
     required this.pivotY,
-    required this.renderScale,
+    //required this.renderScale,
 
     required this.directionRows,
     this.directionRotations = const{},

@@ -1,3 +1,4 @@
+import 'package:little_world/game/assets/sprites/environment/plant_sprites.dart';
 import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
 
 import 'package:little_world/game/items/item_definition.dart';
@@ -14,9 +15,9 @@ class GameItems {
     id: 'berry',
     name: 'Baie',
     maxStack: 99,
-    icon: ItemIcon(
-      source: VegetationSprites.flowerPink,
-    ),
+    //icon: ItemIcon(
+    //  source: VegetationSprites.flowerPink,
+    //),
   );
 
   static const wood = ItemDefinition(
@@ -31,22 +32,67 @@ class GameItems {
     maxStack: 99,
   );
 
-  static const seed = SeedDefinition(
-    id: 'seed',
-    name: 'Graine',
+  static const seedA = SeedDefinition(
+    id: 'seed_a',
+    name: 'Graine de plante A',
     maxStack: 99,
     cultivation: CultivationDefinition(
-      initialPlantSprite: VegetationSprites.flowerPinkStage3,
+      initialPlantSprite: PlantSprites.plantA4,
       steps: [
         CultivationStep(
           actionLabel: 'Arroser',
-          duration: Duration(seconds: 30),
-          sprite: VegetationSprites.flowerPinkStage2,
+          duration: Duration(seconds: 8),
+          sprite: PlantSprites.plantA3,
         ),
         CultivationStep(
           actionLabel: 'Arroser',
-          duration: Duration(seconds: 30),
-          sprite: VegetationSprites.flowerPink,
+          duration: Duration(seconds: 8),
+          sprite: PlantSprites.plantA2,
+        ),
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: PlantSprites.plantA1,
+        ),
+        CultivationStep(
+          actionLabel: 'Récolter',
+          drops: [
+            ResourceDrop(
+              item: GameItems.berry,
+              quantity: 3,
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  static const seedB = SeedDefinition(
+    id: 'seed_b',
+    name: 'Graine de plante B',
+    maxStack: 99,
+    cultivation: CultivationDefinition(
+      initialPlantSprite: PlantSprites.treeA5,
+      steps: [
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: PlantSprites.treeA4,
+        ),
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: PlantSprites.treeA3,
+        ),
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: PlantSprites.treeA2,
+        ),
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: PlantSprites.treeA1,
         ),
         CultivationStep(
           actionLabel: 'Récolter',

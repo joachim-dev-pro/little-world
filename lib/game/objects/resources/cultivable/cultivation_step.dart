@@ -1,12 +1,11 @@
-import 'dart:ui';
-
 import 'package:little_world/game/items/item_definition.dart';
 import 'package:little_world/game/objects/resources/resource_drop.dart';
+import 'package:little_world/game/utils/sprite_definition.dart';
 
 
 class CultivationStep {
   final String actionLabel;
-  final Rect? sprite;
+  final SpriteDefinition? sprite;
 
   final Duration duration;
 

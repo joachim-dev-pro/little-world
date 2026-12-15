@@ -39,7 +39,7 @@ class Pietro {
         frameWidth: 128, frameHeight: 128,
         frameCount: 16, frameDurationMs: 60,
         pivotX: 64, pivotY: 113,
-        renderScale: 0.28,
+        //renderScale: 0.28,
 
         directionRows: {
           MovementDirection.down: 0,
@@ -56,7 +56,7 @@ class Pietro {
         frameWidth: 128, frameHeight: 128,
         frameCount: 16, frameDurationMs: 40,
         pivotX: 64, pivotY: 113,
-        renderScale: 0.28,
+        //renderScale: 0.28,
 
         directionRows: {
           MovementDirection.down: 0,

@@ -1,34 +1,30 @@
 import 'package:flutter/material.dart';
+
 import 'package:little_world/game/utils/grid_footprint.dart';
 import 'package:little_world/game/utils/movement_direction.dart';
 import 'package:little_world/game/utils/sprite_placement.dart';
 
-import '../../../rendering/character/character_animation_data.dart';
-import '../../../rendering/character/character_animation_type.dart';
-import '../../../rendering/character/character_definition.dart';
+import 'package:little_world/game/rendering/character/character_animation_data.dart';
+import 'package:little_world/game/rendering/character/character_animation_type.dart';
+import 'package:little_world/game/rendering/character/character_definition.dart';
 
 class PlayerBoy {
+  static const scale = 0.28;
+
+  static const placement = SpritePlacement(
+    offset: Offset(scale, -8 * scale),
+    size: Size(48 * scale, 64 * scale),
+  );
+
   static const definition = CharacterDefinition(
     name: 'PlayerBoy',
-    
-    spritePlacement: SpritePlacement(
-      offset: Offset(
-        6 - 24 * 0.28 ,
-        12 - 56 * 0.28,
-      ),
-      size: Size(
-        48 * 0.28,
-        64 * 0.28,
-      ),
-    ),
+    spritePlacement: placement,
 
     collisionFootprint: GridFootprint(
-      bounds: Rect.fromLTWH(
-        6, 4,
-        20, 9,
-      ),
+      bounds: Rect.fromLTWH( 6, 4, 20, 9),
     ),
 
+    renderScale: scale,
 
     animations: {
  
@@ -45,7 +41,7 @@ class PlayerBoy {
 
         pivotX: 24,
         pivotY: 56,
-        renderScale: 0.28,
+        //renderScale: 0.28,
 
 
         directionRows: {
@@ -70,7 +66,7 @@ class PlayerBoy {
 
         pivotX: 24,
         pivotY: 56,
-        renderScale: 0.28,
+        //renderScale: 0.28,
 
         directionRows: {
           MovementDirection.down: 40,
@@ -98,7 +94,7 @@ class PlayerBoy {
 
         pivotX: 24,
         pivotY: 56,
-        renderScale: 0.28,
+        //renderScale: 0.28,
 
         directionRows: {
           MovementDirection.down: 14,

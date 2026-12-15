@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:little_world/game/objects/characters/npc.dart';
-//import 'package:little_world/game/objects/categories/environment/buildings/house.dart';
+import 'package:little_world/game/objects/environment/buildings/house.dart';
 import 'package:little_world/game/objects/environment/vegetation/grass.dart';
 import 'package:little_world/game/objects/environment/vegetation/green_forest_tree.dart';
 import 'package:little_world/game/objects/environment/vegetation/red_tree.dart';
@@ -88,7 +88,7 @@ class WorldGeneration {
     FarmPlot(gridPosition: const GridPosition(12, 5)),
 
     // -- Buildings --
-    //HouseInteractable(gridPosition: const GridPosition(11, 1)),
+    House(gridPosition: const GridPosition(30, 2)),
   ];
 
 

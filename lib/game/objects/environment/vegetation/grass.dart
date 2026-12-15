@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:little_world/game/objects/components/renderable.dart';
 import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/utils/sprite_definition.dart';
 
 import 'package:little_world/game/utils/sprite_placement.dart';
 import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
@@ -21,7 +22,7 @@ class Grass extends GameObject
 
   static final Random _random = Random();
 
-  final Rect sprite;
+  final SpriteDefinition sprite;
 
   Grass({
     required super.gridPosition,
@@ -29,7 +30,7 @@ class Grass extends GameObject
           _random.nextInt(VegetationSprites.grasses.length)
         ],
         super(
-          spritePlacement: placement,
+          spritePlacement: VegetationSprites.grassPlacement,
           category: GameObjectCategory.environment,
           isStatic: true,
         );
@@ -38,8 +39,11 @@ class Grass extends GameObject
   void render(Canvas canvas, GameAssets assets) {
     assets.vegetationSheet.draw(
       canvas,
-      source: sprite,
-      destination: bounds,
+      source: sprite.source,
+      //destination: bounds,
+      destination: sprite.placement.getRect(
+        Offset(bounds.left, bounds.top),
+      ),
     );
   }
 }

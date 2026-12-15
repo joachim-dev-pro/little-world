@@ -6,17 +6,18 @@ import 'package:little_world/game/utils/sprite_placement.dart';
 
 class CharacterDefinition {
   final String name;
+  final SpritePlacement spritePlacement;
+  final GridFootprint collisionFootprint;
+  final double renderScale;
 
   final Map<CharacterAnimationType, CharacterAnimationData> animations;
 
-  final SpritePlacement spritePlacement;
-  final GridFootprint collisionFootprint;
-
   const CharacterDefinition({
     required this.name,
-    required this.animations,
     required this.spritePlacement,
     required this.collisionFootprint,
+    this.renderScale = 1.0,
+    required this.animations,
   });
 
 

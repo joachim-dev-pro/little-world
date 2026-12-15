@@ -7,6 +7,7 @@ class GameAssets {
 
   final SpriteSheet vegetationSheet;
   final SpriteSheet houseSheet;
+  final SpriteSheet plantSheet;
 
   final LoadedCharacter playerBoy;
   final LoadedCharacter playerGirl;
@@ -21,6 +22,7 @@ class GameAssets {
     
     required this.vegetationSheet,
     required this.houseSheet,
+    required this.plantSheet,
 
     required this.playerBoy,
     required this.playerGirl,

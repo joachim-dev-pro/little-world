@@ -15,17 +15,22 @@ class FarmPlot extends CultivableResource
     implements Collidable, Renderable {
   static const int tileSize = 16;
 
+  /*
   static const SpritePlacement plantPlacement =
       SpritePlacement(
         offset: Offset(
-          tileSize * 0.24,
-          tileSize * -0.36,
+          tileSize * 0.10,
+          tileSize * -0.50,
+          //-8, -32,
         ),
         size: Size(
-          tileSize * 0.5,
-          tileSize * 1,
+          tileSize * .75,
+          tileSize * 1.25,
+          //32, 48,
         ),
       );
+  */
+
 
   FarmPlot({
     required super.gridPosition,
@@ -61,10 +66,11 @@ class FarmPlot extends CultivableResource
     final plantSprite = currentSprite;
     if (plantSprite == null) return;
 
-    assets.vegetationSheet.draw(
+    assets.plantSheet.draw(
       canvas,
-      source: plantSprite,
-      destination: plantPlacement.getRect(position),
+      source: plantSprite.source,
+      //destination: plantPlacement.getRect(position),
+      destination: plantSprite.placement.getRect(Offset(bounds.left, bounds.top)),
     );
   }
 }

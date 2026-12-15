@@ -53,6 +53,7 @@ class _GameScreenState extends State<GameScreen>
   // Environment =============
   late final Future<SpriteSheet> _vegetationFuture;
   late final Future<SpriteSheet> _houseFuture;
+  late final Future<SpriteSheet> _plantFuture;
 
   // Characters ==============
   late final Future<LoadedCharacter> _playerBoyFuture;
@@ -118,10 +119,13 @@ class _GameScreenState extends State<GameScreen>
 
     // - Environment
     _vegetationFuture = SpriteSheet
-        .load('assets/images/pixel_crawler/environment/props/Vegetation.png');
+        .load('assets/images/environment/Vegetation.png');
 
     _houseFuture = SpriteSheet
         .load('assets/images/buildings/House.png');
+
+    _plantFuture = SpriteSheet
+        .load('assets/images/environment/Plants.png');
     //
     
 
@@ -136,6 +140,7 @@ class _GameScreenState extends State<GameScreen>
 
       _vegetationFuture,
       _houseFuture,
+      _plantFuture,
 
       _playerBoyFuture,
       _playerGirlFuture,
@@ -150,13 +155,14 @@ class _GameScreenState extends State<GameScreen>
 
         vegetationSheet: loaded[1] as SpriteSheet,
         houseSheet: loaded[2] as SpriteSheet,
+        plantSheet: loaded[3] as SpriteSheet,
 
-        playerBoy: loaded[3] as LoadedCharacter,
-        playerGirl: loaded[4] as LoadedCharacter,
-        reptus: loaded[5] as LoadedCharacter,
+        playerBoy: loaded[4] as LoadedCharacter,
+        playerGirl: loaded[5] as LoadedCharacter,
+        reptus: loaded[6] as LoadedCharacter,
 
-        pietro: loaded[6] as LoadedCharacter,
-        bobDino: loaded[7] as LoadedCharacter,
+        pietro: loaded[7] as LoadedCharacter,
+        bobDino: loaded[8] as LoadedCharacter,
       );
 
       _player = GamePlayer(
@@ -172,11 +178,14 @@ class _GameScreenState extends State<GameScreen>
       // === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG === ===
 
       _player.inventory.add(GameItems.berry, 3);
-      _player.inventory.add(GameItems.seed, 25);
+      _player.inventory.add(GameItems.seedA, 25);
+      _player.inventory.add(GameItems.seedB, 25);
 
-      print(
+      print([
         'Baies : ${_player.inventory.quantityOf(GameItems.berry)}',
-      );
+        'Graines B : ${_player.inventory.quantityOf(GameItems.seedA)}',
+        'Graines A : ${_player.inventory.quantityOf(GameItems.seedB)}',
+      ]);
 
       // === === DEBUG === === === DEBUG === === === DEBUG === === === DEBUG ===
       // DEBUG === === === DEBUG === === === DEBUG === === === DEBUG === === ===
@@ -513,7 +522,7 @@ class _GameScreenState extends State<GameScreen>
                 painter: GamePainter(
                   //.........DEBUG COLLISION......................DEBUG COLLISION...........//
                   //...........................DEBUG COLLISION..............................//
-                  showCollisionDebug: false, //..........................DEBUG COLLISION....//
+                  showCollisionDebug: true, //..........................DEBUG COLLISION....//
                   //....................................DEBUG COLLISION.....................//
                   //OLLISION...........DEBUG COLLISION...........................DEBUG COLLI//
 
