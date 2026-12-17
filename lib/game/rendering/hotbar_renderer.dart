@@ -106,9 +106,9 @@ class HotbarRenderer {
     final icon = slot.item!.icon;
 
     if (icon != null) {
-      assets.vegetationSheet.draw(
+      assets.vegetalResourcesSheet.draw(
         canvas,
-        source: icon.source,
+        source: icon.sprite.source,
         destination: rect.deflate(2),
       );
     } else {

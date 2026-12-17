@@ -66,7 +66,7 @@ class FarmPlot extends CultivableResource
     final plantSprite = currentSprite;
     if (plantSprite == null) return;
 
-    assets.plantSheet.draw(
+    assets.vegetalResourcesSheet.draw(
       canvas,
       source: plantSprite.source,
       //destination: plantPlacement.getRect(position),

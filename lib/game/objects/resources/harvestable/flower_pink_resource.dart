@@ -44,7 +44,7 @@ class FlowerPinkResource extends HarvestableResource
               actionLabel: 'Cueillir',
               drops: [
                 ResourceDrop(
-                  item: GameItems.berry,
+                  item: GameItems.berryPurple,
                   quantity: 3,
                 ),
               ],

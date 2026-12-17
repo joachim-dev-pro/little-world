@@ -1,6 +1,3 @@
-import 'package:little_world/game/assets/sprites/environment/plant_sprites.dart';
-import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
-
 import 'package:little_world/game/items/item_definition.dart';
 import 'package:little_world/game/items/item_icon.dart';
 import 'package:little_world/game/items/seed_definition.dart';
@@ -9,15 +6,38 @@ import 'package:little_world/game/objects/resources/cultivable/cultivation_defin
 import 'package:little_world/game/objects/resources/cultivable/cultivation_step.dart';
 import 'package:little_world/game/objects/resources/resource_drop.dart';
 
+import 'package:little_world/game/assets/sprites/environment/vegetal_resources_sprites.dart';
+
 
 class GameItems {
-  static const berry = ItemDefinition(
-    id: 'berry',
-    name: 'Baie',
+
+  // Consumable === //
+
+  static const berryPurple = ItemDefinition(
+    id: 'berry_purple',
+    name: 'Baie violette',
     maxStack: 99,
-    //icon: ItemIcon(
-    //  source: VegetationSprites.flowerPink,
-    //),
+    icon: ItemIcon(
+      sprite: VegetalResourcesSprites.berryPurple,
+    ),
+  );
+
+  static const grape = ItemDefinition(
+    id: 'grape',
+    name: 'Raisin',
+    maxStack: 99,
+    icon: ItemIcon(
+      sprite: VegetalResourcesSprites.grape,
+    ),
+  );
+
+  static const lemon = ItemDefinition(
+    id: 'lemon',
+    name: 'Citron',
+    maxStack: 99,
+    icon: ItemIcon(
+      sprite: VegetalResourcesSprites.lemon,
+    ),
   );
 
   static const wood = ItemDefinition(
@@ -32,33 +52,38 @@ class GameItems {
     maxStack: 99,
   );
 
-  static const seedA = SeedDefinition(
-    id: 'seed_a',
-    name: 'Graine de plante A',
+  // Seed === //
+
+  static const seedGrape = SeedDefinition(
+    id: 'seed_grape',
+    name: 'Graine de raisin',
     maxStack: 99,
+    icon: ItemIcon(
+      sprite: VegetalResourcesSprites.seedGrape,
+    ),
     cultivation: CultivationDefinition(
-      initialPlantSprite: PlantSprites.plantA4,
+      initialPlantSprite: VegetalResourcesSprites.plantGrape4,
       steps: [
         CultivationStep(
           actionLabel: 'Arroser',
           duration: Duration(seconds: 8),
-          sprite: PlantSprites.plantA3,
+          sprite: VegetalResourcesSprites.plantGrape3,
         ),
         CultivationStep(
           actionLabel: 'Arroser',
           duration: Duration(seconds: 8),
-          sprite: PlantSprites.plantA2,
+          sprite: VegetalResourcesSprites.plantGrape2,
         ),
         CultivationStep(
           actionLabel: 'Arroser',
           duration: Duration(seconds: 8),
-          sprite: PlantSprites.plantA1,
+          sprite: VegetalResourcesSprites.plantGrape1,
         ),
         CultivationStep(
           actionLabel: 'Récolter',
           drops: [
             ResourceDrop(
-              item: GameItems.berry,
+              item: GameItems.grape,
               quantity: 3,
             ),
           ],
@@ -67,38 +92,84 @@ class GameItems {
     ),
   );
 
-  static const seedB = SeedDefinition(
-    id: 'seed_b',
-    name: 'Graine de plante B',
+  static const seedBerryPurple = SeedDefinition(
+    id: 'seed_berry_purple',
+    name: 'Graine de baie violette',
     maxStack: 99,
+    /*icon: ItemIcon(
+      sprite: VegetalResourcesSprites.seedGrape,
+    ),*/
     cultivation: CultivationDefinition(
-      initialPlantSprite: PlantSprites.treeA5,
+      initialPlantSprite: VegetalResourcesSprites.treeBerryPurple5,
       steps: [
         CultivationStep(
           actionLabel: 'Arroser',
           duration: Duration(seconds: 8),
-          sprite: PlantSprites.treeA4,
+          sprite: VegetalResourcesSprites.treeBerryPurple4,
         ),
         CultivationStep(
           actionLabel: 'Arroser',
           duration: Duration(seconds: 8),
-          sprite: PlantSprites.treeA3,
+          sprite: VegetalResourcesSprites.treeBerryPurple3,
         ),
         CultivationStep(
           actionLabel: 'Arroser',
           duration: Duration(seconds: 8),
-          sprite: PlantSprites.treeA2,
+          sprite: VegetalResourcesSprites.treeBerryPurple2,
         ),
         CultivationStep(
           actionLabel: 'Arroser',
           duration: Duration(seconds: 8),
-          sprite: PlantSprites.treeA1,
+          sprite: VegetalResourcesSprites.treeBerryPurple1,
         ),
         CultivationStep(
           actionLabel: 'Récolter',
           drops: [
             ResourceDrop(
-              item: GameItems.berry,
+              item: GameItems.berryPurple,
+              quantity: 3,
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  static const seedLemon = SeedDefinition(
+    id: 'seed_lemon',
+    name: 'Graine de citron',
+    maxStack: 99,
+    icon: ItemIcon(
+      sprite: VegetalResourcesSprites.seedLemon,
+    ),
+    cultivation: CultivationDefinition(
+      initialPlantSprite: VegetalResourcesSprites.treeLemon5,
+      steps: [
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: VegetalResourcesSprites.treeLemon4,
+        ),
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: VegetalResourcesSprites.treeLemon3,
+        ),
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: VegetalResourcesSprites.treeLemon2,
+        ),
+        CultivationStep(
+          actionLabel: 'Arroser',
+          duration: Duration(seconds: 8),
+          sprite: VegetalResourcesSprites.treeLemon1,
+        ),
+        CultivationStep(
+          actionLabel: 'Récolter',
+          drops: [
+            ResourceDrop(
+              item: GameItems.lemon,
               quantity: 3,
             ),
           ],

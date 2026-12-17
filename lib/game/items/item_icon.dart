@@ -1,10 +1,10 @@
-import 'dart:ui';
+import 'package:little_world/game/utils/sprite_definition.dart';
 
 
 class ItemIcon {
-  final Rect source;
+  final SpriteDefinition sprite;
 
   const ItemIcon({
-    required this.source,
+    required this.sprite,
   });
 }
