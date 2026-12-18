@@ -2,17 +2,17 @@ import 'dart:ui';
 
 import 'package:little_world/game/objects/resources/harvestable/harvestable_resource.dart';
 import 'package:little_world/game/objects/resources/harvestable/harvestable_stage.dart';
-import 'package:little_world/game/objects/resources/resource_drop.dart';
+import 'package:little_world/items/resources/resource_drop.dart';
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/renderable.dart';
 
-import 'package:little_world/game/assets/sprites/environment/vegetation_sprites.dart';
-import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/assets/sprites/environment/vegetation_sprites.dart';
+import 'package:little_world/assets/game_assets.dart';
 
-import 'package:little_world/game/items/game_items.dart';
+import 'package:little_world/items/game_items.dart';
 
-import 'package:little_world/game/utils/grid_footprint.dart';
-import 'package:little_world/game/utils/sprite_placement.dart';
+import 'package:little_world/core/geometry/grid_footprint.dart';
+import 'package:little_world/assets/sprites/sprite_placement.dart';
 
 
 class FlowerPinkResource extends HarvestableResource

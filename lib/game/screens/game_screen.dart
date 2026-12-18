@@ -2,35 +2,35 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:little_world/game/items/game_items.dart';
+import 'package:little_world/items/game_items.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 import 'package:little_world/game/objects/resources/cultivable/cultivable_resource.dart';
 
-import 'package:little_world/game/rendering/character/character_animation_type.dart';
-import 'package:little_world/game/rendering/character/character_loader.dart';
-import 'package:little_world/game/rendering/character/loaded_character.dart';
+import 'package:little_world/entities/characters/character_animation_type.dart';
+import 'package:little_world/entities/characters/character_loader.dart';
+import 'package:little_world/entities/characters/loaded_character.dart';
 
-import 'package:little_world/game/assets/sprites/characters/player_boy.dart';
-import 'package:little_world/game/assets/sprites/characters/player_gril.dart';
-import 'package:little_world/game/assets/sprites/characters/reptus.dart';
-import 'package:little_world/game/assets/sprites/characters/pietro.dart';
-import 'package:little_world/game/assets/sprites/characters/bob_dino.dart';
-import 'package:little_world/game/systems/interaction/interaction_system.dart';
+import 'package:little_world/assets/sprites/characters/player_boy.dart';
+import 'package:little_world/assets/sprites/characters/player_gril.dart';
+import 'package:little_world/assets/sprites/characters/reptus.dart';
+import 'package:little_world/assets/sprites/characters/pietro.dart';
+import 'package:little_world/assets/sprites/characters/bob_dino.dart';
+import 'package:little_world/game/systems/interaction_system.dart';
 
-import 'package:little_world/game/systems/collision/collision_system.dart';
-import 'package:little_world/game/rendering/game_camera.dart';
+import 'package:little_world/game/systems/collision_system.dart';
+import 'package:little_world/game/camera/game_camera.dart';
 
-import 'package:little_world/game/objects/characters/character_object.dart';
-import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/world/objects/characters/character_object.dart';
+import 'package:little_world/game/world/objects/game_object.dart';
 
-import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/assets/game_assets.dart';
 import 'package:little_world/game/rendering/game_painter.dart';
-import 'package:little_world/game/rendering/sprite_sheet.dart';
+import 'package:little_world/assets/sprites/sprite_sheet.dart';
 
-import 'package:little_world/game/objects/characters/game_player.dart';
+import 'package:little_world/game/player/game_player.dart';
 import 'package:little_world/game/world/game_world.dart';
-import 'package:little_world/game/utils/grid_position.dart';
-import 'package:little_world/game/utils/movement_direction.dart';
+import 'package:little_world/core/geometry/grid_position.dart';
+import 'package:little_world/core/geometry/movement_direction.dart';
 import 'package:little_world/game/world/world_generation.dart';
 
 

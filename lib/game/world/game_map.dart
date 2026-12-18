@@ -1,4 +1,4 @@
-import 'tile.dart';
+import 'terrain/tile.dart';
 
 
 class GameMap {

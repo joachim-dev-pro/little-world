@@ -1,4 +1,4 @@
-import '../game_object.dart';
+import '../../world/objects/game_object.dart';
 
 abstract interface class Interactive /*implements GameObject*/ {
   String get interactionLabel;

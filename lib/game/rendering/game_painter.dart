@@ -5,16 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
 
-import 'package:little_world/game/objects/game_object.dart';
-import 'package:little_world/game/objects/characters/game_player.dart';
+import 'package:little_world/game/world/objects/game_object.dart';
+import 'package:little_world/game/player/game_player.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 
-import 'package:little_world/game/assets/game_assets.dart';
-import 'package:little_world/game/systems/collision/collision_debug_renderer.dart';
+import 'package:little_world/assets/game_assets.dart';
+import 'package:little_world/game/rendering/collision_debug_renderer.dart';
 
-import 'package:little_world/game/rendering/game_camera.dart';
-import 'package:little_world/game/rendering/hotbar_renderer.dart';
-import 'package:little_world/game/rendering/ground/ground_resolver.dart';
+import 'package:little_world/game/camera/game_camera.dart';
+import 'package:little_world/ui/hud/hotbar_renderer.dart';
+import 'package:little_world/game/world/terrain/ground_resolver.dart';
 
 
 class GamePainter extends CustomPainter {

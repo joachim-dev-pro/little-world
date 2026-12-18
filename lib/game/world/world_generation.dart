@@ -1,21 +1,21 @@
 import 'dart:math';
 
-import 'package:little_world/game/objects/characters/npc.dart';
-import 'package:little_world/game/objects/environment/buildings/house.dart';
-import 'package:little_world/game/objects/environment/vegetation/grass.dart';
-import 'package:little_world/game/objects/environment/vegetation/green_forest_tree.dart';
-import 'package:little_world/game/objects/environment/vegetation/red_tree.dart';
-import 'package:little_world/game/objects/resources/cultivable/farm_plot.dart';
+import 'package:little_world/game/world/objects/characters/npc.dart';
+import 'package:little_world/game/world/objects/environment/buildings/house.dart';
+import 'package:little_world/game/world/objects/environment/vegetation/grass.dart';
+import 'package:little_world/game/world/objects/environment/vegetation/green_forest_tree.dart';
+import 'package:little_world/game/world/objects/environment/vegetation/red_tree.dart';
+import 'package:little_world/farming/farm_plot.dart';
 import 'package:little_world/game/objects/resources/harvestable/flower_pink_resource.dart';
-import 'package:little_world/game/objects/game_object.dart';
-import 'package:little_world/game/rendering/ground/ground_normalizer.dart';
-import 'package:little_world/game/assets/game_assets.dart';
+import 'package:little_world/game/world/objects/game_object.dart';
+import 'package:little_world/game/world/terrain/ground_normalizer.dart';
+import 'package:little_world/assets/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
-import 'package:little_world/game/utils/grid_position.dart';
+import 'package:little_world/core/geometry/grid_position.dart';
 import 'package:little_world/game/world/world_object_manager.dart';
 
-import 'package:little_world/game/objects/environment/vegetation/green_tree.dart';
+import 'package:little_world/game/world/objects/environment/vegetation/green_tree.dart';
 
 
 class WorldGeneration {

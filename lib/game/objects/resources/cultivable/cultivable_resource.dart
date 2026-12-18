@@ -1,13 +1,13 @@
-import 'package:little_world/game/objects/characters/game_player.dart';
-import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/player/game_player.dart';
+import 'package:little_world/game/world/objects/game_object.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 
-import 'package:little_world/game/objects/resources/cultivable/cultivation_definition.dart';
-import 'package:little_world/game/objects/resources/cultivable/cultivation_step.dart';
+import 'package:little_world/farming/cultivation_definition.dart';
+import 'package:little_world/farming/cultivation_step.dart';
 import 'package:little_world/game/objects/resources/resource_object.dart';
 
-import 'package:little_world/game/items/seed_definition.dart';
-import 'package:little_world/game/utils/sprite_definition.dart';
+import 'package:little_world/items/seed_definition.dart';
+import 'package:little_world/assets/sprites/sprite_definition.dart';
 
 
 abstract class CultivableResource extends ResourceObject

@@ -1,6 +1,6 @@
-import 'package:little_world/game/objects/characters/game_player.dart';
+import 'package:little_world/game/player/game_player.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
-import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/world/objects/game_object.dart';
 import 'package:little_world/game/objects/resources/resource_object.dart';
 import 'package:little_world/game/objects/resources/harvestable/harvestable_stage.dart';
 

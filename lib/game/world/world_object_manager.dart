@@ -1,4 +1,4 @@
-import 'package:little_world/game/objects/game_object.dart';
+import 'package:little_world/game/world/objects/game_object.dart';
 
 import 'package:little_world/game/objects/components/collidable.dart';
 import 'package:little_world/game/objects/components/interactive.dart';

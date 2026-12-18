@@ -1,6 +1,6 @@
-import 'package:little_world/game/items/item_definition.dart';
-import 'package:little_world/game/objects/resources/resource_drop.dart';
-import 'package:little_world/game/utils/sprite_definition.dart';
+import 'package:little_world/items/item_definition.dart';
+import 'package:little_world/items/resources/resource_drop.dart';
+import 'package:little_world/assets/sprites/sprite_definition.dart';
 
 
 class HarvestableStage {
