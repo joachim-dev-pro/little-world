@@ -62,6 +62,7 @@ flutter:
     - assets/images/tiles/
     - assets/images/environment/
     - assets/images/characters/UniLPC/
+    - assets/images/characters/Piskel/
     - assets/images/characters/samurai/
     - assets/images/characters/pietro/
     - assets/images/characters/triceratops/

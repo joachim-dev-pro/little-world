@@ -9,7 +9,7 @@ import 'package:little_world/entities/characters/character_animation_type.dart';
 import 'package:little_world/entities/characters/character_definition.dart';
 
 class PlayerBoy {
-  static const scale = 0.28;
+  static const scale = 0.3;
 
   static const placement = SpritePlacement(
     offset: Offset(scale, -8 * scale),

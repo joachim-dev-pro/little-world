@@ -1,6 +1,9 @@
 import 'dart:math';
 
-import 'package:little_world/game/world/objects/characters/npc.dart';
+import 'package:little_world/game/systems/dialogue/dialogue.dart';
+import 'package:little_world/game/systems/dialogue/dialogue_choice.dart';
+import 'package:little_world/game/systems/dialogue/dialogue_line.dart';
+import 'package:little_world/game/world/objects/characters/npc/npc.dart';
 import 'package:little_world/game/world/objects/environment/buildings/house.dart';
 import 'package:little_world/game/world/objects/environment/vegetation/grass.dart';
 import 'package:little_world/game/world/objects/environment/vegetation/green_forest_tree.dart';
@@ -99,8 +102,75 @@ class WorldGeneration {
   ) {
     return [
       Npc(
+        id: 'bob_dino',
+        name: 'Bob Dino',
         gridPosition: const GridPosition(3, 10),
         character: assets.bobDino,
+
+        dialogue: Dialogue(
+          id: 'bob_intro',
+          startLineId: 'start',
+          lines: [
+            DialogueLine(
+              id: 'start',
+              text: 'Salut ! Moi c’est Bob Dino. Bienvenue dans le coin !',
+              nextLineId: 'welcome',
+            ),
+            DialogueLine(
+              id: 'welcome',
+              text: 'Tu viens de t’installer ici ?',
+              nextLineId: 'question',
+            ),
+            DialogueLine(
+              id: 'question',
+              text: 'En tout cas, si tu as besoin d’un coup de main, n’hésite pas à venir me voir !',
+            ),
+          ],
+        ),
+      ),
+
+      Npc(
+        id: 'boreas',
+        name: 'Boreley',
+        gridPosition: const GridPosition(8, 14),
+        character: assets.boreas,
+
+        dialogue: Dialogue(
+          id: 'boreley_intro',
+          startLineId: 'start',
+          lines: [
+            DialogueLine(
+              id: 'start',
+              text: 'Salut ! Moi c’est Boreley. Bienvenue dans le coin !',
+              nextLineId: 'question',
+            ),
+
+            DialogueLine(
+              id: 'question',
+              text: 'Tu viens de t’installer ici ?',
+              choices: [
+                DialogueChoice(
+                  text: 'Oui, je viens d’arriver.',
+                  nextLineId: 'newcomer',
+                ),
+                DialogueChoice(
+                  text: 'Non, je connais déjà le coin.',
+                  nextLineId: 'local',
+                ),
+              ],
+            ),
+
+            DialogueLine(
+              id: 'newcomer',
+              text: 'Alors bienvenue ! Tu verras, c’est un endroit agréable.',
+            ),
+
+            DialogueLine(
+              id: 'local',
+              text: 'Ah, dans ce cas, tu connais sûrement les environs !',
+            ),
+          ],
+        ),
       ),
     ];
   }

@@ -2,6 +2,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:little_world/assets/sprites/characters/boreas.dart';
+import 'package:little_world/game/systems/dialogue/dialogue_manager.dart';
+import 'package:little_world/game/world/objects/characters/npc/npc.dart';
 import 'package:little_world/items/game_items.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
 import 'package:little_world/game/objects/resources/cultivable/cultivable_resource.dart';
@@ -32,6 +35,7 @@ import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/core/geometry/grid_position.dart';
 import 'package:little_world/core/geometry/movement_direction.dart';
 import 'package:little_world/game/world/world_generation.dart';
+import 'package:little_world/ui/dialogue/dialogue_widget.dart';
 
 
 
@@ -60,6 +64,7 @@ class _GameScreenState extends State<GameScreen>
   late final Future<LoadedCharacter> _playerBoyFuture;
   late final Future<LoadedCharacter> _playerGirlFuture;
   late final Future<LoadedCharacter> _reptusFuture;
+  late final Future<LoadedCharacter> _boreasFuture;
 
   late final Future<LoadedCharacter> _pietroFuture;
   late final Future<LoadedCharacter> _bobDinoFuture;
@@ -73,11 +78,15 @@ class _GameScreenState extends State<GameScreen>
   Duration _lastTick = Duration.zero;
 
   final InteractionSystem _interactionSystem = InteractionSystem();
+  final DialogueManager _dialogueManager = DialogueManager();
+
+  Npc? _currentNpc;
 
   Interactive? _interactionTarget;
   Interactive? _pendingInteractionTarget;
 
   bool _interactRequested = false;
+  bool _dialogueAdvanceRequested = false;
   bool _gameReady = false;
 
   late final GamePlayer _player;
@@ -111,6 +120,7 @@ class _GameScreenState extends State<GameScreen>
     _playerBoyFuture = CharacterLoader.load(PlayerBoy.definition);
     _playerGirlFuture = CharacterLoader.load(PlayerGirl.definition);
     _reptusFuture = CharacterLoader.load(Reptus.definition);
+    _boreasFuture = CharacterLoader.load(Boreas.definition);
 
     _pietroFuture = CharacterLoader.load(Pietro.definition);
     _bobDinoFuture = CharacterLoader.load(BobDino.definition);
@@ -150,6 +160,7 @@ class _GameScreenState extends State<GameScreen>
       _playerBoyFuture,
       _playerGirlFuture,
       _reptusFuture,
+      _boreasFuture,
 
       _pietroFuture,
       _bobDinoFuture,
@@ -166,14 +177,15 @@ class _GameScreenState extends State<GameScreen>
         playerBoy: loaded[4] as LoadedCharacter,
         playerGirl: loaded[5] as LoadedCharacter,
         reptus: loaded[6] as LoadedCharacter,
+        boreas: loaded[7] as LoadedCharacter,
 
-        pietro: loaded[7] as LoadedCharacter,
-        bobDino: loaded[8] as LoadedCharacter,
+        pietro: loaded[8] as LoadedCharacter,
+        bobDino: loaded[9] as LoadedCharacter,
       );
 
       _player = GamePlayer(
         gridPosition: const GridPosition(6, 6),
-        character: assets.playerGirl,
+        character: assets.boreas,
       );
 
 
@@ -217,6 +229,22 @@ class _GameScreenState extends State<GameScreen>
     
   
 
+  // ==============================
+  // NEXT DIALOGUE
+  // ==============================
+
+  void _advanceDialogue() {
+    if (!_dialogueManager.isActive) return;
+
+    _dialogueManager.next();
+
+    if (!_dialogueManager.isActive) {
+      _currentNpc = null;
+      _pressedKeys.clear();
+      _player.setAnimation(CharacterAnimationType.idle);
+    }
+  }
+
 
 
   // ==============================
@@ -233,10 +261,16 @@ class _GameScreenState extends State<GameScreen>
 
     if (key == LogicalKeyboardKey.keyE) {
       if (event is KeyDownEvent && _gameReady) {
-        _interactRequested = true;
+        if (_dialogueManager.isActive) {
+          _dialogueAdvanceRequested = true;
+        } else {
+          _interactRequested = true;
+        }
       }
 
-      return KeyEventResult.handled;
+      if (_dialogueManager.isActive) {
+        return KeyEventResult.handled;
+      }
     }
 
     // Inventory selection
@@ -378,22 +412,45 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 4. Interaction en attente
+    // 4. Dialogue
+    if (_dialogueAdvanceRequested) {
+      _dialogueAdvanceRequested = false;
+
+      if (_dialogueManager.isActive) {
+        _advanceDialogue();
+        changed = true;
+      }
+    }
+
+    // 5. Interaction en attente
     if (_pendingInteractionTarget != null &&
         _player.isOneShotAnimationFinished) {
-      _interactionSystem.interact(
-        target: _pendingInteractionTarget,
-        interactor: _player,
-      );
+      
+      final target = _pendingInteractionTarget!;
+
+      if (target is Npc && target.dialogue != null) {
+        final started = _dialogueManager.start(target.dialogue!);
+
+        if (started) {
+          _currentNpc = target;
+          _player.setAnimation(CharacterAnimationType.idle);
+        }
+      } else {
+        _interactionSystem.interact(
+          target: target,
+          interactor: _player,
+        );
+      }
 
       _pendingInteractionTarget = null;
       changed = true;
     }
 
-    // 5. Gestion des déplacements
+    // 6. Gestion des déplacements
     var directionChanged = false;
 
-    if (!_player.isMoving &&
+    if (!_dialogueManager.isActive &&
+        !_player.isMoving &&
         _pendingInteractionTarget == null) {
       final direction = _getMovementDirection();
 
@@ -415,7 +472,7 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 6. Recherche de la cible d'interactions
+    // 7. Recherche de la cible d'interactions
     final newTarget = _interactionSystem.findTarget(
       world: _world,
       interactor: _player,
@@ -426,11 +483,12 @@ class _GameScreenState extends State<GameScreen>
       changed = true;
     }
 
-    // 7. Déclenchement d'une interaction
+    // 8. Déclenchement d'une interaction
     if (_interactRequested) {
       _interactRequested = false;
 
-      if (!_player.isMoving &&
+      if (!_dialogueManager.isActive &&
+          !_player.isMoving &&
           _pendingInteractionTarget == null &&
           _interactionTarget != null) {
         final started = _player.playAnimationOnce(
@@ -453,8 +511,9 @@ class _GameScreenState extends State<GameScreen>
       }
     }
 
-    // 8. Selection automatique de l'animation
-    if (_pendingInteractionTarget == null) {
+    // 9. Selection automatique de l'animation
+    if (!_dialogueManager.isActive &&
+        _pendingInteractionTarget == null) {
       final newAnimation = _player.isMoving
           ? CharacterAnimationType.run
           : CharacterAnimationType.idle;
@@ -526,24 +585,44 @@ class _GameScreenState extends State<GameScreen>
 
               final assets = snapshot.data!;
 
-              return CustomPaint(
-                painter: GamePainter(
-                  //.........DEBUG COLLISION......................DEBUG COLLISION...........//
-                  //...........................DEBUG COLLISION..............................//
-                  showCollisionDebug: false, //..........................DEBUG COLLISION....//
-                  //....................................DEBUG COLLISION.....................//
-                  //OLLISION...........DEBUG COLLISION...........................DEBUG COLLI//
+              return Stack(
+                children: [
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: GamePainter(
+                        //.........DEBUG COLLISION......................DEBUG COLLISION...........//
+                        //...........................DEBUG COLLISION..............................//
+                        showCollisionDebug: false, //..........................DEBUG COLLISION....//
+                        //....................................DEBUG COLLISION.....................//
+                        //OLLISION...........DEBUG COLLISION...........................DEBUG COLLI//
 
-                  assets: assets,
+                        assets: assets,
+                        world: _world,
+                        camera: _camera,
+                        player: _player,
+                        interactionTarget: _interactionTarget,
+                      ),
 
-                  world: _world,
-                  camera: _camera,
-                  player: _player,
-                  interactionTarget: _interactionTarget,
-                ),
+                      //size: Size.infinite,
+                    ),
+                  ),
 
-                size: Size.infinite,
+                  if (_dialogueManager.isActive &&
+                      _currentNpc != null &&
+                      _dialogueManager.currentLine != null)
+                    DialogueWidget(
+                      speakerName: _currentNpc!.name,
+                      text: _dialogueManager.currentLine!.text,
+                      choices: _dialogueManager.currentLine!.choices,
+                      onContinue: _advanceDialogue,
+                      onSelectChoice: (choice) {
+                        _dialogueManager.selectChoice(choice);
+                        setState(() {});
+                      },
+                    ),
+                ],
               );
+              
             },
           ),
         ),

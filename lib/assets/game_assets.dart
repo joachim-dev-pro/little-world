@@ -13,6 +13,7 @@ class GameAssets {
   final LoadedCharacter playerBoy;
   final LoadedCharacter playerGirl;
   final LoadedCharacter reptus;
+  final LoadedCharacter boreas;
 
   final LoadedCharacter pietro;
   final LoadedCharacter bobDino;
@@ -29,6 +30,7 @@ class GameAssets {
     required this.playerBoy,
     required this.playerGirl,
     required this.reptus,
+    required this.boreas,
 
     required this.pietro,
     required this.bobDino,
