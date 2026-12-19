@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:little_world/game/rendering/ground_layer.dart';
 import 'package:little_world/game/systems/dialogue/dialogue.dart';
 import 'package:little_world/game/systems/dialogue/dialogue_choice.dart';
 import 'package:little_world/game/systems/dialogue/dialogue_line.dart';
@@ -16,6 +17,7 @@ import 'package:little_world/assets/game_assets.dart';
 import 'package:little_world/game/world/game_map.dart';
 import 'package:little_world/game/world/game_world.dart';
 import 'package:little_world/core/geometry/grid_position.dart';
+import 'package:little_world/game/world/terrain/ground_resolver.dart';
 import 'package:little_world/game/world/world_object_manager.dart';
 
 import 'package:little_world/game/world/objects/environment/vegetation/green_tree.dart';
@@ -31,10 +33,17 @@ class WorldGeneration {
       ..addAll(_createObjects())
       ..addAll(_generateGrasses(map))
       ..addAll(_createNpcs(assets));
+
+    final groundLayer = GroundLayer.bake(
+      map,
+      GroundResolver(map),
+      assets.groundSheet,
+    );
     
     return GameWorld(
       map: map,
       objects: objects,
+      groundLayer: groundLayer,
     );
   }
 

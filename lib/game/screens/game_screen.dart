@@ -30,7 +30,6 @@ import 'package:little_world/game/world/world_generation.dart';
 import 'package:little_world/ui/console/game_console.dart';
 import 'package:little_world/ui/console/game_controls.dart';
 import 'package:little_world/ui/console/game_display.dart';
-import 'package:little_world/ui/dialogue/dialogue_widget.dart';
 
 
 
@@ -99,6 +98,7 @@ class _GameScreenState extends State<GameScreen>
         GamePainter.virtualWidth,
         GamePainter.virtualHeight,
       ),
+      zoom: 1.0,
     );
 
 
@@ -367,6 +367,7 @@ class _GameScreenState extends State<GameScreen>
   void dispose() {
     if (_loopInitialized) {
       _gameLoopController.dispose();
+      _world.dispose();
     }
 
     _focusNode.dispose();
@@ -438,65 +439,5 @@ class _GameScreenState extends State<GameScreen>
           ),
         ),
       );
-
-
-
-
-
-
-    /*
-    return Scaffold(
-      backgroundColor: const Color(0xFF172C27),
-
-      body: Focus(
-        autofocus: true,
-        focusNode: _focusNode,
-        onKeyEvent: _handleKeyEvent,
-
-        child: SizedBox.expand(
-          child: FutureBuilder<GameAssets>(
-            future: _loadFuture,
-
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                return Center(
-                  child: Text(
-                    'Erreur de chargement : ${snapshot.error}',
-                  ),
-                );
-              }
-
-              if (!snapshot.hasData) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
-              }
-
-              final assets = snapshot.data!;
-
-
-              return GameDisplay(
-                assets: assets,
-                world: _world,
-                camera: _camera,
-                player: _player,
-
-                interactionTarget: _gameLoopController.interactionTarget,
-
-                speakerName: _gameLoopController.currentNpc?.name,
-                dialogueText: _dialogueManager.currentLine?.text,
-                dialogueChoises: _dialogueManager.currentLine?.choices ?? const [],
-
-                onDialogueContinue: _gameLoopController.advanceDialogue,
-                onSelectChoice: _gameLoopController.selectDialogueChoice,
-              );
-              
-            },
-          ),
-        ),
-      ),
-
-    );
-    */
   }
 }

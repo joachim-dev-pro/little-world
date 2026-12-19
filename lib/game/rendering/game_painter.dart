@@ -14,7 +14,6 @@ import 'package:little_world/game/rendering/collision_debug_renderer.dart';
 
 import 'package:little_world/game/camera/game_camera.dart';
 import 'package:little_world/ui/hud/hotbar_renderer.dart';
-import 'package:little_world/game/world/terrain/ground_resolver.dart';
 
 
 class GamePainter extends CustomPainter {
@@ -40,23 +39,10 @@ class GamePainter extends CustomPainter {
   static const double virtualHeight = 180;
 
   final Interactive? interactionTarget;
-
-  late final GroundResolver groundResolver =
-      GroundResolver(world.map);
-
-  //final Paint _paint = Paint()
-    //..isAntiAlias = false;
-  //
-
-
-  Offset get _cameraOffset {
-    final alignment = camera.getMapAlignmentOffset(world.map);
-
-    return Offset(
-      (-camera.position.dx + alignment.dx).roundToDouble(),
-      (-camera.position.dy + alignment.dy).roundToDouble(),
-    );
-  }
+  
+  static final Paint _groundPaint = Paint()
+      ..filterQuality = FilterQuality.none
+      ..isAntiAlias = false;
 
 
   @override
@@ -67,8 +53,7 @@ class GamePainter extends CustomPainter {
       BlendMode.src,
     );
 
-    final dpr =
-        ui.PlatformDispatcher
+    final dpr =  ui.PlatformDispatcher
         .instance.views.first.devicePixelRatio;
 
     // Echelle en pixels PHYSIQUES
@@ -84,73 +69,68 @@ class GamePainter extends CustomPainter {
     // Converti en pixels logiques pour le canvas
     final scale = physicalScale / dpr;
 
-    // Centrage arrondi au pixel physique
-    double snap(double v) => (v * dpr).roundToDouble() / dpr;
+    // Centrage de l'écran virtuel
+    double snap(double value) => (value * dpr).roundToDouble() / dpr;
     final offsetX = snap((size.width - virtualWidth * scale) / 2);
     final offsetY = snap((size.height - virtualHeight * scale) / 2);
 
+    // Décalage de la camera
+    final alignment = camera.getMapAlignmentOffset(world.map);
+
+    final worldOffset = Offset(
+      -camera.position.dx * camera.zoom + alignment.dx,
+      -camera.position.dy * camera.zoom + alignment.dy,
+    );
+
+    final effectiveScale = scale * dpr;
+
+    Offset snapWorldOffset(Offset offset) {
+      return Offset(
+        (offset.dx * effectiveScale).roundToDouble() / effectiveScale,
+        (offset.dy * effectiveScale).roundToDouble() / effectiveScale,
+      );
+    }
+
+    final cameraOffset = snapWorldOffset(worldOffset);
+
+    // --- Scène (objets, ui) : inchangée ---
     canvas.save();
     canvas.translate(offsetX, offsetY);
     canvas.scale(scale);
+    canvas.clipRect(const Rect.fromLTWH(0, 0, virtualWidth, virtualHeight));
 
-    canvas.clipRect(
-      const Rect.fromLTWH(
-        0,
-        0,
-        virtualWidth,
-        virtualHeight,
-      ),
-    );
-    
+    canvas.save();
+    canvas.translate(cameraOffset.dx, cameraOffset.dy);
+    canvas.scale(camera.zoom);
     _drawMap(canvas);
     _drawWorldObjects(canvas);
-
-    HotbarRenderer.render(
-      canvas,
-      player,
-      assets,
-    );
-
+    canvas.restore();
+    
+    // Interface indépendante du zoom
+    HotbarRenderer.render(canvas, player, assets);
     canvas.restore();
   }
 
 
   void _drawMap(Canvas canvas) {
-    const tileSize = GameMap.tileSize;
+    final image = world.groundLayer.image;
+    final mapRect = Rect.fromLTWH(
+      0,
+      0,
+      image.width.toDouble(),
+      image.height.toDouble(),
+    );
 
-    final offset = _cameraOffset;
+    final visible = camera.worldRect
+        .inflate(GameMap.tileSize.toDouble())
+        .intersect(mapRect);
+    if (visible.isEmpty) return;
 
-    // Déterminer les tiles visibles
-    final startX = camera.firstTileX.clamp(0, world.map.width).toInt();
-    final startY = camera.firstTileY.clamp(0, world.map.height).toInt();
-    final endX = camera.endTileX.clamp(0, world.map.width).toInt();
-    final endY = camera.endTileY.clamp(0, world.map.height).toInt();
-
-    for (int y = startY; y < endY; y++) {
-      for (int x = startX; x < endX; x++) {
-        final rect = Rect.fromLTWH(
-          x * tileSize.toDouble() + offset.dx,
-          y * tileSize.toDouble() + offset.dy,
-          tileSize.toDouble(),
-          tileSize.toDouble(),
-        );
-
-        assets.groundSheet.draw(
-          canvas,
-          source: groundResolver.resolve(x, y),
-          destination: rect,
-        );
-      }
-    }
+    canvas.drawImageRect(image, visible, visible, _groundPaint);
   }
 
 
   void _drawWorldObjects(Canvas canvas) {
-    final offset = _cameraOffset;
-
-    canvas.save();
-    canvas.translate(offset.dx, offset.dy);
-
     final objects = world.objects.renderableObjects.toList()
       ..add(player);
 
@@ -172,11 +152,7 @@ class GamePainter extends CustomPainter {
     if (showCollisionDebug) {
       CollisionDebugRenderer.render(canvas, world);
     }
-
-    canvas.restore();
   }
-
-
 
 
   // Interaction UI
@@ -224,12 +200,6 @@ class GamePainter extends CustomPainter {
 
     textPainter.paint(canvas, position);
   }
-
-
-
-
-
-
 
 
   @override

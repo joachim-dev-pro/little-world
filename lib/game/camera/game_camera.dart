@@ -1,26 +1,31 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import '../world/game_map.dart';
+import 'package:little_world/game/world/game_map.dart';
 
 
 class GameCamera {
   final Size viewportSize;
-
   Offset position;
+  double zoom;
 
   GameCamera({
     required this.viewportSize,
     this.position = Offset.zero,
+    this.zoom = 1.0,
   });
+
+
+  double get visibleWidth => viewportSize.width / zoom;
+  double get visibleHeight => viewportSize.height / zoom;
 
 
   // Zone du monde actuellement visible.
   Rect get worldRect => Rect.fromLTWH(
     position.dx,
     position.dy,
-    viewportSize.width,
-    viewportSize.height,
+    visibleWidth,
+    visibleHeight,
   );
 
 
@@ -32,16 +37,22 @@ class GameCamera {
   int get endTileY => (worldRect.bottom / GameMap.tileSize).ceil();
 
 
+  void setZoom(double value, GameMap gameMap) {
+    zoom = value.clamp(0.75, 2);
+    moveTo(position, gameMap);
+  }
+
+
   // Déplacement de la caméra avec respect des limites de la carte.
   void moveTo(Offset newPosition, GameMap gameMap) {
     final maxX = math.max(
       0.0,
-      gameMap.pixelWidth - viewportSize.width,
+      gameMap.pixelWidth - visibleWidth,
     );
 
     final maxY = math.max(
       0.0,
-      gameMap.pixelHeight - viewportSize.height,
+      gameMap.pixelHeight - visibleHeight,
     );
 
     position = Offset(
@@ -53,11 +64,10 @@ class GameCamera {
 
   // Suivre une cible
   void follow(Offset target, GameMap gameMap) {
-    final newPosition =
-      Offset(
-        target.dx - viewportSize.width / 2,
-        target.dy - viewportSize.height / 2,
-      );
+    final newPosition = Offset(
+      target.dx - visibleWidth / 2,
+      target.dy - visibleHeight / 2,
+    );
 
     moveTo(newPosition, gameMap);
   }
@@ -66,8 +76,14 @@ class GameCamera {
   // Décalage de centrage si la carte est plus petite que l'écran.
   Offset getMapAlignmentOffset(GameMap gameMap) {
     return Offset(
-      math.max(0.0, (viewportSize.width - gameMap.pixelWidth) / 2),
-      math.max(0.0, (viewportSize.height - gameMap.pixelHeight) / 2),
+      math.max(
+        0.0,
+        (viewportSize.width - gameMap.pixelWidth * zoom) / 2,
+      ),
+      math.max(
+        0.0,
+        (viewportSize.height - gameMap.pixelHeight * zoom) / 2,
+      ),
     );
   }
 }
