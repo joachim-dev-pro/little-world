@@ -17,6 +17,20 @@ class DialogueManager {
 
   Npc? get currentNpc => _currentNpc;
 
+  int _selectedChoiceIndex = 0;
+
+  int get selectedChoiceIndex => _selectedChoiceIndex;
+
+  DialogueChoice? get selectedChoice {
+    final choices = _currentLine?.choices ?? [];
+    if (choices.isEmpty ||
+        _selectedChoiceIndex < 0 ||
+        _selectedChoiceIndex >= choices.length)
+      {return null;}
+
+    return choices[_selectedChoiceIndex];
+  }
+
 
   /// Start === ///
   bool start(Npc npc) {
@@ -29,6 +43,7 @@ class DialogueManager {
     _currentNpc = npc;
     _currentDialogue = dialogue;
     _currentLine = startLine;
+    _selectedChoiceIndex = 0;
     return true;
   }
 
@@ -47,8 +62,21 @@ class DialogueManager {
     _currentLine = nextLine;
   }
 
+  
+  /// Choice selection ///
 
-  /// Select choice === ///
+  void moveSelection(int direction) {
+    final choices = _currentLine?.choices ?? [];
+    if (choices.isEmpty) return;
+
+    _selectedChoiceIndex =
+        (_selectedChoiceIndex + direction) % choices.length;
+    
+    if (_selectedChoiceIndex < 0) {
+      _selectedChoiceIndex += choices.length;
+    }
+  }
+  
   bool selectChoice(DialogueChoice choice) {
     if (!isActive || _currentLine == null) return false;
     if (!_currentLine!.choices.contains(choice)) return false;
@@ -57,6 +85,7 @@ class DialogueManager {
     if (nextLine == null) return false;
 
     _currentLine = nextLine;
+    _selectedChoiceIndex = 0;
     return true;
   }
 
@@ -66,5 +95,6 @@ class DialogueManager {
     _currentNpc = null;
     _currentDialogue = null;
     _currentLine = null;
+    _selectedChoiceIndex = 0;
   }
 }

@@ -6,6 +6,8 @@ class DialogueWidget extends StatefulWidget {
   final String speakerName;
   final String text;
   final List<DialogueChoice> choices;
+  final int selectedChoiceIndex;
+
   final VoidCallback onContinue;
   final void Function(DialogueChoice choice) onSelectChoice;
 
@@ -14,6 +16,7 @@ class DialogueWidget extends StatefulWidget {
     required this.speakerName,
     required this.text,
     this.choices = const [],
+    this.selectedChoiceIndex = 0,
     required this.onContinue,
     required this.onSelectChoice,
   });
@@ -40,6 +43,11 @@ class DialogueWidgetState extends State<DialogueWidget>
 
   int _textOffset = 0;
   int _pageEnd = 0;
+
+  bool get isShowingChoices =>
+      widget.choices.isNotEmpty &&
+      _pageEnd >= widget.text.length;
+
 
 
   @override
@@ -215,33 +223,65 @@ class DialogueWidgetState extends State<DialogueWidget>
 
           // Footer zone
           if (hasChoices && isTextComplete)
-            ...widget.choices.map(
-              (choice) => Padding(
+            ...List.generate(widget.choices.length, (index) {
+              final choice = widget.choices[index];
+              final isSelected = index == widget.selectedChoiceIndex;
+
+              return Padding(
                 padding: const EdgeInsets.only(bottom: 5),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: TextButton(
-                      onPressed: () => widget.onSelectChoice(choice),
-                      style: TextButton.styleFrom(
-                        alignment: Alignment.centerLeft,
-                        foregroundColor: _textColor,
-                        backgroundColor: _button,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: TextButton(
+                    onPressed: () => widget.onSelectChoice(choice),
+                    style: TextButton.styleFrom(
+                      alignment: Alignment.centerLeft,
+                      foregroundColor: isSelected ? _border : _textColor,
+                      backgroundColor: isSelected
+                          ? const Color(0xFF496C58)
+                          : _button,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5),
+                          side: BorderSide(
+                            color: isSelected ? _border : Colors.transparent,
+                            width: 1,
+                          ),
                         ),
                       ),
-                      child: Text(
-                        choice.text,
-                        style: const TextStyle(fontSize: 13),
+                      child: Row(
+                        children: [
+                          Icon(
+                            isSelected
+                                ? Icons.arrow_right
+                                : Icons.arrow_right_alt,
+                          ),
+
+                          const SizedBox(width: 6),
+
+                          Expanded(
+                            child: Text(
+                              choice.text,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                      
+                      
+                      
                   ),
                 ),
-              )
+              );
+            })
+
             else
               Align(
                 alignment: Alignment.centerRight,

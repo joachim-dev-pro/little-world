@@ -106,6 +106,21 @@ class GameLoopController {
     return selected;
   }
 
+  void confirmDialogueChoice() {
+    final choice = dialogueManager.selectedChoice;
+    if (choice == null) return;
+
+    selectDialogueChoice(choice);
+  }
+
+  void moveDialogueSelection(int direction) {
+    if (!dialogueManager.isActive) return;
+
+    dialogueManager.moveSelection(direction);
+    onChanged();
+  }
+
+
   void _update(Duration elapsed) {
     final delta =
         (elapsed - _lastTick).inMicroseconds /

@@ -251,11 +251,21 @@ class _GameScreenState extends State<GameScreen>
       if (event is KeyDownEvent) {
         if (!_gameReady) return KeyEventResult.handled;
 
-        // Evite de déclancher plusieurs fois une action
-        final isNewPress = _input.press(input);
+        switch (input) {
+          case GameInput.up:
+          case GameInput.down:
+          case GameInput.left:
+          case GameInput.right:
+            _handleDirectionPressed(input);
+            break;
 
-        if (isNewPress && input == GameInput.actionA) {
-          _handleActionAPressed();
+          case GameInput.actionA:
+            if (_input.press(input)) {
+              _handleActionAPressed();
+            }
+            break;
+          
+          default: _input.press(input);
         }
 
         return KeyEventResult.handled;
@@ -335,11 +345,40 @@ class _GameScreenState extends State<GameScreen>
 
   void _handleActionAPressed() {
     if (_dialogueManager.isActive) {
-      _dialgueKey.currentState?.continueDialogue();
+      final dialogueWidget = _dialgueKey.currentState;
+
+      if (dialogueWidget?.isShowingChoices == true) {
+        _gameLoopController.confirmDialogueChoice();
+      } else {
+        dialogueWidget?.continueDialogue();
+      }
+
       return;
     }
 
     _gameLoopController.requestActionA();
+  }
+
+
+  void _handleDirectionPressed(GameInput input) {
+    if (_dialogueManager.isActive) {
+      if (_dialgueKey.currentState?.isShowingChoices == true) {
+        switch (input) {
+          case GameInput.up:
+            _gameLoopController.moveDialogueSelection(-1);
+            break;
+
+          case GameInput.down:
+            _gameLoopController.moveDialogueSelection(1);
+            break;
+
+          default: break;
+        }
+      }
+      return;
+    }
+
+    _input.press(input);
   }
 
 
@@ -433,9 +472,22 @@ class _GameScreenState extends State<GameScreen>
 
           controls: GameControls(
             onPressed: (input) {
-              final isNewPress = _input.press(input);
-              if (isNewPress && input == GameInput.actionA) {
-                _handleActionAPressed();
+              switch (input) {
+                case GameInput.up:
+                case GameInput.down:
+                case GameInput.left:
+                case GameInput.right:
+                  _handleDirectionPressed(input);
+                  break;
+                
+                case GameInput.actionA:
+                  if (_input.press(input)) {
+                    _handleActionAPressed();
+                  }
+                  break;
+
+                default:
+                  _input.press(input);
               }
             },
             onReleased: (input) {
@@ -449,6 +501,7 @@ class _GameScreenState extends State<GameScreen>
                   speakerName: _gameLoopController.dialogueManager.currentNpc!.name,
                   text: _gameLoopController.dialogueManager.currentLine!.text,
                   choices: _gameLoopController.dialogueManager.currentLine!.choices,
+                  selectedChoiceIndex: _gameLoopController.dialogueManager.selectedChoiceIndex,
 
                   onContinue: _gameLoopController.advanceDialogue,
                   onSelectChoice: _gameLoopController.dialogueManager.selectChoice,
