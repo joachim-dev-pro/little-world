@@ -98,7 +98,7 @@ class _GameScreenState extends State<GameScreen>
         GamePainter.virtualWidth,
         GamePainter.virtualHeight,
       ),
-      zoom: 1.0,
+      zoom: 1.25,
     );
 
 
@@ -437,6 +437,10 @@ class _GameScreenState extends State<GameScreen>
               _input.release(input);
             },
           ),
+
+          maxDisplayWidth: 500,
+          maxDisplayHeight: 280,
+          pixelPerfect: false,
         ),
       );
   }

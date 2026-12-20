@@ -62,9 +62,11 @@ class GamePainter extends CustomPainter {
       size.height * dpr / virtualHeight,
     );
 
-    final physicalScale = physicalFit >= 1
-        ? physicalFit.floorToDouble()
-        : physicalFit;
+    //final physicalScale = physicalFit >= 1
+    //    ? physicalFit.floorToDouble()
+    //    : physicalFit;
+
+    final physicalScale = physicalFit;
 
     // Converti en pixels logiques pour le canvas
     final scale = physicalScale / dpr;
@@ -93,7 +95,6 @@ class GamePainter extends CustomPainter {
 
     final cameraOffset = snapWorldOffset(worldOffset);
 
-    // --- Scène (objets, ui) : inchangée ---
     canvas.save();
     canvas.translate(offsetX, offsetY);
     canvas.scale(scale);
