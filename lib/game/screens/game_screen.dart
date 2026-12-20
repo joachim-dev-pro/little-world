@@ -30,6 +30,7 @@ import 'package:little_world/game/world/world_generation.dart';
 import 'package:little_world/ui/console/game_console.dart';
 import 'package:little_world/ui/console/game_controls.dart';
 import 'package:little_world/ui/console/game_display.dart';
+import 'package:little_world/ui/dialogue/dialogue_widget.dart';
 
 
 
@@ -98,7 +99,7 @@ class _GameScreenState extends State<GameScreen>
         GamePainter.virtualWidth,
         GamePainter.virtualHeight,
       ),
-      zoom: 1.25,
+      zoom: 1.375,
     );
 
 
@@ -412,15 +413,8 @@ class _GameScreenState extends State<GameScreen>
                   world: _world,
                   camera: _camera,
                   player: _player,
-
+                  
                   interactionTarget: _gameLoopController.interactionTarget,
-
-                  speakerName: _gameLoopController.currentNpc?.name,
-                  dialogueText: _dialogueManager.currentLine?.text,
-                  dialogueChoises: _dialogueManager.currentLine?.choices ?? const [],
-
-                  onDialogueContinue: _gameLoopController.advanceDialogue,
-                  onSelectChoice: _gameLoopController.selectDialogueChoice,
                 );
               },
             ),
@@ -437,6 +431,17 @@ class _GameScreenState extends State<GameScreen>
               _input.release(input);
             },
           ),
+
+          dialogue: _gameLoopController.dialogueManager.isActive
+              ? DialogueWidget(
+                  speakerName: _gameLoopController.dialogueManager.currentNpc!.name,
+                  text: _gameLoopController.dialogueManager.currentLine!.text,
+                  choices: _gameLoopController.dialogueManager.currentLine!.choices,
+
+                  onContinue: _gameLoopController.dialogueManager.next,
+                  onSelectChoice: _gameLoopController.dialogueManager.selectChoice,
+                )
+              : null,
 
           maxDisplayWidth: 500,
           maxDisplayHeight: 280,

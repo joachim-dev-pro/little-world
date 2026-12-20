@@ -18,62 +18,85 @@ class DialogueWidget extends StatelessWidget {
     required this.onSelectChoice,
   });
 
+  // Couleurs
+  static const _background = Color(0xFF253D35);
+  static const _border = Color(0xFFD8C49A);
+  static const _button = Color(0xFF365548);
+  static const _textColor = Colors.white;
+
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      left: 20, right: 20, bottom: 20,
-      //child: GestureDetector(
-        //onTap: onContinue,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: const Color(0xFF253D35),
-          border: Border.all(
-            color: const Color(0xFFD8C49A),
-            width: 2,
-          ),
-          borderRadius: BorderRadius.circular(8),
+    final hasChoices = choices.isNotEmpty;
+
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: _background,
+        border: Border.all(
+          color: _border,
+          width: 2,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              speakerName,
-              style: const TextStyle(
-                color: Color(0xFFD8C49A),
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          Text(
+            speakerName,
+            style: const TextStyle(
+              color: _border,
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          Expanded(
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Text(
+                text,
+                style: const TextStyle(
+                  color: _textColor,
+                  fontSize: 14,
+                  height: 1.3,
+                ),
               ),
             ),
+          ),
 
-            const SizedBox(height: 10),
+          const SizedBox(height: 8),
 
-            Text(
-              text,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-              ),
-            ),
 
-            const SizedBox(height: 12),
-
-            if (choices.isNotEmpty)
-              ...choices.map(
-                (choice) => Padding(
-                  padding: const EdgeInsets.only(top: 6),
+          if (hasChoices)
+            ...choices.map(
+              (choice) => Padding(
+                padding: const EdgeInsets.only(bottom: 5),
                   child: SizedBox(
                     width: double.infinity,
                     child: TextButton(
                       onPressed: () => onSelectChoice(choice),
                       style: TextButton.styleFrom(
                         alignment: Alignment.centerLeft,
-                        foregroundColor: Colors.white,
-                        backgroundColor: const Color(0xFF365548),
+                        foregroundColor: _textColor,
+                        backgroundColor: _button,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5),
+                        ),
                       ),
-                      child: Text(choice.text),
+                      child: Text(
+                        choice.text,
+                        style: const TextStyle(fontSize: 13),
+                      ),
                     ),
                   ),
                 ),
@@ -83,31 +106,26 @@ class DialogueWidget extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: TextButton(
                   onPressed: onContinue,
+                  style: TextButton.styleFrom(
+                    foregroundColor: _border,
+                    backgroundColor: _button,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                  ),
                   child: const Text(
-                    'E - Continuer',
+                    'Suivant  ›',
                     style: TextStyle(
-                      color: Color(0xFFD8C49A),
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ),
 
-
-
-              /*const Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  'E - Continuer',
-                  style: TextStyle(
-                    color: Color(0xFFD8C49A),
-                    fontSize: 11,
-                  ),
-                ),
-              ),
-              */
             ],
           ),
-        ),
     );
   }
 }

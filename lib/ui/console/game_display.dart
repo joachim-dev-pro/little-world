@@ -7,9 +7,6 @@ import 'package:little_world/game/player/game_player.dart';
 
 import 'package:little_world/game/objects/components/interactive.dart';
 
-import 'package:little_world/game/systems/dialogue/dialogue_choice.dart';
-import 'package:little_world/ui/dialogue/dialogue_widget.dart';
-
 import 'package:little_world/game/rendering/game_painter.dart';
 
 
@@ -21,13 +18,6 @@ class GameDisplay extends StatelessWidget{
 
   final Interactive? interactionTarget;
 
-  final String? speakerName;
-  final String? dialogueText;
-  final List<DialogueChoice> dialogueChoises;
-
-  final VoidCallback onDialogueContinue;
-  final ValueChanged<DialogueChoice> onSelectChoice;
-
 
   const GameDisplay({
     super.key,
@@ -36,11 +26,6 @@ class GameDisplay extends StatelessWidget{
     required this.camera,
     required this.player,
     required this.interactionTarget,
-    required this.speakerName,
-    required this.dialogueText,
-    this.dialogueChoises = const [],
-    required this.onDialogueContinue,
-    required this.onSelectChoice,
   });
 
 
@@ -70,15 +55,7 @@ class GameDisplay extends StatelessWidget{
             ),
           ),
         ),
-
-        if (speakerName != null && dialogueText != null)
-          DialogueWidget(
-            speakerName: speakerName!,
-            text: dialogueText!,
-            choices: dialogueChoises,
-            onContinue: onDialogueContinue,
-            onSelectChoice: onSelectChoice,
-          ),
+        
       ],
     );
   }

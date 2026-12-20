@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/foundation.dart';
 
 import 'package:little_world/entities/characters/character_animation_type.dart';
 import 'package:little_world/game/objects/components/interactive.dart';
@@ -157,7 +156,7 @@ class GameLoopController {
       final target = _pendingInteractionTarget!;
 
       if (target is Npc && target.dialogue != null) {
-        final started = dialogueManager.start(target.dialogue!);
+        final started = dialogueManager.start(target);
 
         if (started) {
           _currentNpc = target;
@@ -254,17 +253,4 @@ class GameLoopController {
       onChanged();
     }
   }
-
-
-  /*void _advanceDialogueWithoutNotification() {
-    if (!dialogueManager.isActive) return;
-
-    dialogueManager.next();
-
-    if (!dialogueManager.isActive) {
-      _currentNpc = null;
-      input.clear();
-      player.setAnimation(CharacterAnimationType.idle);
-    }
-  }*/
 }
