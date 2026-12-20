@@ -60,7 +60,7 @@ class GameConsole extends StatelessWidget {
     this.minControlsHeight = 240,
     this.idealControlsHeight = 320,
 
-    this.dialogueHeight = 200,
+    this.dialogueHeight = 180,
   });
 
 

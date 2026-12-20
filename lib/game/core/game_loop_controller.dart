@@ -35,7 +35,6 @@ class GameLoopController {
   Interactive? _pendingInteractionTarget;
 
   bool _interactRequested = false;
-  bool _dialogueAdvanceRequested = false;
 
   Npc? _currentNpc;
 
@@ -78,11 +77,7 @@ class GameLoopController {
   }
 
   void requestActionA() {
-    if (dialogueManager.isActive) {
-      _dialogueAdvanceRequested = true;
-    } else {
-      _interactRequested = true;
-    }
+    _interactRequested = true;
   }
 
 
@@ -141,16 +136,7 @@ class GameLoopController {
       }
     }
 
-    // 4. Dialogue
-    if (_dialogueAdvanceRequested) {
-      _dialogueAdvanceRequested = false;
-
-      if (dialogueManager.isActive) {
-        advanceDialogue();
-      }
-    }
-
-    // 5. Interaction en attente
+    // 4. Interaction en attente
     if (_pendingInteractionTarget != null &&
         player.isOneShotAnimationFinished) {
       final target = _pendingInteractionTarget!;
@@ -174,7 +160,7 @@ class GameLoopController {
       changed = true;
     }
 
-    // 6. Déplacements
+    // 5. Déplacements
     var directionChanged = false;
 
     if (!dialogueManager.isActive &&
@@ -202,7 +188,7 @@ class GameLoopController {
       }
     }
 
-    // 7. Recherche de la cible d'interaction
+    // 6. Recherche de la cible d'interaction
     final newTarget = interactionSystem.findTarget(
       world: world,
       interactor: player,
@@ -213,7 +199,7 @@ class GameLoopController {
       changed = true;
     }
 
-    // 8. Déclenchement d'une interaction
+    // 7. Déclenchement d'une interaction
     if (_interactRequested) {
       _interactRequested = false;
 
@@ -232,7 +218,7 @@ class GameLoopController {
       }
     }
 
-    // 9. Sélection automatique de l'animation
+    // 8. Sélection automatique de l'animation
     if (!dialogueManager.isActive &&
         _pendingInteractionTarget == null) {
       final newAnimation = player.isMoving
@@ -245,10 +231,10 @@ class GameLoopController {
       }
     }
 
-    // 10. Caméra
+    // 9. Caméra
     camera.follow(player.center, world.map);
 
-    // 11. Rafraîchissement
+    // 10. Rafraîchissement
     if (changed || directionChanged) {
       onChanged();
     }

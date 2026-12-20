@@ -83,6 +83,9 @@ class _GameScreenState extends State<GameScreen>
 
   late final Future<GameAssets> _loadFuture;
 
+  final GlobalKey<DialogueWidgetState> _dialgueKey =
+      GlobalKey<DialogueWidgetState>();
+
 
   // ===========================
   // INIT
@@ -252,7 +255,7 @@ class _GameScreenState extends State<GameScreen>
         final isNewPress = _input.press(input);
 
         if (isNewPress && input == GameInput.actionA) {
-          _gameLoopController.requestActionA();
+          _handleActionAPressed();
         }
 
         return KeyEventResult.handled;
@@ -330,6 +333,14 @@ class _GameScreenState extends State<GameScreen>
   }
 
 
+  void _handleActionAPressed() {
+    if (_dialogueManager.isActive) {
+      _dialgueKey.currentState?.continueDialogue();
+      return;
+    }
+
+    _gameLoopController.requestActionA();
+  }
 
 
   // ==============================
@@ -424,7 +435,7 @@ class _GameScreenState extends State<GameScreen>
             onPressed: (input) {
               final isNewPress = _input.press(input);
               if (isNewPress && input == GameInput.actionA) {
-                _gameLoopController.requestActionA();
+                _handleActionAPressed();
               }
             },
             onReleased: (input) {
@@ -434,11 +445,12 @@ class _GameScreenState extends State<GameScreen>
 
           dialogue: _gameLoopController.dialogueManager.isActive
               ? DialogueWidget(
+                  key: _dialgueKey,
                   speakerName: _gameLoopController.dialogueManager.currentNpc!.name,
                   text: _gameLoopController.dialogueManager.currentLine!.text,
                   choices: _gameLoopController.dialogueManager.currentLine!.choices,
 
-                  onContinue: _gameLoopController.dialogueManager.next,
+                  onContinue: _gameLoopController.advanceDialogue,
                   onSelectChoice: _gameLoopController.dialogueManager.selectChoice,
                 )
               : null,
