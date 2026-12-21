@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:little_world/assets/sprites/characters/boreas.dart';
 import 'package:little_world/game/core/game_loop_controller.dart';
 import 'package:little_world/game/input/game_input_controller.dart';
+import 'package:little_world/game/systems/audio/audio_manager.dart';
 import 'package:little_world/game/systems/dialogue/dialogue_manager.dart';
 import 'package:little_world/game/systems/input/game_input_context.dart';
 import 'package:little_world/game/systems/input/game_input_handler.dart';
@@ -66,6 +67,10 @@ class _GameScreenState extends State<GameScreen>
   late final Future<LoadedCharacter> _pietroFuture;
   late final Future<LoadedCharacter> _bobDinoFuture;
 
+  // Audio ==================
+  late final AudioManager _audioManager;
+  bool _musicStarted = false;
+
   // Game ====================
   late final FocusNode _focusNode;
 
@@ -103,6 +108,8 @@ class _GameScreenState extends State<GameScreen>
     super.initState();
 
     _focusNode = FocusNode();
+
+    _audioManager = AudioManager();
 
     _camera = GameCamera(
       viewportSize: const Size(
@@ -263,33 +270,6 @@ class _GameScreenState extends State<GameScreen>
         },
       );
 
-      /*_inputHandler = GameInputHandler(
-        input: _input,
-        onGameActionA: () {_gameLoopController.requestActionA();},
-
-        onDialogueActionA: () {
-          if (_dialgueKey.currentState?.isShowingChoices == true) {
-            _gameLoopController.confirmDialogueChoice();
-          } else {
-            _dialgueKey.currentState?.continueDialogue();
-          }
-        },
-
-        onDialogueDirection: (input) {
-          switch (input) {
-            case GameInput.up:
-              _gameLoopController.moveDialogueSelection(-1);
-              break;
-
-            case GameInput.down:
-              _gameLoopController.moveDialogueSelection(1);
-              break;
-
-            default: break;
-          }
-        },
-      );*/
-
       _loopInitialized = true;
       _gameReady = true;
 
@@ -297,6 +277,23 @@ class _GameScreenState extends State<GameScreen>
 
       return assets;
     });
+  }
+
+
+  // ==============================
+  // AUDIO
+  // ==============================
+
+  Future<void> _startMusic() async {
+    if (_musicStarted) return;
+    _musicStarted = true;
+
+    try {
+      await _audioManager.playMusic('audio/AdvStart_V1.mp3');
+    } catch (e) {
+      _musicStarted = false;
+      debugPrint('Error starting music: $e');
+    }
   }
     
 
@@ -315,6 +312,8 @@ class _GameScreenState extends State<GameScreen>
     if (input != null) {
       if (event is KeyDownEvent) {
         if (!_gameReady) return KeyEventResult.handled;
+
+        _startMusic();
 
         _inputHandler.press(_activeInputContext, input);
         return KeyEventResult.handled;
@@ -441,6 +440,8 @@ class _GameScreenState extends State<GameScreen>
       _world.dispose();
     }
 
+    _audioManager.dispose();
+
     _focusNode.dispose();
     super.dispose();
   }
@@ -493,6 +494,7 @@ class _GameScreenState extends State<GameScreen>
           controls: GameControls(
             onPressed: (input) {
               if (!_gameReady) return;
+              _startMusic();
               _inputHandler.press(_activeInputContext, input);
             },
             onReleased: (input) {
