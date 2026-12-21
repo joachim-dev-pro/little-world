@@ -232,6 +232,39 @@ class _GameScreenState extends State<GameScreen>
 
       _inputHandler = GameInputHandler(
         input: _input,
+        handlers: {
+          GameInputContext.game: (input) {
+            if (input == GameInput.actionA) {
+              _gameLoopController.requestActionA();
+            }
+          },
+
+          GameInputContext.dialogue: (input) {
+            switch (input) {
+              case GameInput.actionA:
+                if (_dialgueKey.currentState?.isShowingChoices == true) {
+                  _gameLoopController.confirmDialogueChoice();
+                } else {
+                  _dialgueKey.currentState?.continueDialogue();
+                }
+                break;
+
+              case GameInput.up:
+                _gameLoopController.moveDialogueSelection(-1);
+                break;
+
+              case GameInput.down:
+                _gameLoopController.moveDialogueSelection(1);
+                break;
+
+              default: break;
+            }
+          },
+        },
+      );
+
+      /*_inputHandler = GameInputHandler(
+        input: _input,
         onGameActionA: () {_gameLoopController.requestActionA();},
 
         onDialogueActionA: () {
@@ -255,7 +288,7 @@ class _GameScreenState extends State<GameScreen>
             default: break;
           }
         },
-      );
+      );*/
 
       _loopInitialized = true;
       _gameReady = true;
