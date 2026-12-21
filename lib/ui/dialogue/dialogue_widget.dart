@@ -44,6 +44,11 @@ class DialogueWidgetState extends State<DialogueWidget>
   int _textOffset = 0;
   int _pageEnd = 0;
 
+  static const double _choicesHeight = 65;
+
+  final ScrollController _choiceScrollController = ScrollController();
+  final List<GlobalKey> _choiceKeys = [];
+
   bool get isShowingChoices =>
       widget.choices.isNotEmpty &&
       _pageEnd >= widget.text.length;
@@ -66,12 +71,17 @@ class DialogueWidgetState extends State<DialogueWidget>
           parent: _animationController,
           curve: Curves.easeInOut
     ));
+
+    _choiceKeys.addAll(
+      List.generate(widget.choices.length, (_) => GlobalKey()),
+    );
   }
 
 
   @override
   void dispose() {
     _animationController.dispose();
+    _choiceScrollController.dispose();
     super.dispose();
   }
 
@@ -89,6 +99,26 @@ class DialogueWidgetState extends State<DialogueWidget>
       widget.onContinue();
     }
   }
+
+
+void _scrollToSelectedChoice() {
+  final index = widget.selectedChoiceIndex;
+  if (index < 0 || index >= _choiceKeys.length) return;
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+
+    final context = _choiceKeys[index].currentContext;
+    if (context == null) return;
+
+    Scrollable.ensureVisible(
+      context,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeInOut,
+      alignment: 0.5,
+    );
+  });
+}
 
 
   int _calculatePageEnd({
@@ -157,6 +187,22 @@ class DialogueWidgetState extends State<DialogueWidget>
     if (oldWidget.text != widget.text) {
       _textOffset = 0;
       _pageEnd = 0;
+
+      if (_choiceScrollController.hasClients) {
+        _choiceScrollController.jumpTo(0);
+      }
+    }
+
+    if (oldWidget.choices.length != widget.choices.length) {
+      _choiceKeys
+        ..clear()
+        ..addAll(
+          List.generate(widget.choices.length, (_) => GlobalKey()),
+        );
+    }
+
+    if (oldWidget.selectedChoiceIndex != widget.selectedChoiceIndex) {
+      _scrollToSelectedChoice();
     }
   }
 
@@ -222,69 +268,80 @@ class DialogueWidgetState extends State<DialogueWidget>
           const SizedBox(height: 8),
 
           // Footer zone
-          if (hasChoices && isTextComplete)
-            ...List.generate(widget.choices.length, (index) {
-              final choice = widget.choices[index];
-              final isSelected = index == widget.selectedChoiceIndex;
+          if (hasChoices && isTextComplete) ...[
+            SizedBox(
+              height: _choicesHeight,
+              child: ListView(
+                controller: _choiceScrollController,
+                padding: EdgeInsets.zero,
+                children: List.generate(widget.choices.length, (index) {
+                  final choice = widget.choices[index];
+                  final isSelected = index == widget.selectedChoiceIndex;
 
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: TextButton(
-                    onPressed: () => widget.onSelectChoice(choice),
-                    style: TextButton.styleFrom(
-                      alignment: Alignment.centerLeft,
-                      foregroundColor: isSelected ? _border : _textColor,
-                      backgroundColor: isSelected
-                          ? const Color(0xFF496C58)
-                          : _button,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(5),
-                          side: BorderSide(
-                            color: isSelected ? _border : Colors.transparent,
-                            width: 1,
+                  return Padding(
+                    key: _choiceKeys[index],
+                    padding: const EdgeInsets.only(bottom: 5),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: TextButton(
+                        onPressed: () => widget.onSelectChoice(choice),
+                        style: TextButton.styleFrom(
+                          alignment: Alignment.centerLeft,
+                          foregroundColor: isSelected ? _border : _textColor,
+                          backgroundColor: isSelected
+                              ? const Color(0xFF496C58)
+                              : _button,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
                           ),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            isSelected
-                                ? Icons.arrow_right
-                                : Icons.arrow_right_alt,
-                          ),
-
-                          const SizedBox(width: 6),
-
-                          Expanded(
-                            child: Text(
-                              choice.text,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: isSelected
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                              ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                            side: BorderSide(
+                              color: isSelected ? _border : Colors.transparent,
+                              width: 1,
                             ),
                           ),
-                        ],
-                      ),
-                      
-                      
-                      
-                  ),
-                ),
-              );
-            })
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              isSelected
+                                  ? Icons.arrow_right
+                                  : Icons.arrow_right_alt,
+                            ),
 
-            else
-              Align(
-                alignment: Alignment.centerRight,
+                            const SizedBox(width: 6),
+
+                            Expanded(
+                              child: Text(
+                                choice.text,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: isSelected
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          
+                          
+                          
+                      ),
+                    ),
+                  );
+                }),
+
+              ),
+            ),
+
+          ] else ...[
+            SizedBox(
+              height: _choicesHeight,
+              child: Align(
+                alignment: Alignment.topRight,
                 child: TextButton(
                   onPressed: _handleContinue,
                   style: TextButton.styleFrom(
@@ -328,9 +385,11 @@ class DialogueWidgetState extends State<DialogueWidget>
                   
                 ),
               ),
+            ),
+          ],
 
-            ],
-          ),
+        ],
+      ),
     );
   }
 }

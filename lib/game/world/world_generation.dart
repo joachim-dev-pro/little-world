@@ -166,6 +166,22 @@ class WorldGeneration {
                   text: 'Non, je connais déjà le coin.',
                   nextLineId: 'local',
                 ),
+                DialogueChoice(
+                  text: 'Peut être.',
+                  nextLineId: 'local',
+                ),
+                DialogueChoice(
+                  text: 'Ca te regarde ?',
+                  nextLineId: 'local',
+                ),
+                DialogueChoice(
+                  text: 'Vous êtes qui ?',
+                  nextLineId: 'local',
+                ),
+                DialogueChoice(
+                  text: 'Ne me parlez plus.',
+                  nextLineId: 'sorry',
+                ),
               ],
             ),
 
@@ -177,6 +193,11 @@ class WorldGeneration {
             DialogueLine(
               id: 'local',
               text: 'Ah, dans ce cas, tu connais sûrement les environs !',
+            ),
+
+            DialogueLine(
+              id: 'sorry',
+              text: 'Au revoir.',
             ),
           ],
         ),
