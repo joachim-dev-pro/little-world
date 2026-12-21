@@ -5,6 +5,8 @@ import 'package:little_world/assets/sprites/characters/boreas.dart';
 import 'package:little_world/game/core/game_loop_controller.dart';
 import 'package:little_world/game/input/game_input_controller.dart';
 import 'package:little_world/game/systems/dialogue/dialogue_manager.dart';
+import 'package:little_world/game/systems/input/game_input_context.dart';
+import 'package:little_world/game/systems/input/game_input_handler.dart';
 import 'package:little_world/items/game_items.dart';
 
 import 'package:little_world/entities/characters/character_loader.dart';
@@ -83,8 +85,13 @@ class _GameScreenState extends State<GameScreen>
 
   late final Future<GameAssets> _loadFuture;
 
+  late final GameInputHandler _inputHandler;
+
   final GlobalKey<DialogueWidgetState> _dialgueKey =
       GlobalKey<DialogueWidgetState>();
+
+  GameInputContext _uiInputContext = GameInputContext.game;
+
 
 
   // ===========================
@@ -223,6 +230,33 @@ class _GameScreenState extends State<GameScreen>
         },
       );
 
+      _inputHandler = GameInputHandler(
+        input: _input,
+        onGameActionA: () {_gameLoopController.requestActionA();},
+
+        onDialogueActionA: () {
+          if (_dialgueKey.currentState?.isShowingChoices == true) {
+            _gameLoopController.confirmDialogueChoice();
+          } else {
+            _dialgueKey.currentState?.continueDialogue();
+          }
+        },
+
+        onDialogueDirection: (input) {
+          switch (input) {
+            case GameInput.up:
+              _gameLoopController.moveDialogueSelection(-1);
+              break;
+
+            case GameInput.down:
+              _gameLoopController.moveDialogueSelection(1);
+              break;
+
+            default: break;
+          }
+        },
+      );
+
       _loopInitialized = true;
       _gameReady = true;
 
@@ -243,36 +277,18 @@ class _GameScreenState extends State<GameScreen>
     KeyEvent event,
   ) {
     final key = event.logicalKey;
-
-    // 1. Conversion clavier
     final input = _getGameInput(key);
 
     if (input != null) {
       if (event is KeyDownEvent) {
         if (!_gameReady) return KeyEventResult.handled;
 
-        switch (input) {
-          case GameInput.up:
-          case GameInput.down:
-          case GameInput.left:
-          case GameInput.right:
-            _handleDirectionPressed(input);
-            break;
-
-          case GameInput.actionA:
-            if (_input.press(input)) {
-              _handleActionAPressed();
-            }
-            break;
-          
-          default: _input.press(input);
-        }
-
+        _inputHandler.press(_activeInputContext, input);
         return KeyEventResult.handled;
       }
 
       if (event is KeyUpEvent) {
-        _input.release(input);
+        _inputHandler.release(input);
         return KeyEventResult.handled;
       }
 
@@ -303,6 +319,15 @@ class _GameScreenState extends State<GameScreen>
   // ==============================
   // GAME INPUT
   // ==============================
+
+  GameInputContext get _activeInputContext {
+    if (_dialogueManager.isActive) {
+      return GameInputContext.dialogue;
+    }
+
+    return _uiInputContext;
+  }
+
 
   GameInput? _getGameInput(LogicalKeyboardKey key) {
     switch (key) {
@@ -342,44 +367,6 @@ class _GameScreenState extends State<GameScreen>
     }
   }
 
-
-  void _handleActionAPressed() {
-    if (_dialogueManager.isActive) {
-      final dialogueWidget = _dialgueKey.currentState;
-
-      if (dialogueWidget?.isShowingChoices == true) {
-        _gameLoopController.confirmDialogueChoice();
-      } else {
-        dialogueWidget?.continueDialogue();
-      }
-
-      return;
-    }
-
-    _gameLoopController.requestActionA();
-  }
-
-
-  void _handleDirectionPressed(GameInput input) {
-    if (_dialogueManager.isActive) {
-      if (_dialgueKey.currentState?.isShowingChoices == true) {
-        switch (input) {
-          case GameInput.up:
-            _gameLoopController.moveDialogueSelection(-1);
-            break;
-
-          case GameInput.down:
-            _gameLoopController.moveDialogueSelection(1);
-            break;
-
-          default: break;
-        }
-      }
-      return;
-    }
-
-    _input.press(input);
-  }
 
 
   // ==============================
@@ -472,26 +459,12 @@ class _GameScreenState extends State<GameScreen>
 
           controls: GameControls(
             onPressed: (input) {
-              switch (input) {
-                case GameInput.up:
-                case GameInput.down:
-                case GameInput.left:
-                case GameInput.right:
-                  _handleDirectionPressed(input);
-                  break;
-                
-                case GameInput.actionA:
-                  if (_input.press(input)) {
-                    _handleActionAPressed();
-                  }
-                  break;
-
-                default:
-                  _input.press(input);
-              }
+              if (!_gameReady) return;
+              _inputHandler.press(_activeInputContext, input);
             },
             onReleased: (input) {
-              _input.release(input);
+              if (!_gameReady) return;
+              _inputHandler.release(input);
             },
           ),
 
@@ -504,7 +477,7 @@ class _GameScreenState extends State<GameScreen>
                   selectedChoiceIndex: _gameLoopController.dialogueManager.selectedChoiceIndex,
 
                   onContinue: _gameLoopController.advanceDialogue,
-                  onSelectChoice: _gameLoopController.dialogueManager.selectChoice,
+                  onSelectChoice: _gameLoopController.selectDialogueChoice,
                 )
               : null,
 
