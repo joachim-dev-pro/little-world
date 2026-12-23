@@ -66,33 +66,6 @@ class Inventory {
   /// === inventaire modifié si tout rentre
   bool tryAddAll(List<ResourceDrop> drops) {
     return tryConsumeAndAddAll(drops: drops);
-
-    /*
-    final simulated = [
-      for (final slot in _slots)
-        InventorySlot(
-          item: slot.item,
-          quantity: slot.quantity,
-        ),
-    ];
-
-    for (final drop in drops) {
-      if (drop.quantity < 0) return false;
-      if (drop.quantity == 0) continue;
-
-      if (_insert(simulated, drop.item, drop.quantity) > 0) {
-        return false;
-      }
-    }
-
-    for (var i = 0; i < _slots.length; i++) {
-      _slots[i]
-        ..item = simulated[i].item
-        ..quantity = simulated[i].quantity;
-    }
-
-    return true;
-    */
   }
 
 

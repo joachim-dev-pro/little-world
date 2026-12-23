@@ -41,7 +41,8 @@ class GameConsole extends StatelessWidget {
     super.key,
     required this.display,
     required this.controls,
-    this.dialogue,
+    //this.dialogue,
+    this.secondaryScreen,
 
     this.title = 'LITTLE WORLD',
 
@@ -60,7 +61,8 @@ class GameConsole extends StatelessWidget {
     this.minControlsHeight = 240,
     this.idealControlsHeight = 320,
 
-    this.dialogueHeight = 180,
+    //this.dialogueHeight = 180,
+    this.secondaryScreenHeight = 180,
   });
 
 
@@ -69,7 +71,8 @@ class GameConsole extends StatelessWidget {
   // Widgets
   final Widget display;
   final Widget controls;
-  final Widget? dialogue;
+  //final Widget? dialogue;
+  final Widget? secondaryScreen;
   final String title;
 
   // Ecran
@@ -88,7 +91,8 @@ class GameConsole extends StatelessWidget {
   final double idealControlsHeight;
 
   // Dialogue
-  final double dialogueHeight;
+  //final double dialogueHeight;
+  final double secondaryScreenHeight;
 
 
   // ---- Dimensions internes
@@ -169,11 +173,11 @@ class GameConsole extends StatelessWidget {
         // Nom de la console
         _buildTitle(),
 
-        // Dialogue pop up
+        // Ecran secondaire
         SizedBox(
-          height: dialogueHeight,
-          child: dialogue != null
-              ? _buildDialogue()
+          height: secondaryScreenHeight,
+          child: secondaryScreen != null
+              ? _buildSecondaryScreen()
               : null,
         ),
 
@@ -329,12 +333,12 @@ class GameConsole extends StatelessWidget {
 
   // ---- Dialogue
 
-  Widget _buildDialogue() {
+  Widget _buildSecondaryScreen() {
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: shellPadding,
       ),
-      child: dialogue!,
+      child: secondaryScreen!,
     );
   }
 

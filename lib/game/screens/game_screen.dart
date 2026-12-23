@@ -35,6 +35,7 @@ import 'package:little_world/ui/console/game_console.dart';
 import 'package:little_world/ui/console/game_controls.dart';
 import 'package:little_world/ui/console/game_display.dart';
 import 'package:little_world/ui/dialogue/dialogue_widget.dart';
+import 'package:little_world/ui/inventory/inventory_widget.dart';
 
 
 
@@ -75,6 +76,7 @@ class _GameScreenState extends State<GameScreen>
 
   // Game ====================
   late final FocusNode _focusNode;
+  late final GameAssets _assets;
 
   final InteractionSystem _interactionSystem = InteractionSystem();
   final DialogueManager _dialogueManager = DialogueManager();
@@ -96,6 +98,9 @@ class _GameScreenState extends State<GameScreen>
 
   final GlobalKey<DialogueWidgetState> _dialgueKey =
       GlobalKey<DialogueWidgetState>();
+
+  final GlobalKey<InventoryWidgetState> _inventoryKey =
+      GlobalKey<InventoryWidgetState>();
 
   GameInputContext _uiInputContext = GameInputContext.game;
 
@@ -191,6 +196,8 @@ class _GameScreenState extends State<GameScreen>
         bobDino: loaded[10] as LoadedCharacter,
       );
 
+      _assets = assets;
+
       _player = GamePlayer(
         gridPosition: const GridPosition(4, 6),
         character: assets.jimmy,
@@ -246,8 +253,48 @@ class _GameScreenState extends State<GameScreen>
         input: _input,
         handlers: {
           GameInputContext.game: (input) {
-            if (input == GameInput.actionA) {
-              _gameLoopController.requestActionA();
+            switch (input) {
+              case GameInput.actionA:
+                _gameLoopController.requestActionA();
+                break;
+
+              case GameInput.actionB:
+                setState(() {
+                  _uiInputContext = _uiInputContext == GameInputContext.inventory
+                    ? GameInputContext.game
+                    : GameInputContext.inventory;
+                });
+                break;
+
+              default: break;
+            }
+          },
+
+          GameInputContext.inventory: (input) {
+            switch (input) {
+              case GameInput.up:
+                _inventoryKey.currentState?.moveSelection(-5);
+                break;
+
+              case GameInput.down:
+                _inventoryKey.currentState?.moveSelection(5);
+                break;
+
+              case GameInput.left:
+                _inventoryKey.currentState?.moveSelection(-1);
+                break;
+
+              case GameInput.right:
+                _inventoryKey.currentState?.moveSelection(1);
+                break;
+
+              case GameInput.actionB:
+                setState(() {
+                  _uiInputContext = GameInputContext.game;
+                });
+                break;
+              
+              default: break;
             }
           },
 
@@ -511,7 +558,8 @@ class _GameScreenState extends State<GameScreen>
             },
           ),
 
-          dialogue: _gameReady && _dialogueManager.isActive
+          /*
+          secondaryScreen: _gameReady && _dialogueManager.isActive
               ? DialogueWidget(
                   key: _dialgueKey,
                   speakerName: _dialogueManager.currentNpc!.name,
@@ -522,7 +570,27 @@ class _GameScreenState extends State<GameScreen>
                   onContinue: _gameLoopController.advanceDialogue,
                   onSelectChoice: _gameLoopController.selectDialogueChoice,
                 )
-              : null,
+              : null,*/
+          
+          secondaryScreen: _gameReady &&
+                           _uiInputContext == GameInputContext.inventory
+              ? InventoryWidget(
+                key: _inventoryKey,
+                  inventory: _player.inventory,
+                  assets: _assets,
+                )
+              : _gameReady && _dialogueManager.isActive
+                  ? DialogueWidget(
+                      key: _dialgueKey,
+                      speakerName: _dialogueManager.currentNpc!.name,
+                      text: _dialogueManager.currentLine!.text,
+                      choices: _dialogueManager.currentLine!.choices,
+                      selectedChoiceIndex: _dialogueManager.selectedChoiceIndex,
+
+                      onContinue: _gameLoopController.advanceDialogue,
+                      onSelectChoice: _gameLoopController.selectDialogueChoice,
+                    )
+                  : null,
 
           maxDisplayWidth: 500,
           maxDisplayHeight: 280,
