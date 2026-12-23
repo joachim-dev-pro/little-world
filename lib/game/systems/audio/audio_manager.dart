@@ -4,7 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 class AudioManager {
   late final AudioPlayer _musicPlayer;
 
-  double _musicVolume = 0.5;
+  double _musicVolume = 0.35;
   bool _isInitialized = false;
 
   double get musicVolume => _musicVolume;

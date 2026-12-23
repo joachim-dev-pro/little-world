@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:little_world/assets/sprites/characters/boreas.dart';
+import 'package:little_world/assets/sprites/characters/jimmy.dart';
 import 'package:little_world/game/core/game_loop_controller.dart';
 import 'package:little_world/game/input/game_input_controller.dart';
 import 'package:little_world/game/systems/audio/audio_manager.dart';
@@ -63,6 +64,7 @@ class _GameScreenState extends State<GameScreen>
   late final Future<LoadedCharacter> _playerGirlFuture;
   late final Future<LoadedCharacter> _reptusFuture;
   late final Future<LoadedCharacter> _boreasFuture;
+  late final Future<LoadedCharacter> _jimmyFuture;
 
   late final Future<LoadedCharacter> _pietroFuture;
   late final Future<LoadedCharacter> _bobDinoFuture;
@@ -127,6 +129,7 @@ class _GameScreenState extends State<GameScreen>
     _playerGirlFuture = CharacterLoader.load(PlayerGirl.definition);
     _reptusFuture = CharacterLoader.load(Reptus.definition);
     _boreasFuture = CharacterLoader.load(Boreas.definition);
+    _jimmyFuture = CharacterLoader.load(Jimmy.definition);
 
     _pietroFuture = CharacterLoader.load(Pietro.definition);
     _bobDinoFuture = CharacterLoader.load(BobDino.definition);
@@ -164,6 +167,7 @@ class _GameScreenState extends State<GameScreen>
       _playerGirlFuture,
       _reptusFuture,
       _boreasFuture,
+      _jimmyFuture,
 
       _pietroFuture,
       _bobDinoFuture,
@@ -181,14 +185,15 @@ class _GameScreenState extends State<GameScreen>
         playerGirl: loaded[5] as LoadedCharacter,
         reptus: loaded[6] as LoadedCharacter,
         boreas: loaded[7] as LoadedCharacter,
+        jimmy: loaded[8] as LoadedCharacter,
 
-        pietro: loaded[8] as LoadedCharacter,
-        bobDino: loaded[9] as LoadedCharacter,
+        pietro: loaded[9] as LoadedCharacter,
+        bobDino: loaded[10] as LoadedCharacter,
       );
 
       _player = GamePlayer(
-        gridPosition: const GridPosition(6, 6),
-        character: assets.playerBoy,
+        gridPosition: const GridPosition(4, 6),
+        character: assets.jimmy,
       );
 
 
@@ -320,7 +325,10 @@ class _GameScreenState extends State<GameScreen>
       }
 
       if (event is KeyUpEvent) {
-        _inputHandler.release(input);
+        if (!_gameReady) {
+          _inputHandler.release(input);
+        }
+        
         return KeyEventResult.handled;
       }
 
@@ -503,13 +511,13 @@ class _GameScreenState extends State<GameScreen>
             },
           ),
 
-          dialogue: _gameLoopController.dialogueManager.isActive
+          dialogue: _gameReady && _dialogueManager.isActive
               ? DialogueWidget(
                   key: _dialgueKey,
-                  speakerName: _gameLoopController.dialogueManager.currentNpc!.name,
-                  text: _gameLoopController.dialogueManager.currentLine!.text,
-                  choices: _gameLoopController.dialogueManager.currentLine!.choices,
-                  selectedChoiceIndex: _gameLoopController.dialogueManager.selectedChoiceIndex,
+                  speakerName: _dialogueManager.currentNpc!.name,
+                  text: _dialogueManager.currentLine!.text,
+                  choices: _dialogueManager.currentLine!.choices,
+                  selectedChoiceIndex: _dialogueManager.selectedChoiceIndex,
 
                   onContinue: _gameLoopController.advanceDialogue,
                   onSelectChoice: _gameLoopController.selectDialogueChoice,

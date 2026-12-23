@@ -49,6 +49,59 @@ class WorldGeneration {
 
 
   /// ===  MAP ===
+   
+  static GameMap _createMap() {
+    return GameMap(
+      layout: [
+          /*01*/'gggggggggggggggggggggggggwwwwgggggggggggggggggggggggggggggggggggggggppp',
+          /*02*/'gggggggggggggggggggggggppwwwwgggggggggggggggggggggggggggggggggggggggppp',
+          /*03*/'gggggggggggggggggggggggppwwwwgggggggggggggggggggggggggggggggggggppppppp',
+          /*04*/'gggggggggggggggggggggggppwwwwpppggggggggggggggggggggggggggggggggggggggp',
+          /*05*/'gggggggggggggggggggggggppwwwwpppgggggggggggggggggggggpppppppggggggggggp',
+          /*06*/'gggggggggggggggggggggggppwwwwpppgggggggggggggggggggpppppppppggggggggggp',
+          /*07*/'gggpppggggggggggggggggpppwwwwpppppppgggggggggggggggpppggggppggggggggggg',
+          /*08*/'gggpppggggggggggggggggpppwwwwpppppppppppppppppgggggppgggggppggggggggggg',
+          /*09*/'gggpppgggggggggggggggggppwwwwpppppppppppppppppgggggppgggggppppppppggggg',
+          /*10*/'gggggpgggggggggggggggpppppwwwppppppppgggggggppgggggppgggggppppppppggggg',
+          /*11*/'gggggpggggggggggggppgpppppwwwpppggggggggggggppgggppppgggggggggggppggggg',
+          /*12*/'gpggggggppppppgggpppppppppwwwpppggggggggggggpppppppppgggggggggggppggggg',
+          /*13*/'gpggggggppppppggggppppppppwwwpppggggggggggggpppppgggggggggggppppppggggg',
+          /*14*/'gpggggggppgggggggggggpppppwwwpppgggggggggggggggggggggggggggpppppppggggg',
+          /*15*/'gpggggggpggggggggggwwwwppwwwwpppgggggggggggggggggggggggggggpppggggggggg',
+          /*16*/'gpggggggppgggggwwwwwwwwwwwwwwpppgggggggggggggggggggggggggggpppggggggggg',
+          /*17*/'gppgggggppggggwwwwwwwwwwwwwwppppggggggggggggggggggggggggpppppppppgggggg',
+          /*18*/'gppgggggppggggwwwwwwwwwwwwppppppggggggggggggggggggggggggpppppppppgggggg',
+
+          /*19*/'gpppppppppggggwwwpppppppppppggggggggggggggggggggppppppppppppppppppppppp',
+          /*20*/'gpppppppppggggwwwpppppppppggggggwwwwwwggggggggggppppppppppppppppppppppp',
+          /*21*/'gppgggggggggggwwwpppppppppggggggwgggwwggggggggggppppppppppppppppppppppp',
+          /*22*/'gppgggggggggggwwwpppppppppggggggwgggwwwwwwggggggppppppppppppppppppppppp',
+          /*23*/'gppggggggggggwwwwpppppppppggggggwwwwwwwwwwggggggppppppppppppppppppppppp',
+          /*24*/'gppgwwwwwwwwwwwwwpppppppppppggggggggggggggggggggppppppppppppppppppppppp',
+          /*25*/'gppgwwwwwwwwwwwggpppppppppppggggggggggggggggggggppppppppppppppppppppppp',
+          /*26*/'gppgwwwwwwwwwwwwgpppppppppppgggppppppppppgggggggppppppppppppppppppppppp',
+          /*27*/'gppgggwwwwwwwwwggpppppppppppggppggggggppggggggggppppppppppppppppppppppp',
+          /*28*/'gpppppwwwwwwwwwgpppppppppppppppgggggggpggggpppppppppppppppppppppppppppp',
+          /*29*/'ggppppgggwwwwwwppppppppggpppppppppppppppppppppppppppppppppppppppppppppp',
+          /*30*/'ggpppppppwwwwppppppppppgggppppppwwwwwwppppppppppppppppppppppppppppppppp',
+          /*31*/'ggpppppppwwwwgpppppppggggpppppppwwwwwwppppppppppppppppppppppppppppppppp',
+          /*32*/'ggpggggggwwwggppppppppgggpppppppwwwwwwwwwwppppppppppppppppppppppppppppp',
+          /*33*/'ggwwwwwwwwwwgpppppppppppppppppppwwwwwwwwwwppppppppppppppppppppppppppppp',
+          /*34*/'ggwwwwwwwwwwwwppppppppppppppppppppppppppppppppppppppppppppppppppppppppp',
+          /*35*/'gwwwwwwwwwwwwwwpppppppppppppppppppppppppppppppppppppppppppppppppppppppp',
+          /*36*/'gwwwggggggggggggppppppppppppppppppppppppppppppppppppppppppppppppppppppp',
+
+          /*37*/'gggggggggggggggggppppppppppppppggggpppppppppppppppppppppppppppppppppppp',
+          /*38*/'pggggggggpppgggggppppppppppppppppgppppppppppppppppppppppppppppppppppppp',
+          /*39*/'ppppppppppppppppppppggggggppgggppggpppppppppppppppppppppppppppppppppppp',
+          /*40*/'ppppppppppppppppppppggggggppppppppppppppppppppppppppppppppppppppppppppp',
+        ],
+    );
+  }
+  
+  
+  
+  /* = ANCIENNE MAP
   static GameMap _createMap() {
     return GameMap(
       layout: [
@@ -73,6 +126,69 @@ class WorldGeneration {
         ],
     );
   }
+  */
+
+
+  /* === BROUILLON DE LA MAP =====================
+  static GameMap _createMap() {
+    return GameMap(
+      layout: [
+          /*01*/'gggggggggggggggggggggggggwwwwgggggggggggggggggggggggggggggggggggggggppp',
+          /*02*/'gggggggggggggggggggggggppwwwwgggggggggggggggggggggggggggggggggggggggppp',
+          /*03*/'gggggggggggggggggggggggppwwwwgggggggggggggggggggggggggggggggggggppppppp',
+          /*04*/'gggggggggggggggggggggggppwwwwpppggggggggggggggggggggggggggggggggggggggp',
+          /*05*/'gggggggggggggggggggggggppwwwwpppgggggggggggggggggggggpppppppggggggggggp',
+          /*06*/'gggggggggggggggggggggggppwwwwpppgggggggggggggggggggpppppppppggggggggggp',
+          /*07*/'gggpppggggggggggggggggpppwwwwpppppppgggggggggggggggpppggggppggggggggggg',
+          /*08*/'gggpppggggggggggggggggpppwwwwpppppppppppppppppgggggppgggggppggggggggggg',
+          /*09*/'gggpppgggggggggggggggggppwwwwpppppppppppppppppgggggppgggggppppppppggggg',
+          /*10*/'gggggpgggggggggggggggpppppwwwppppppppgggggggppgggggppgggggppppppppggggg',
+          /*11*/'gggggpggggggggggggppgpppppwwwpppggggggggggggppgggppppgggggggggggppggggg',
+          /*12*/'gpggggggppppppgggpppppppppwwwpppggggggggggggpppppppppgggggggggggppggggg',
+          /*13*/'gpggggggppppppggggppppppppwwwpppggggggggggggpppppgggggggggggppppppggggg',
+          /*14*/'gpggggggppgggggggggggpppppwwwpppgggggggggggggggggggggggggggpppppppggggg',
+          /*15*/'gpggggggpggggggggggwwwwppwwwwpppgggggggggggggggggggggggggggpppggggggggg',
+          /*16*/'gpggggggppgggggwwwwwwwwwwwwwwpppgggggggggggggggggggggggggggpppggggggggg',
+          /*17*/'gppgggggppggggwwwwwwwwwwwwwwppppggggggggggggggggggggggggpppppppppgggggg',
+          /*18*/'gppgggggppggggwwwwwwwwwwwwppppppggggggggggggggggggggggggpppppppppgggggg',
+          
+
+          /*19*/'gpppppppppggggwww - pppppppppppggggggggggggggggggggpppppppppppppppppppp - ppp',
+          /*20*/'gpppppppppggggwww - pppppppppggggggwwwwwwggggggggggpppppppppppppppppppp - ppp',
+          /*21*/'gppgggggggggggwww - pppppppppggggggwgggwwggggggggggpppppppppppppppppppp - ppp',
+          /*22*/'gppgggggggggggwww - pppppppppggggggwgggwwwwwwggggggpppppppppppppppppppp - ppp',
+          /*23*/'gppggggggggggwwww - pppppppppggggggwwwwwwwwwwggggggpppppppppppppppppppp - ppp',
+          /*24*/'gppgwwwwwwwwwwwww - pppppppppppggggggggggggggggggggpppppppppppppppppppp - ppp',
+          /*25*/'gppgwwwwwwwwwwwgg - pppppppppppggggggggggggggggggggpppppppppppppppppppp - ppp',
+          /*26*/'gppgwwwwwwwwwwwwg - pppppppppppgggppppppppppgggggggpppppppppppppppppppp - ppp',
+          /*27*/'gppgggwwwwwwwwwgg - pppppppppppggppggggggppggggggggpppppppppppppppppppp - ppp',
+          /*28*/'gpppppwwwwwwwwwgp - ppppppppppppppgggggggpggggppppppppppppppppppppppppp - ppp',
+          /*29*/'ggppppgggwwwwwwpp - ppppppggppppppppppppppppppppppppppppppppppppppppppp - ppp',
+          /*30*/'ggpppppppwwwwpppp - ppppppgggppppppwwwwwwpppppppppppppppppppppppppppppp - ppp',
+          /*31*/'ggpppppppwwwwgppp - ppppggggpppppppwwwwwwpppppppppppppppppppppppppppppp - ppp',
+          /*32*/'ggpggggggwwwggppp - pppppgggpppppppwwwwwwwwwwpppppppppppppppppppppppppp - ppp',
+          /*33*/'ggwwwwwwwwwwgpppp - pppppppppppppppwwwwwwwwwwpppppppppppppppppppppppppp - ppp',
+          /*34*/'ggwwwwwwwwwwwwppp - ppppppppppppppppppppppppppppppppppppppppppppppppppp - ppp',
+          /*35*/'gwwwwwwwwwwwwwwpp - ppppppppppppppppppppppppppppppppppppppppppppppppppp - ppp',
+          /*36*/'gwwwggggggggggggp - ppppppppppppppppppppppppppppppppppppppppppppppppppp - ppp',
+
+          /*37*/'gggggggggggggggggppppppppppppppggggpppppppppppppppppppppppppppppppppppp',
+          /*38*/'pggggggggpppgggggppppppppppppppppgppppppppppppppppppppppppppppppppppppp',
+          /*39*/'ppppppppppppppppppppggggggppgggppggpppppppppppppppppppppppppppppppppppp',
+          /*40*/'ppppppppppppppppppppggggggppppppppppppppppppppppppppppppppppppppppppppp',
+        ],
+    );
+  }*/
+
+
+
+
+
+
+
+
+
+
 
 
   /// === OBJECTS ===
