@@ -11,10 +11,15 @@ class InventoryWidget extends StatefulWidget {
   final Inventory inventory;
   final GameAssets assets;
 
+  final int initialSelectedIndex;
+  final ValueChanged<int> onSelectionChanged;
+
   const InventoryWidget({
     super.key,
     required this.inventory,
     required this.assets,
+    this.initialSelectedIndex = 0,
+    required this.onSelectionChanged,
   });
 
   @override
@@ -24,8 +29,13 @@ class InventoryWidget extends StatefulWidget {
 
 class InventoryWidgetState extends State<InventoryWidget> {
   int _columnCount = 1;
+  late int _selectedIndex;
 
-  int _selectedIndex = 0;
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget.initialSelectedIndex;
+  }
 
   void moveSelection(int offset) {
     final isVertical = offset.abs() > 1;
@@ -48,6 +58,8 @@ class InventoryWidgetState extends State<InventoryWidget> {
     setState(() {
       _selectedIndex = nextIndex;
     });
+
+    widget.onSelectionChanged(nextIndex);
   }
 
   @override

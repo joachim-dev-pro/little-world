@@ -557,27 +557,15 @@ class _GameScreenState extends State<GameScreen>
               _inputHandler.release(input);
             },
           ),
-
-          /*
-          secondaryScreen: _gameReady && _dialogueManager.isActive
-              ? DialogueWidget(
-                  key: _dialgueKey,
-                  speakerName: _dialogueManager.currentNpc!.name,
-                  text: _dialogueManager.currentLine!.text,
-                  choices: _dialogueManager.currentLine!.choices,
-                  selectedChoiceIndex: _dialogueManager.selectedChoiceIndex,
-
-                  onContinue: _gameLoopController.advanceDialogue,
-                  onSelectChoice: _gameLoopController.selectDialogueChoice,
-                )
-              : null,*/
           
           secondaryScreen: _gameReady &&
                            _uiInputContext == GameInputContext.inventory
               ? InventoryWidget(
                 key: _inventoryKey,
-                  inventory: _player.inventory,
-                  assets: _assets,
+                inventory: _player.inventory,
+                assets: _assets,
+                initialSelectedIndex: _player.selectedSlotIndex,
+                onSelectionChanged: (index) { _player.selectSlot(index); },
                 )
               : _gameReady && _dialogueManager.isActive
                   ? DialogueWidget(

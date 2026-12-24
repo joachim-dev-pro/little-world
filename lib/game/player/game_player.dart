@@ -35,7 +35,7 @@ class GamePlayer extends CharacterObject{
       inventory.slots[_selectedSlotIndex];
 
   void selectSlot(int index) {
-    if (index < 0 || index >= hotbarSize) return;
+    //if (index < 0 || index >= hotbarSize) return;
     if (index >= inventory.capacity) return;
 
     _selectedSlotIndex = index;
